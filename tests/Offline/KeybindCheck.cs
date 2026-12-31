@@ -53,10 +53,10 @@ internal static class KeybindCheck
             var config = Load();
             if (config.Count != fields.Length || config.Any(p => p.Value.SettingType != typeof(KeyboardShortcut))
                 || !fields.Select(Label).SequenceEqual(defaults)) throw new InvalidDataException("Default shortcuts");
-            config["快捷键", "02 暂存预设"].BoxedValue = new KeyboardShortcut(KeyCode.F6, KeyCode.LeftShift);
+            config["Hotkeys", "02 Store Preset"].BoxedValue = new KeyboardShortcut(KeyCode.F6, KeyCode.LeftShift);
             if (Label("Store") != "LShift+F6") throw new InvalidDataException("Trial/store shared shortcut");
-            config["快捷键", "05 复位姿态"].BoxedValue = new KeyboardShortcut(KeyCode.F4, KeyCode.LeftAlt);
-            config["快捷键", "04 召回预设"].BoxedValue = KeyboardShortcut.Empty;
+            config["Hotkeys", "05 Reset View"].BoxedValue = new KeyboardShortcut(KeyCode.F4, KeyCode.LeftAlt);
+            config["Hotkeys", "04 Display Preset"].BoxedValue = KeyboardShortcut.Empty;
             if (Label("ResetPose") != "LAlt+F4" || Label("Recall") != "--") throw new InvalidDataException("Live shortcut labels");
             config = Load();
             if (Label("ResetPose") != "LAlt+F4" || Label("Recall") != "--" || Label("Store") != "LShift+F6")
@@ -67,10 +67,10 @@ internal static class KeybindCheck
             Console.WriteLine($"PASS: {meta.Name}; 5 IL2CPP shortcuts, live labels, unbind, reload and reset");
 
             // Start with the 0.7.0 names; the installer must preserve both old controls.
-            const string section = "三维工作台";
-            config.Bind(section, "02 灯光亮度", 1f).Value = .75f;
-            config.Bind(section, "03 实时投影", true).Value = false;
-            config.Bind(section, "09 环境光档位", "跟随藏身处").Value = "二级 · 白炽灯";
+            const string section = "3D Workbench";
+            config.Bind("三维工作台", "02 灯光亮度", 1f).Value = .75f;
+            config.Bind("三维工作台", "03 实时投影", true).Value = false;
+            config.Bind("三维工作台", "09 环境光档位", "跟随藏身处").Value = "二级 · 白炽灯";
             var lighting = plugin.GetType("EnhancedGunsmith.RoomLighting", true);
             var backdrop = plugin.GetType("EnhancedGunsmith.Backdrop", true);
             ConfigFile WithLights()
@@ -81,11 +81,11 @@ internal static class KeybindCheck
             }
             string Selection() => lighting.GetProperty("Selection", flags).GetValue(null).ToString();
             config = WithLights();
-            var mode = config[section, "09 环境光档位"];
-            var room = config[section, "10 环境光亮度"];
-            var desk = config[section, "02 灯光亮度"];
+            var mode = config[section, "09 Ambient Lighting"];
+            var room = config[section, "10 Ambient Brightness"];
+            var desk = config[section, "02 Desk Lamp Brightness"];
             if (Selection() != "Bulbs" || (float)room.BoxedValue != 1f || (float)desk.BoxedValue != .75f
-                || (bool)config[section, "03 实时投影"].BoxedValue) throw new InvalidDataException("Lighting defaults or upgrade");
+                || (bool)config[section, "03 Real-Time Shadows"].BoxedValue) throw new InvalidDataException("Lighting defaults or upgrade");
             if (mode.DefaultValue.ToString() != "Follow Hideout") throw new InvalidDataException("Default lighting label");
             var list = mode.Description.AcceptableValues;
             var choices = ((System.Collections.IEnumerable)list.GetType().GetProperty("AcceptableValues").GetValue(list)).Cast<object>().ToArray();
@@ -102,8 +102,8 @@ internal static class KeybindCheck
             mode.BoxedValue = choices[4];
             room.BoxedValue = 1.25f;
             config = WithLights();
-            if (Selection() != "Fluorescent" || (float)config[section, "10 环境光亮度"].BoxedValue != 1.25f
-                || (float)config[section, "02 灯光亮度"].BoxedValue != 0f) throw new InvalidDataException("Lighting persistence");
+            if (Selection() != "Fluorescent" || (float)config[section, "10 Ambient Brightness"].BoxedValue != 1.25f
+                || (float)config[section, "02 Desk Lamp Brightness"].BoxedValue != 0f) throw new InvalidDataException("Lighting persistence");
             Console.WriteLine("PASS: BepInEx 0.7.0 upgrade, six lighting choices, independent sliders and reload");
 
             var pluginType = plugin.GetType("EnhancedGunsmith.Plugin", true);
@@ -123,14 +123,14 @@ internal static class KeybindCheck
                 || plugin.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion != "1.0.0")
                 throw new InvalidDataException("Release metadata");
             var switches = plugin.GetType("EnhancedGunsmith.ModuleSettings", true);
-            string[] names = { "01 背景更改", "02 隐藏数值编辑", "03 预设暂存" };
+            string[] names = { "01 Background", "02 Hidden Stats", "03 Temporary Presets" };
             ConfigEntryBase[] WithModules()
             {
                 var file = WithLights();
                 switches.GetMethod("Bind", flags).Invoke(null, new object[] { file });
-                if ((float)file[section, "10 环境光亮度"].BoxedValue != 1.25f || !fields.Select(Label).SequenceEqual(defaults))
+                if ((float)file[section, "10 Ambient Brightness"].BoxedValue != 1.25f || !fields.Select(Label).SequenceEqual(defaults))
                     throw new InvalidDataException("Module settings overwrote previous profile");
-                return names.Select(name => file["模块开关", name]).ToArray();
+                return names.Select(name => file["Modules", name]).ToArray();
             }
             var options = WithModules();
             if (options.Any(o => o.SettingType != typeof(bool) || !(bool)o.DefaultValue || !(bool)o.BoxedValue))
@@ -144,6 +144,36 @@ internal static class KeybindCheck
                         throw new InvalidDataException($"Module persistence: {mask}/{names[i]}");
             }
             CheckLanguage(plugin, menuEntry, options[0].ConfigFile, choices);
+
+            // Existing 1.0.0 configs have Chinese definitions even on English clients.
+            // Recreate the reported key bindings, a disabled module and a mixed-key conflict.
+            File.WriteAllText(path, """
+                [快捷键]
+                01 属性面板 = F1
+                02 暂存预设 = F2
+                03 工作台背景 = F3
+                04 召回预设 = LeftControl + Alpha4
+                05 复位姿态 = F5
+                [Hotkeys]
+                05 Reset View = Home
+                [模块开关]
+                02 隐藏数值编辑 = false
+                [三维工作台]
+                05 原生工作台等级 = 3
+                09 环境光档位 = 三级 · 荧光灯
+                """);
+            for (int pass = 0; pass < 2; pass++)
+            {
+                var migrated = WithLights();
+                switches.GetMethod("Bind", flags).Invoke(null, new object[] { migrated });
+                if (migrated.Count != 18 || !migrated.SaveOnConfigSet || Label("Panel") != "F1" || Label("Store") != "F2"
+                    || Label("Background") != "F3" || migrated["Hotkeys", "04 Display Preset"].GetSerializedValue() != "LeftControl + Alpha4" || Label("ResetPose") != "Home"
+                    || (bool)migrated["Modules", "02 Hidden Stats"].BoxedValue || (int)migrated[section, "05 Workbench Level"].BoxedValue != 3
+                    || Selection() != "Fluorescent" || File.ReadAllText(path).Contains("[快捷键]"))
+                    throw new InvalidDataException($"Legacy settings migration pass {pass}: {migrated.Count}, {migrated.SaveOnConfigSet}, "
+                        + string.Join(", ", fields.Select(Label)) + $", {Selection()}\n" + File.ReadAllText(path));
+            }
+            Console.WriteLine("PASS: English raw IDs, legacy shortcuts, module state, tier, lighting, explicit default precedence and reload");
             Console.WriteLine("PASS: 1.0.0 metadata, real BepInEx module defaults, 8 switch combinations and preserved key/light settings");
         }
         finally
@@ -179,13 +209,15 @@ internal static class KeybindCheck
             foreach (var pair in file)
             {
                 var entry = pair.Value;
+                if ((pair.Key.Section + pair.Key.Key + entry.Description.Description + entry.GetSerializedValue()).Any(c => c > 127))
+                    throw new InvalidDataException("Non-English raw ID or fallback: " + pair.Key);
                 if (entry.GetSerializedValue() != saved[pair.Key]) throw new InvalidDataException("Language changed a setting");
                 var view = menuEntry == null ? entry.Description.Tags.Single() :
                     Activator.CreateInstance(menuEntry, instance, null, new object[] { entry, null }, null);
                 foreach (var field in new[] { "Category", "DispName", "Description" })
                     Check((string)(menuEntry == null ? view.GetType().GetField(field).GetValue(view)
                         : menuEntry.GetProperty(field, instance).GetValue(view)));
-                if (pair.Key.Key == "09 环境光档位")
+                if (pair.Key.Key == "09 Ambient Lighting")
                 {
                     Check(entry.BoxedValue.ToString());
                     if (menuEntry != null && !((object[])menuEntry.GetProperty("AcceptableValues", instance).GetValue(view)).SequenceEqual(choices))

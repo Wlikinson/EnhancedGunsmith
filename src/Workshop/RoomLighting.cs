@@ -10,9 +10,9 @@ internal static class RoomLighting
 {
     // F12 calls ToString for the current value and every dropdown item. BepInEx
     // serializes separately so switching languages never changes the stored choice.
-    private readonly record struct Option(LightGroup Group, string Saved, string English)
+    private readonly record struct Option(LightGroup Group, string Chinese, string English)
     {
-        public override string ToString() => Language.Pick(Saved, English);
+        public override string ToString() => Language.Pick(Chinese, English);
     }
 
     private static readonly Option[] Choices =
@@ -31,7 +31,7 @@ internal static class RoomLighting
     private static Option Parse(string value)
     {
         foreach (var choice in Choices)
-            if (choice.Saved == value || choice.English == value) return choice;
+            if (choice.Chinese == value || choice.English == value) return choice;
         return Choices[0];
     }
 
@@ -41,7 +41,7 @@ internal static class RoomLighting
         if (!TomlTypeConverter.CanConvert(typeof(Option)))
             TomlTypeConverter.AddConverter(typeof(Option), new TypeConverter
             {
-                ConvertToString = (value, _) => ((Option)value).Saved,
+                ConvertToString = (value, _) => ((Option)value).English,
                 ConvertToObject = (text, _) => Parse(text)
             });
         desk = MenuText.Bind(config, section, "02 灯光亮度", "02 Desk Lamp Brightness", 1f,
