@@ -79,7 +79,7 @@ internal sealed class NativeBench
             }
 
             started = true;
-            Workbench.Notify("正在载入藏身处工作台，可继续编辑");
+            Workbench.Notify(Language.Pick("正在载入藏身处工作台，可继续编辑", "Loading the hideout workbench. You can keep editing."));
         }
 
         if (window.Expired(now))

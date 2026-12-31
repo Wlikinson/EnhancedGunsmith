@@ -8,18 +8,18 @@ namespace EnhancedGunsmith;
 
 internal sealed partial class Panel
 {
-    private string StatTitle(Stat stat) => stat switch
+    private string StatTitle(Stat stat) => !zh ? stat.ToString() : stat switch
     {
-        Stat.ErgonomicWeight => Pick("真实人机重", "Evo Ergo Weight"),
-        Stat.RecolDispersion => Pick("后坐角散布", "Angular Spread"),
-        Stat.RecoilCategoryMultiplierHandRotation => Pick("手部类别倍率", "Hand Category"),
-        Stat.RecoilDampingHandRotation => Pick("旋转速度留存", "Spin Retention"),
-        Stat.RecoilReturnSpeedHandRotation => Pick("手部回正速度", "Return Speed"),
-        Stat.RecoilReturnPathDampingHandRotation => Pick("回正冲量留存", "Path Retention"),
-        Stat.RecoilCamera => Pick("镜头后坐", "Camera Kick"),
-        Stat.RecoilStableIndexShot => Pick("进入稳定段发数", "Stable Shot Index"),
-        Stat.AimingSpeed => Pick("据枪速度倍率", "ADS Speed Mult"),
-        Stat.DrawSpeed => Pick("切枪速度倍率", "Draw Speed Mult"),
+        Stat.ErgonomicWeight => "真实人机重",
+        Stat.RecolDispersion => "后坐角散布",
+        Stat.RecoilCategoryMultiplierHandRotation => "手部类别倍率",
+        Stat.RecoilDampingHandRotation => "旋转速度留存",
+        Stat.RecoilReturnSpeedHandRotation => "手部回正速度",
+        Stat.RecoilReturnPathDampingHandRotation => "回正冲量留存",
+        Stat.RecoilCamera => "镜头后坐",
+        Stat.RecoilStableIndexShot => "进入稳定段发数",
+        Stat.AimingSpeed => "据枪速度倍率",
+        Stat.DrawSpeed => "切枪速度倍率",
         _ => stat.ToString()
     };
 

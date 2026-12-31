@@ -14,7 +14,7 @@ namespace EnhancedGunsmith;
 // when available, and supports UIDragComponent dragging plus live hover comparison blinking.
 internal sealed partial class Panel : IDisposable
 {
-    private const int Width = 368;
+    private int Width => zh ? 368 : 464;
     private const int HeaderHeight = 24;
     private const int RowHeight = 21;
     private const int RowGap = 6;
@@ -40,7 +40,7 @@ internal sealed partial class Panel : IDisposable
     private readonly GameObject root;
     private readonly GameObject expandedRoot;
     private readonly GameObject collapsedRoot;
-    private readonly TMP_FontAsset font;
+    private readonly TMP_Text nameSample, valueSample, infoSample;
     private readonly bool zh;
     private readonly bool showAnimRows;
 
@@ -91,17 +91,20 @@ internal sealed partial class Panel : IDisposable
             template = native._charWeight;
         }
 
-        font = template && template.NameText ? template.NameText.font : null;
-        if (!font)
-        {
-            var sample = editor.GetComponentInChildren<TextMeshProUGUI>(true);
-            if (sample)
-            {
-                font = sample.font;
-            }
-        }
+        // Prefer an instantiated bar: EFT may have already applied a locale-specific
+        // style to it. Use its prefab if the native panel is collapsed or not built yet.
+        var row = native && native._charPanelContainer
+            ? native._charPanelContainer.GetComponentInChildren<CharacteristicPanel>() : null;
+        if (!row) row = template;
+        nameSample = row ? row.NameText : null;
+        if (!nameSample || !nameSample.font)
+            nameSample = editor.GetComponentInChildren<TextMeshProUGUI>(true);
+        valueSample = row ? row.ValueText : null;
+        infoSample = native && native._infoButtonPanel
+            ? native._infoButtonPanel.GetComponentInChildren<TextMeshProUGUI>(true) : null;
 
-        zh = font && font.HasCharacter('枪', true, false) && font.HasCharacter('阻', true, false);
+        // Dynamic TMP fallback fonts need not have every Chinese glyph cached yet.
+        zh = Language.Chinese;
         showAnimRows = StatsModule.Configured.EnableAnimSpeed;
 
         // Extract authentic Tarkov sprites and colors from the live CharacteristicPanel template.

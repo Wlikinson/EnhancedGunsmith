@@ -20,14 +20,14 @@ internal sealed partial class Panel
             "Title",
             Pick("隐藏属性", "INTERNALS"),
             8, 0, 210, HeaderHeight,
-            13, TextMain, TextAlignmentOptions.MidlineLeft, bold: true);
+            13, TextMain, TextAlignmentOptions.MidlineLeft, nameSample);
 
         var badge = MakeLabel(
             bar,
             "Badge",
             "",
-            216, 0, 108, HeaderHeight,
-            12, TextMuted, TextAlignmentOptions.MidlineRight, bold: false);
+            Width - 152, 0, 108, HeaderHeight,
+            12, TextMuted, TextAlignmentOptions.MidlineRight);
 
         // Collapse tab on the right of the header matching Image 2's handle.
         var btnRect = TopRect(bar, "CollapseBtn", Width - Padding * 2 - 24, 1, 23, HeaderHeight - 2);
@@ -35,7 +35,7 @@ internal sealed partial class Panel
         var btn = btnRect.gameObject.AddComponent<Button>();
         btn.targetGraphic = btnImg;
         btn.onClick.AddListener((Action)ToggleExpanded);
-        MakeLabel(btnRect, "Arrow", "►", 0, 0, 23, HeaderHeight - 2, 11, TabInk, TextAlignmentOptions.Center, bold: true);
+        MakeLabel(btnRect, "Arrow", "►", 0, 0, 23, HeaderHeight - 2, 11, TabInk, TextAlignmentOptions.Center);
 
         return badge;
     }
@@ -73,12 +73,12 @@ internal sealed partial class Panel
             AddSolid(TopRect(rect, "Line", 14, ly + 1, 38, 1).gameObject, TabStripe, raycast: false);
         }
 
-        MakeLabel(rect, "InfoText", "INFO+", 4, 0, 56, tabH, 16, TextMain, TextAlignmentOptions.Center, bold: true);
+        MakeLabel(rect, "InfoText", "INFO+", 4, 0, 56, tabH, 16, TextMain, TextAlignmentOptions.Center, infoSample);
 
         // Right light-gray handle with left-pointing arrow.
         var handle = TopRect(rect, "Handle", tabW - 20, 3, 17, tabH - 6);
         AddSolid(handle.gameObject, TabHandle, raycast: false);
-        MakeLabel(handle, "Arrow", "◄", 0, 0, 17, tabH - 6, 12, TabInk, TextAlignmentOptions.Center, bold: true);
+        MakeLabel(handle, "Arrow", "◄", 0, 0, 17, tabH - 6, 12, TabInk, TextAlignmentOptions.Center);
 
         return rect.gameObject;
     }
@@ -155,19 +155,21 @@ internal sealed partial class Panel
         iconImg.sprite = IconFor(stat);
         iconImg.color = Rgb(0xcfd3ce);
 
+        // Reserve a separate numeric column even for RecoilReturnPathDampingHandRotation.
+        int valueX = rowW - 156;
         MakeLabel(
             track,
             "Name",
             StatTitle(stat),
-            26, 0, 170, RowHeight - 2,
-            13, TextMain, TextAlignmentOptions.MidlineLeft, bold: false);
+            26, 0, valueX - 30, RowHeight - 2,
+            13, TextMain, TextAlignmentOptions.MidlineLeft, nameSample);
 
         var valueText = MakeLabel(
             track,
             "Value",
             "",
-            190, 0, rowW - 200, RowHeight - 2,
-            13, TextMain, TextAlignmentOptions.MidlineRight, bold: true);
+            valueX, 0, 146, RowHeight - 2,
+            13, TextMain, TextAlignmentOptions.MidlineRight, valueSample);
 
         return new RowView
         {
@@ -191,7 +193,7 @@ internal sealed partial class Panel
             "Status",
             "",
             6, 0, Width - Padding * 2 - 12, FooterHeight,
-            11, TextMuted, TextAlignmentOptions.MidlineLeft, bold: false);
+            11, TextMuted, TextAlignmentOptions.MidlineLeft);
     }
 
     private static Color Rgb(int hex, float alpha = 1f) => new(
@@ -265,17 +267,34 @@ internal sealed partial class Panel
         int size,
         Color color,
         TextAlignmentOptions alignment,
-        bool bold)
+        TMP_Text sample = null)
     {
         var text = TopRect(parent, name, x, y, width, height).gameObject.AddComponent<TextMeshProUGUI>();
         text.raycastTarget = false;
-        if (font)
+        bool matchSize = sample && sample.font;
+        if (!matchSize) sample = nameSample;
+        float preferred = size;
+        if (sample && sample.font)
         {
-            text.font = font;
+            // Borrow the native TMP assets; never instantiate a material or edit the
+            // native widget. Do not inherit forced upper/lowercase for field IDs.
+            text.font = sample.font;
+            if (sample.fontSharedMaterial) text.fontSharedMaterial = sample.fontSharedMaterial;
+            text.fontStyle = sample.fontStyle & (FontStyles.Bold | FontStyles.Italic);
+            text.fontWeight = sample.fontWeight;
+            text.characterSpacing = sample.characterSpacing;
+            text.wordSpacing = sample.wordSpacing;
+            if (matchSize && sample.fontSize > 0) preferred = sample.fontSize;
         }
 
-        text.fontSize = size;
-        text.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+        text.fontSize = preferred;
+        if (matchSize || name == "Name" || name == "Value")
+        {
+            // Shrink only when the native size would clip a long ID or comparison.
+            text.fontSizeMin = Math.Min(9f, preferred);
+            text.fontSizeMax = preferred;
+            text.enableAutoSizing = true;
+        }
         text.color = color;
         text.alignment = alignment;
         text.textWrappingMode = TextWrappingModes.NoWrap;

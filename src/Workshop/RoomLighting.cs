@@ -8,32 +8,60 @@ namespace EnhancedGunsmith;
 
 internal static class RoomLighting
 {
-    private const string Auto = "跟随藏身处", Off = "关闭", Wax = "一级 · 烛光", Bulb = "二级 · 白炽灯",
-        Tube = "三级 · 荧光灯", Classic = "旧版冷补光";
-    private static ConfigEntry<string> mode;
+    // F12 calls ToString for the current value and every dropdown item. BepInEx
+    // serializes separately so switching languages never changes the stored choice.
+    private readonly record struct Option(LightGroup Group, string Saved, string English)
+    {
+        public override string ToString() => Language.Pick(Saved, English);
+    }
+
+    private static readonly Option[] Choices =
+    {
+        new(LightGroup.Auto, "跟随藏身处", "Follow Hideout"),
+        new(LightGroup.Off, "关闭", "Off"),
+        new(LightGroup.Candles, "一级 · 烛光", "1 - Candles"),
+        new(LightGroup.Bulbs, "二级 · 白炽灯", "2 - Incandescent"),
+        new(LightGroup.Fluorescent, "三级 · 荧光灯", "3 - Fluorescent"),
+        new(LightGroup.Classic, "旧版冷补光", "Legacy Cool Fill")
+    };
+    private static ConfigEntry<Option> mode;
     private static ConfigEntry<float> desk, ambient;
     private static ConfigEntry<bool> shadows;
 
-    internal static void Bind(ConfigFile config)
+    private static Option Parse(string value)
     {
-        const string section = "三维工作台";
-        // Preserve the old key so updating does not reset the player's preferred task light.
-        desk = config.Bind(section, "02 灯光亮度", 1f, new ConfigDescription(
-            "台灯聚光和灯泡的亮度，与环境光分开。设为 0 可单独观察环境光。", new AcceptableValueRange<float>(0f, LightingPlan.MaxDesk)));
-        shadows = config.Bind(section, "03 实时投影", true, "为台灯主光申请实时阴影。受客户端画质和模型材质限制，不修改全局画质。");
-        mode = config.Bind(section, "09 环境光档位", Auto, new ConfigDescription(
-            "跟随藏身处选中的照明和供电状态，或固定预览一组灯。与工作台等级独立，不改存档。",
-            new AcceptableValueList<string>(Auto, Off, Wax, Bulb, Tube, Classic)));
-        ambient = config.Bind(section, "10 环境光亮度", 1f, new ConfigDescription(
-            "只调节当前环境灯组。1 为标定亮度，0 为关闭。若藏身处关灯或停电，可先手动选档。",
-            new AcceptableValueRange<float>(0f, LightingPlan.MaxAmbient)));
+        foreach (var choice in Choices)
+            if (choice.Saved == value || choice.English == value) return choice;
+        return Choices[0];
     }
 
-    internal static LightGroup Selection => mode.Value switch
+    internal static void Bind(ConfigFile config)
     {
-        Off => LightGroup.Off, Wax => LightGroup.Candles, Bulb => LightGroup.Bulbs,
-        Tube => LightGroup.Fluorescent, Classic => LightGroup.Classic, _ => LightGroup.Auto
-    };
+        const string section = MenuText.Workshop;
+        if (!TomlTypeConverter.CanConvert(typeof(Option)))
+            TomlTypeConverter.AddConverter(typeof(Option), new TypeConverter
+            {
+                ConvertToString = (value, _) => ((Option)value).Saved,
+                ConvertToObject = (text, _) => Parse(text)
+            });
+        desk = MenuText.Bind(config, section, "02 灯光亮度", "02 Desk Lamp Brightness", 1f,
+            "台灯聚光和灯泡的亮度，与环境光分开。设为 0 可单独观察环境光。",
+            "Adjust the desk lamp independently. Set to 0 to see ambient light alone.",
+            new AcceptableValueRange<float>(0f, LightingPlan.MaxDesk));
+        shadows = MenuText.Bind(config, section, "03 实时投影", "03 Real-Time Shadows", true,
+            "为台灯主光申请实时阴影。受客户端画质和模型材质限制，不修改全局画质。",
+            "Request real-time shadows for the desk lamp. Depends on graphics settings and materials. Does not change global quality.");
+        mode = MenuText.Bind(config, section, "09 环境光档位", "09 Ambient Lighting", Choices[0],
+            "跟随藏身处选中的照明和供电状态，或固定预览一组灯。与工作台等级独立，不改存档。",
+            "Follow hideout lighting and power, or preview a fixed light set. Independent of workbench level. Does not change your save.",
+            new AcceptableValueList<Option>(Choices));
+        ambient = MenuText.Bind(config, section, "10 环境光亮度", "10 Ambient Brightness", 1f,
+            "只调节当前环境灯组。1 为标定亮度，0 为关闭。若藏身处关灯或停电，可先手动选档。",
+            "Adjust only the selected ambient lights. 1 is calibrated brightness, 0 is off. If the hideout is dark, choose a light set first.",
+            new AcceptableValueRange<float>(0f, LightingPlan.MaxAmbient));
+    }
+
+    internal static LightGroup Selection => mode.Value.Group;
 
     internal static LightingPlan Plan(LightGroup resolved) => new(resolved, desk.Value, ambient.Value, shadows.Value);
 }

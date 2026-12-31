@@ -8,6 +8,8 @@
 
 这个模组主要实现了通过配件系统对枪械隐藏属性的编辑、通过生成一个在内存中的暂存预设允许玩家去靶场直接试枪、以及预设编辑界面背景的替换和3d场景挂载。下面详细介绍每个功能。
 
+属性面板、操作提示和 F12 菜单跟随游戏语言。中文客户端保留中文名称，其他语言使用英文，隐藏属性直接显示字段 ID。切换游戏语言后，重新打开 F12 即可刷新菜单，原设置不变。
+
 ### 1、隐藏属性编辑
 （1）这个模组将以下的枪械模板字段加入了可被配件调整数值的范畴：
 
@@ -91,6 +93,8 @@ $$
 
 This mod lets attachments change hidden weapon stats, stores a temporary copy of your build in memory so you can try it at the Shooting Range, and brings your Hideout Workbench into the preset editor as a full 3D scene. Here's how each feature works.
 
+If your game is set to any language other than Chinese, the stats panel, notifications and F12 menu appear in English. The panel uses the original field IDs as stat names. Reopen F12 after switching languages. Your settings stay the same.
+
 ### 1. Hidden weapon stats
 
 Attachments can now modify the following six weapon template fields:
@@ -124,7 +128,7 @@ To change $a$ and $b$, open `BepInEx/plugins/EnhancedGunsmith/attachments.json` 
 
 ### 2. Try a build at the Shooting Range
 
-Open the **F12** menu and bind **Store Preset** (`02 暂存预设`). Open a complete build in the preset editor and press that hotkey to store a copy in memory. You can store an unfinished build, but the range won't let you test it until all essential parts are in place.
+Open **F12 → Enhanced Gunsmith → Hotkeys** and bind **02 Store Preset**. Open a complete build in the preset editor and press that hotkey to store a copy in memory. You can store an unfinished build, but the range won't let you test it until all essential parts are in place.
 
 Head to the Shooting Range in your Hideout and press the **same hotkey** to draw a test copy of the weapon. The mod fills the magazine with the weapon's default ammunition. If you started with a weapon from your stash, the test copy keeps any compatible rounds already in its magazine and tops it off with the default ammo.
 

@@ -62,7 +62,8 @@ internal sealed class RangeTrial
             if (!Preset.BelongsTo(p.ProfileId))
             {
                 if (Preset.Stored) Preset.Clear();
-                Workbench.Notify($"请先在预设编辑器按 {Hotkeys.Store.Label} 暂存本存档的武器", warning: true);
+                Workbench.Notify(Language.Pick($"请先在预设编辑器按 {Hotkeys.Store.Label} 暂存本存档的武器",
+                    $"Press {Hotkeys.Store.Label} in the preset editor to store a build for this profile first."), warning: true);
                 return;
             }
             current = new RangeTrial { owner = local, player = p, range = p.ShootingRangeInventory };
@@ -72,7 +73,7 @@ internal sealed class RangeTrial
         {
             Clear();
             Plugin.Warn("range", e);
-            Workbench.Notify("靶场试用未完成，请查看 BepInEx 日志", warning: true);
+            Workbench.Notify(Language.Pick("靶场试用未完成，请查看 BepInEx 日志", "Range trial failed. Check the BepInEx log."), warning: true);
         }
     }
 
@@ -123,12 +124,12 @@ internal sealed class RangeTrial
     {
         if (!SameRange())
         {
-            Stop("靶场独立库存尚未就绪，请稍后重试");
+            Stop(Language.Pick("靶场独立库存尚未就绪，请稍后重试", "Range inventory not ready. Try again shortly."));
             return;
         }
         if (!CanSwitch())
         {
-            Stop("请面向靶位，等待当前动作结束后再试");
+            Stop(Language.Pick("请面向靶位，等待当前动作结束后再试", "Face the targets and finish your current action, then try again."));
             return;
         }
         originalHands = player.HandsController.Pointer;
@@ -144,7 +145,7 @@ internal sealed class RangeTrial
         cancel = new CancellationTokenSource();
         load = RangeWeapon.Load(weapon, cancel.Token, out pool);
         Plugin.Logger.LogInfo($"[EG:range] loading tpl={weapon.StringTemplateId} rounds={rounds}");
-        if (!load.IsCompleted) Workbench.Notify("正在加载靶场试用枪…");
+        if (!load.IsCompleted) Workbench.Notify(Language.Pick("正在加载靶场试用枪…", "Loading trial weapon..."));
     }
 
     private void Update(bool pressed, bool listen)
@@ -176,30 +177,32 @@ internal sealed class RangeTrial
             {
                 stage = Stage.Held;
                 Plugin.Logger.LogInfo($"[EG:range] held tpl={weapon.StringTemplateId} local={player.IsYourPlayer}");
-                Workbench.Notify($"已取出试用枪（{rounds} 发）— 原武器键切枪，{Hotkeys.Store.Label} 收起");
+                Workbench.Notify(Language.Pick($"已取出试用枪（{rounds} 发）— 原武器键切枪，{Hotkeys.Store.Label} 收起",
+                    $"Trial ready ({rounds} rounds). Use a weapon key to switch or {Hotkeys.Store.Label} to stow."));
             }
             else if (player.ProcessStatus == Player.EProcessStatus.None || Time.unscaledTime > deadline)
             {
-                Stop("未取出试用枪，已保留游戏当前的持枪状态");
+                Stop(Language.Pick("未取出试用枪，已保留游戏当前的持枪状态",
+                    "Could not draw the trial weapon. Your current equipment is unchanged."));
             }
             return;
         }
 
         if (!listen || !CanSwitch() || player.HandsController.Pointer != originalHands)
         {
-            Stop("操作状态已改变，已取消试用加载");
+            Stop(Language.Pick("操作状态已改变，已取消试用加载", "Action changed. Trial loading canceled."));
             return;
         }
         if (Time.unscaledTime > deadline)
         {
-            Stop("靶场试用资源加载超时，请重试");
+            Stop(Language.Pick("靶场试用资源加载超时，请重试", "Trial weapon load timed out. Try again."));
             return;
         }
         if (!load.IsCompleted) return;
         if (load.IsFaulted || load.IsCanceled || !RangeWeapon.Ready(weapon, pool))
         {
             if (load.IsFaulted) Plugin.Logger.LogWarning($"[EG:range] {load.Exception}");
-            Stop("试用枪模型未就绪，未切换武器");
+            Stop(Language.Pick("试用枪模型未就绪，未切换武器", "Trial model not ready. Weapon unchanged."));
             return;
         }
         cancel.Dispose();
@@ -207,7 +210,7 @@ internal sealed class RangeTrial
         load = null;
         if (weapon.Owner?.Pointer != range.Pointer || weapon.CheckAction(null).Failed)
         {
-            Stop("试用枪状态已变化，未切换武器");
+            Stop(Language.Pick("试用枪状态已变化，未切换武器", "Trial state changed. Weapon unchanged."));
             return;
         }
 

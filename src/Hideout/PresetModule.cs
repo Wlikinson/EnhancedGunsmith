@@ -47,7 +47,8 @@ internal sealed class PresetModule() : EditorModule("presets", ModuleSettings.Pr
         catch (Exception e)
         {
             Plugin.Warn("snapshot", e);
-            Workbench.Notify("暂存预设失败，请查看 BepInEx 日志", warning: true);
+            Workbench.Notify(Language.Pick("暂存预设失败，请查看 BepInEx 日志",
+                "Could not store the preset. Check the BepInEx log."), warning: true);
         }
     }
 }

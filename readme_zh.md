@@ -2,20 +2,17 @@
 
 这个模组主要实现了通过配件系统对枪械隐藏属性的编辑、通过生成一个在内存中的暂存预设允许玩家去靶场直接试枪、以及预设编辑界面背景的替换和3d场景挂载。下面详细介绍每个功能。
 
+属性面板、操作提示和 F12 菜单跟随游戏语言。中文客户端保留中文名称，其他语言使用英文，隐藏属性直接显示字段 ID。切换游戏语言后，重新打开 F12 即可刷新菜单，原设置不变。
+
 ### 1、隐藏属性编辑
 （1）这个模组将以下的枪械模板字段加入了可被配件调整数值的范畴：
 
-  1.recolDispersion
-
-  2.recoilCategoryHandDampingRotation
-  
-  3.recoilcamera
-
-  4.recoilDampingHandRotation
-
-  5.recoilReturnPathDampingHandRotation
-
-  6.recoilReturnSpeedHandRotation
+1. `RecolDispersion`
+2. `RecoilCategoryMultiplierHandRotation`
+3. `RecoilCamera`
+4. `RecoilDampingHandRotation`
+5. `RecoilReturnPathDampingHandRotation`
+6. `RecoilReturnSpeedHandRotation`
 
 除此之外，本模组会通过直接操作通过计算方法得到的、用于判断过摆和开镜速度的真实人机来体现一部分机制。如果枪械上装有能影响开镜动画、切枪动画速度的配件则不保证和动作替换类模组的兼容性。
 

@@ -11,7 +11,7 @@ internal static class HideoutEntry
 {
     // InteractionButton localizes this key itself (ch: 编辑预设, en: EDIT BUILD).
     private const string EditBuild = "Editbuild";
-    private const string ResumeBuild = "继续编辑暂存预设";
+    private const string ResumeZh = "继续编辑暂存预设", ResumeEn = "Resume Stored Preset";
 
     // Screen creation may be queued. Correlate by the unique source ID, not by the next
     // screen to open or the weapon template. Never keep a reference to a trial or editor item.
@@ -100,7 +100,7 @@ internal static class HideoutEntry
             for (int i = 0; i < actions.Count; i++)
             {
                 string name = actions[i]?.Name;
-                hasResume |= name == ResumeBuild;
+                hasResume |= name is ResumeZh or ResumeEn;
                 hasBrowser |= name == EditBuild;
             }
 
@@ -109,7 +109,7 @@ internal static class HideoutEntry
             {
                 actions.Add(new InteractionAction
                 {
-                    Name = ResumeBuild,
+                    Name = Language.Pick(ResumeZh, ResumeEn),
                     Action = (Action)(() => Open(__0, __1, menu, resume: true))
                 });
             }
@@ -143,7 +143,7 @@ internal static class HideoutEntry
             var show = ui ? ui.OnShowWeaponBuildsField : null;
             if (show == null)
             {
-                Workbench.Notify("预设编辑器尚未就绪，请稍后重试", warning: true);
+                Workbench.Notify(Language.Pick("预设编辑器尚未就绪，请稍后重试", "Preset editor not ready. Try again shortly."), warning: true);
                 return;
             }
             if (resume)
@@ -151,12 +151,14 @@ internal static class HideoutEntry
                 string id = ResumeProfile(owner);
                 if (id == null)
                 {
-                    Workbench.Notify("当前存档没有暂存预设，请重新看向工作台", warning: true);
+                    Workbench.Notify(Language.Pick("当前存档没有暂存预设，请重新看向工作台",
+                        "No stored build for this profile. Look at the workbench again."), warning: true);
                     return;
                 }
                 if (owner.HideoutPlayer.IsUpdateHideoutPlayerInventoryInProgress)
                 {
-                    Workbench.Notify("藏身处库存更新中，请稍后再试", warning: true);
+                    Workbench.Notify(Language.Pick("藏身处库存更新中，请稍后再试",
+                        "Hideout inventory updating. Try again shortly."), warning: true);
                     return;
                 }
 
@@ -180,7 +182,8 @@ internal static class HideoutEntry
         catch (Exception e)
         {
             Plugin.Warn("hideout-edit", e);
-            Workbench.Notify("无法打开预设编辑器，请查看 BepInEx 日志", warning: true);
+            Workbench.Notify(Language.Pick("无法打开预设编辑器，请查看 BepInEx 日志",
+                "Could not open the preset editor. Check the BepInEx log."), warning: true);
         }
     }
 
@@ -200,7 +203,8 @@ internal static class HideoutEntry
             || build == null || build.CurrentAddress != null || string.IsNullOrEmpty(build.Id) || build.Id == request.Item)
         {
             __0.BuildItem = null;
-            Workbench.Notify("暂存预设已失效，已返回预设列表", warning: true);
+            Workbench.Notify(Language.Pick("暂存预设已失效，已返回预设列表",
+                "Stored build no longer available. Returned to the preset list."), warning: true);
             return;
         }
         skipPickerId = build.Id;

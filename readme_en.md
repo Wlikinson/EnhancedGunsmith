@@ -2,6 +2,8 @@
 
 This mod lets attachments change hidden weapon stats, stores a temporary copy of your build in memory so you can try it at the Shooting Range, and brings your Hideout Workbench into the preset editor as a full 3D scene. Here's how each feature works.
 
+If your game is set to any language other than Chinese, the stats panel, notifications and F12 menu appear in English. The panel uses the original field IDs as stat names. Reopen F12 after switching languages. Your settings stay the same.
+
 ## 1. Hidden weapon stats
 
 Attachments can now modify the following six weapon template fields:
@@ -35,7 +37,7 @@ To change $a$ and $b$, open `BepInEx/plugins/EnhancedGunsmith/attachments.json` 
 
 ## 2. Try a build at the Shooting Range
 
-Open the **F12** menu and bind **Store Preset** (`02 暂存预设`). Open a complete build in the preset editor and press that hotkey to store a copy in memory. You can store an unfinished build, but the range won't let you test it until all essential parts are in place.
+Open **F12 → Enhanced Gunsmith → Hotkeys** and bind **02 Store Preset**. Open a complete build in the preset editor and press that hotkey to store a copy in memory. You can store an unfinished build, but the range won't let you test it until all essential parts are in place.
 
 Head to the Shooting Range in your Hideout and press the **same hotkey** to draw a test copy of the weapon. The mod fills the magazine with the weapon's default ammunition. If you started with a weapon from your stash, the test copy keeps any compatible rounds already in its magazine and tops it off with the default ammo.
 

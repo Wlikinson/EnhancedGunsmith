@@ -124,6 +124,9 @@ static class EntryCheck
         player.IsYourPlayer = false; Check(Options().Count == 2, "not local"); player.IsYourPlayer = true;
 
         var trial = Preset.Copy;
+        Language.Select("fr");
+        Check(Options()[1].Name == "Resume Stored Preset", "English fallback for non-Chinese clients");
+        Language.Select("ch");
         var menu = Options();
         Check(menu.Count == 3 && menu[0] == native && menu[1].Name == "继续编辑暂存预设" && menu[2].Name == "Editbuild",
             "order and deduplication");

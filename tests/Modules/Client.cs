@@ -19,6 +19,15 @@ namespace BepInEx.Configuration
         public ConfigEntry<T> Bind<T>(string section, string key, T value, string help) => new(value);
     }
 }
+namespace EnhancedGunsmith
+{
+    static class MenuText
+    {
+        internal const string Modules = "Modules";
+        internal static BepInEx.Configuration.ConfigEntry<T> Bind<T>(BepInEx.Configuration.ConfigFile file,
+            string section, string key, string name, T value, string zh, string en) => file.Bind(section, key, value, en);
+    }
+}
 namespace HarmonyLib
 {
     static class AccessTools { public static string DeclaredMethod(Type t, string name) => name; }

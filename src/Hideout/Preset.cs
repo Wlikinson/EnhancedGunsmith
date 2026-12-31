@@ -95,7 +95,8 @@ internal static class Preset
         string id = editor._profile?.Id;
         if (weapon == null || string.IsNullOrEmpty(id))
         {
-            Workbench.Notify($"{Hotkeys.Store.Label}: 当前无武器可暂存", warning: true);
+            Workbench.Notify(Language.Pick($"{Hotkeys.Store.Label}: 当前无武器可暂存",
+                $"{Hotkeys.Store.Label}: No weapon to store."), warning: true);
             return;
         }
 
@@ -104,7 +105,8 @@ internal static class Preset
         snapshot = copy;
         profile = id;
         Plugin.Logger.LogInfo($"[EG:ram] STORED / {count} ITEMS / tpl={weapon.StringTemplateId}");
-        Workbench.Notify($"已暂存预设 ({count} 件) — 靶场按 {Hotkeys.Store.Label} 试用，工作台可继续编辑或按 {Hotkeys.Recall.Label} 展示");
+        Workbench.Notify(Language.Pick($"已暂存预设 ({count} 件) — 靶场按 {Hotkeys.Store.Label} 试用，工作台可继续编辑或按 {Hotkeys.Recall.Label} 展示",
+            $"Stored {count} parts. Range: {Hotkeys.Store.Label} to test. Bench: resume editing or {Hotkeys.Recall.Label} to display."));
     }
 
     internal static void Toggle()
@@ -112,13 +114,14 @@ internal static class Preset
         if (Showing)
         {
             Release();
-            Workbench.Notify("已收回工作台展示模型");
+            Workbench.Notify(Language.Pick("已收回工作台展示模型", "Removed the model from the workbench."));
             return;
         }
 
         if (!Stored)
         {
-            Workbench.Notify($"尚未暂存武器 — 请先在预设界面按 {Hotkeys.Store.Label} 暂存", warning: true);
+            Workbench.Notify(Language.Pick($"尚未暂存武器 — 请先在预设界面按 {Hotkeys.Store.Label} 暂存",
+                $"No stored build. Press {Hotkeys.Store.Label} in the preset editor first."), warning: true);
             return;
         }
 
@@ -126,20 +129,21 @@ internal static class Preset
         var area = BenchAnchor.Find();
         if (!local || !local.HideoutPlayer || !area)
         {
-            Workbench.Notify($"请先进入藏身处工作台再按 {Hotkeys.Recall.Label}", warning: true);
+            Workbench.Notify(Language.Pick($"请先进入藏身处工作台再按 {Hotkeys.Recall.Label}",
+                $"Visit the hideout workbench before pressing {Hotkeys.Recall.Label}."), warning: true);
             return;
         }
 
         if (profile != local.HideoutPlayer.ProfileId)
         {
             Clear();
-            Workbench.Notify("存档已切换，已清空暂存预设", warning: true);
+            Workbench.Notify(Language.Pick("存档已切换，已清空暂存预设", "Profile changed. Stored preset cleared."), warning: true);
             return;
         }
 
         if (local.HideoutPlayer.IsUpdateHideoutPlayerInventoryInProgress)
         {
-            Workbench.Notify("藏身处库存更新中，请稍后再试", warning: true);
+            Workbench.Notify(Language.Pick("藏身处库存更新中，请稍后再试", "Hideout inventory updating. Try again shortly."), warning: true);
             return;
         }
 
@@ -159,13 +163,15 @@ internal static class Preset
             preview.SetupItemPreview(model, setAsClosest: false, enableWeaponLights: false);
             Plugin.Logger.LogInfo(
                 $"[EG:recall] cloned={count} tpl={model.StringTemplateId} range={local.InShootingRange}");
-            Workbench.Notify($"正在工作台加载暂存模型 ({count} 件) — 再按 {Hotkeys.Recall.Label} 收回");
+            Workbench.Notify(Language.Pick($"正在工作台加载暂存模型 ({count} 件) — 再按 {Hotkeys.Recall.Label} 收回",
+                $"Loading {count} parts on the bench. Press {Hotkeys.Recall.Label} again to remove."));
         }
         catch (Exception e)
         {
             Release();
             Plugin.Warn("recall", e);
-            Workbench.Notify("召回模型失败，请查看 BepInEx 日志", warning: true);
+            Workbench.Notify(Language.Pick("召回模型失败，请查看 BepInEx 日志",
+                "Could not display the model. Check the BepInEx log."), warning: true);
         }
     }
 
@@ -198,7 +204,7 @@ internal static class Preset
             if (Time.unscaledTime > deadline)
             {
                 Release();
-                Workbench.Notify("暂存模型加载超时，已自动回收", warning: true);
+                Workbench.Notify(Language.Pick("暂存模型加载超时，已自动回收", "Model loading timed out. Preview removed."), warning: true);
                 return;
             }
 
@@ -236,7 +242,8 @@ internal static class Preset
 
             placed = true;
             Plugin.Logger.LogInfo($"[EG:placed] workbench={target} bounds={bounds.size} renderers={layers.Count}");
-            Workbench.Notify($"已在工作台展示暂存枪械 — 再按 {Hotkeys.Recall.Label} 收回");
+            Workbench.Notify(Language.Pick($"已在工作台展示暂存枪械 — 再按 {Hotkeys.Recall.Label} 收回",
+                $"Stored build on display. Press {Hotkeys.Recall.Label} again to remove."));
         }
         catch (Exception e)
         {

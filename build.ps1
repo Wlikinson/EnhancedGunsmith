@@ -46,7 +46,7 @@ if ($Check) {
         "$dir\EnhancedGunsmith.dll" "$root\assets\Bay06.egscene"
     if ($LASTEXITCODE) { throw 'Offline checks failed' }
     # Run the real range and workbench handlers against a deterministic simulated client.
-    $range = @(Sources 'src\Range') + @(Sources 'tests\Range') + "$root\src\Hideout\HideoutEntry.cs"
+    $range = @(Sources 'src\Range') + @(Sources 'tests\Range') + "$root\src\Hideout\HideoutEntry.cs" + "$root\src\Editor\Language.cs"
     & $Csc @opts /target:exe "/out:$tmp\RangeCheck.dll" @net @range
     if ($LASTEXITCODE) { throw 'Range check compilation failed' }
     & dotnet exec --runtimeconfig "$tmp\Check.runtimeconfig.json" "$tmp\RangeCheck.dll" "$Game\SPT_Runtime\SPT_Data\database"
@@ -70,7 +70,7 @@ if ($Check) {
 
     # Exercise the actual module dispatcher, switches and live stat hooks with a small game double.
     $modules = @(Sources 'src\Stats') + @(Sources 'tests\Modules')
-    $modules += 'Editor\ModuleSettings','Editor\EditorModule','Editor\Workbench','Workshop\BackgroundModule',`
+    $modules += 'Editor\Language','Editor\ModuleSettings','Editor\EditorModule','Editor\Workbench','Workshop\BackgroundModule',`
         'Hideout\PresetModule' | ForEach-Object { Join-Path $root "src\$_.cs" }
     & $Csc @opts /target:exe "/out:$tmp\ModuleCheck.dll" @net @modules
     if ($LASTEXITCODE) { throw 'Module check compilation failed' }

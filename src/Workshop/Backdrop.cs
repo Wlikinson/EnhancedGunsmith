@@ -24,24 +24,40 @@ internal static class Backdrop
     private static PreviewBinding binding;
     private static IntPtr resetItem;
 
-    internal static void Install(ConfigFile config, Harmony harmony)
+    private static void Bind(ConfigFile config)
     {
-        const string section = "三维工作台";
-        startInWorkshop = config.Bind(section, "01 默认开启", true, "登录后首次进入预设时使用三维工作台。当前会话可用工作台背景快捷键切换。");
+        const string section = MenuText.Workshop;
+        startInWorkshop = MenuText.Bind(config, section, "01 默认开启", "01 Start in 3D", true,
+            "登录后首次进入预设时使用三维工作台。当前会话可用工作台背景快捷键切换。",
+            "Use the 3D workbench when you first open the editor after login. Use the background hotkey to switch during the session.");
         RoomLighting.Bind(config);
 
-        preferNative = config.Bind(section, "04 优先原生工作台", true, "登录后首次进入三维模式使用藏身处工作台，否则使用 Bay 06。可用背景键切换。");
-        tier = config.Bind(section, "05 原生工作台等级", 0, new ConfigDescription(
-            "0 跟随角色（未建造时显示一级），1 至 3 仅更换预览布景，不改变存档。", new AcceptableValueRange<int>(0, 3)));
-        preload = config.Bind(section, "06 允许预载藏身处", true, "未加载时请求游戏预载藏身处地图，增加内存占用。关闭后须先进入藏身处。 ");
-        tabletop = config.Bind(section, "07 贴桌改装", true, "原生工作台中让武器侧放，随旋转和配件高度沿桌面法线上下移动。关闭恢复悬浮预览。实时生效。");
+        preferNative = MenuText.Bind(config, section, "04 优先原生工作台", "04 Prefer Hideout Bench", true,
+            "登录后首次进入三维模式使用藏身处工作台，否则使用 Bay 06。可用背景键切换。",
+            "Start in the hideout instead of Bay 06. Use the background hotkey to switch.");
+        tier = MenuText.Bind(config, section, "05 原生工作台等级", "05 Workbench Level", 0,
+            "0 跟随角色（未建造时显示一级），1 至 3 仅更换预览布景，不改变存档。",
+            "0 follows your profile (level 1 if unbuilt). Levels 1-3 override the preview only, not your save.",
+            new AcceptableValueRange<int>(0, 3));
+        preload = MenuText.Bind(config, section, "06 允许预载藏身处", "06 Preload Hideout", true,
+            "未加载时请求游戏预载藏身处地图，增加内存占用。关闭后须先进入藏身处。",
+            "Load the hideout map on demand. Uses more memory. If off, visit the hideout first.");
+        tabletop = MenuText.Bind(config, section, "07 贴桌改装", "07 Tabletop Mode", true,
+            "原生工作台中让武器侧放，随旋转和配件高度沿桌面法线上下移动。关闭恢复悬浮预览。实时生效。",
+            "Rest the weapon on the hideout bench. Height adjusts as you rotate or change parts. Turn off to float the weapon.");
+        fade = MenuText.Bind(config, section, "08 遮挡虚化", "08 Fade Obstructions", true,
+            "预览区左拖转枪，右拖环视。挡住枪械的工作台、台灯等布景暂时半透明，移开后还原。关闭此项不影响环视。",
+            "Left-drag to rotate the weapon, right-drag to orbit. Fade scenery blocking the weapon. Turning this off does not disable orbiting.");
+    }
 
+    internal static void Install(ConfigFile config, Harmony harmony)
+    {
+        Bind(config);
         // An async rebuild may return and reborrow the very same prefab between two frames.
         // Do not change pooled renderers unless we can release them before that happens.
         harmony.Patch(AccessTools.DeclaredMethod(typeof(WeaponPreview), nameof(WeaponPreview.DestroyOriginalObject)),
             prefix: new HarmonyMethod(typeof(Backdrop), nameof(BeforeReturn)));
         installed = true;
-        fade = config.Bind(section, "08 遮挡虚化", true, "预览区左拖转枪，右拖环视。挡住枪械的工作台、台灯等布景暂时半透明，移开后还原。关闭此项不影响环视。");
         try { PreviewOrbit.Install(harmony); }
         catch (Exception e) { Plugin.Warn("orbit-disabled", e); }
     }
@@ -64,16 +80,17 @@ internal static class Backdrop
         mode = BackgroundCycle.Next(mode, installed, HideoutView.Available);
         if (!installed && !HideoutView.Available)
         {
-            Workbench.Notify("三维工作台不可用，可在藏身处取景后使用快照", warning: true);
+            Workbench.Notify(Language.Pick("三维工作台不可用，可在藏身处取景后使用快照",
+                "3D workbench unavailable. You can take a snapshot in the hideout instead."), warning: true);
             return;
         }
 
         Workbench.Notify(mode switch
         {
-            Mode.Native => "工作台背景：原生藏身处 · 1:1",
-            Mode.Workshop => "工作台背景：Bay 06",
-            Mode.Still => "工作台背景：藏身处快照",
-            _ => "工作台背景：原版"
+            Mode.Native => Language.Pick("工作台背景：原生藏身处 · 1:1", "Background: Hideout (1:1)"),
+            Mode.Workshop => Language.Pick("工作台背景：Bay 06", "Background: Bay 06"),
+            Mode.Still => Language.Pick("工作台背景：藏身处快照", "Background: Hideout snapshot"),
+            _ => Language.Pick("工作台背景：原版", "Background: Original")
         });
     }
 
@@ -85,6 +102,9 @@ internal static class Backdrop
         if (selected && selected.GetComponent<TMPro.TMP_InputField>()) return;
         resetItem = editor.Item?.Pointer ?? IntPtr.Zero;
     }
+
+    private static void NotifyReset() => Workbench.Notify(Language.Pick(
+        "已复位武器姿态、相机方位和视距", "Weapon pose, camera angle and zoom reset."));
 
     private static bool Ready(WeaponPreview preview)
     {
@@ -109,7 +129,8 @@ internal static class Backdrop
         catch (Exception e)
         {
             Plugin.Warn("pose-reset", e);
-            Workbench.Notify("姿态复位失败，请查看 BepInEx 日志", warning: true);
+            Workbench.Notify(Language.Pick("姿态复位失败，请查看 BepInEx 日志",
+                "Could not reset the view. Check the BepInEx log."), warning: true);
             return false;
         }
     }
@@ -137,13 +158,14 @@ internal static class Backdrop
             bool readyToBind = Ready(preview);
             if (requested && (!readyToBind || editor.RefreshingWeapon || preview._currentItem?.Pointer != item))
             {
-                Workbench.Notify("请等待武器预览加载完成后再复位", warning: true);
+                Workbench.Notify(Language.Pick("请等待武器预览加载完成后再复位",
+                    "Wait for the weapon preview to load before resetting the view."), warning: true);
                 requested = false;
             }
 
             if (!workshop)
             {
-                if (requested && ResetPose(editor, preview)) Workbench.Notify("已复位武器姿态、相机方位和视距");
+                if (requested && ResetPose(editor, preview)) NotifyReset();
                 if (mode == Mode.Still)
                 {
                     if (HideoutView.Available) HideoutView.Bind(editor);
@@ -181,7 +203,7 @@ internal static class Backdrop
             // would be destroyed again the moment the map arrives.
             if (mode == Mode.Native && set == null)
             {
-                if (requested && ResetPose(editor, preview)) Workbench.Notify("已复位武器姿态、相机方位和视距");
+                if (requested && ResetPose(editor, preview)) NotifyReset();
                 PreviewOrbit.Sync(editor, preview, null, null, false);
                 return;
             }
@@ -211,7 +233,7 @@ internal static class Backdrop
                 pending.ReportReady(timer.ElapsedMilliseconds);
                 pending = null;
             }
-            if (reset) Workbench.Notify("已复位武器姿态、相机方位和视距");
+            if (reset) NotifyReset();
         }
         catch (Exception e)
         {
@@ -220,14 +242,16 @@ internal static class Backdrop
                 mode = Mode.Workshop;
                 Close();
                 Plugin.Warn("native-fallback", e);
-                Workbench.Notify("原生工作台暂不可用，已切回 Bay 06。可进入藏身处后重试", warning: true);
+                Workbench.Notify(Language.Pick("原生工作台暂不可用，已切回 Bay 06。可进入藏身处后重试",
+                    "Hideout bench unavailable. Switched to Bay 06. Visit the hideout and try again."), warning: true);
                 return;
             }
 
             mode = Mode.Original;
             Close();
             Plugin.Warn("workshop-fallback", e);
-            Workbench.Notify("工作台加载失败，已恢复原版背景。请查看 BepInEx 日志", warning: true);
+            Workbench.Notify(Language.Pick("工作台加载失败，已恢复原版背景。请查看 BepInEx 日志",
+                "Workbench failed to load. Restored the original background. Check the BepInEx log."), warning: true);
         }
     }
 

@@ -20,35 +20,35 @@ internal static class RangeWeapon
     {
         rounds = 0;
         if (weapon == null || weapon.CurrentAddress != null)
-            return "试用副本无效，请重新暂存预设";
+            return Language.Pick("试用副本无效，请重新暂存预设", "Invalid trial copy. Store the preset again.");
         if (weapon.IsOneOff || weapon.IsStationaryWeapon || weapon.IsGrenadeLauncher || weapon.IsFlareGun
             || weapon.Template.weapClass is "grenadeLauncher" or "specialWeapon")
-            return "靶场试用暂不支持发射器、信号器材或固定武器";
+            return Language.Pick("靶场试用暂不支持发射器、信号器材或固定武器", "Range trials do not support launchers, flare guns or mounted weapons.");
         if (((IEnumerable<Slot>)weapon.MissingVitalParts).Any())
-            return "预设缺少必要部件，请在编辑器补齐后重新暂存";
+            return Language.Pick("预设缺少必要部件，请在编辑器补齐后重新暂存", "Missing essential parts. Complete the build and store it again.");
         if (weapon.Repairable?.Durability <= 0f || weapon.MalfState.State != Weapon.EMalfunctionState.None)
-            return "无法试用损坏或故障中的预设";
+            return Language.Pick("无法试用损坏或故障中的预设", "Cannot test a broken or malfunctioning weapon.");
 
         var magazine = weapon.GetCurrentMagazine();
         if (magazine == null && weapon.ReloadMode != Weapon.EReloadMode.OnlyBarrel)
-            return "请先在预设中装上兼容的弹匣，再重新暂存";
+            return Language.Pick("请先在预设中装上兼容的弹匣，再重新暂存", "Fit a compatible magazine and store the preset again.");
         var ammo = weapon.Template.DefAmmoTemplate;
         if (ammo == null || ammo.StackMaxSize < 1 || weapon.Chambers == null || weapon.ShellsInChamberCount != 0
             || !Fill(weapon, magazine, ammo, out rounds))
-            return "试用弹药不兼容，请检查预设中的弹匣与弹药";
+            return Language.Pick("试用弹药不兼容，请检查预设中的弹匣与弹药", "Incompatible trial ammo. Check the magazine and ammunition.");
 
         // FirearmController dereferences Item.Parent. Supply a private equipment root, NOT a
         // slot from either of the player's inventories. Link upwards only after all edits.
         var template = range.Inventory.Equipment.Template.TryCast<InventoryEquipmentTemplate>();
-        if (template == null) return "无法创建靶场临时装备栏";
+        if (template == null) return Language.Pick("无法创建靶场临时装备栏", "Could not create a temporary equipment slot at the range.");
         var root = new InventoryEquipment(NewId(), template);
         var slot = root.GetSlot(EquipmentSlot.FirstPrimaryWeapon);
         if (!slot.CheckCompatibility(weapon)) slot = root.GetSlot(EquipmentSlot.Holster);
         if (slot.AddInternal(weapon, false, false, false).Failed || slot.ContainedItem?.Pointer != weapon.Pointer)
-            return "该预设不符合游戏的持枪条件";
+            return Language.Pick("该预设不符合游戏的持枪条件", "The game cannot equip this build.");
         root.CurrentAddress = range.CreateItemAddress();
         if (weapon.Owner?.Pointer != range.Pointer || weapon.CheckAction(null).Failed)
-            return "靶场未接受临时试用枪";
+            return Language.Pick("靶场未接受临时试用枪", "The range did not accept the trial weapon.");
         return null;
     }
 

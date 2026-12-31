@@ -52,7 +52,8 @@ internal static class HideoutView
         var source = Output();
         if (!bench || !source)
         {
-            string hint = $"{Hotkeys.Background.Label}: 请先进入藏身处（工作台）再取景";
+            string hint = Language.Pick($"{Hotkeys.Background.Label}: 请先进入藏身处（工作台）再取景",
+                $"{Hotkeys.Background.Label}: Visit the hideout workbench before taking a snapshot.");
             Workbench.Notify(hint, warning: true);
             return false;
         }
@@ -114,7 +115,8 @@ internal static class HideoutView
             Plugin.Logger.LogInfo(
                 $"[EG:capture] WORKBENCH 1600x900 / {source.name} / {position} / path={camera.actualRenderingPath} "
                 + $"luma=(avg:{avgLuma:0.###},max:{maxLuma:0.###})");
-            Workbench.Notify($"已选用工作台快照 — 在预设界面按 {Hotkeys.Background.Label} 切换背景");
+            Workbench.Notify(Language.Pick($"已选用工作台快照 — 在预设界面按 {Hotkeys.Background.Label} 切换背景",
+                $"Snapshot selected. Press {Hotkeys.Background.Label} in the editor to switch backgrounds."));
             return true;
         }
         finally

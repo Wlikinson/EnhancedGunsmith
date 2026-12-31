@@ -16,6 +16,7 @@ internal sealed class StatsModule(string path) : EditorModule("stats", ModuleSet
     internal static bool Writes => running != null && Configured.ApplyInGame;
     private Panel panel;
     private bool panelFailed, visible = true;
+    private string panelCulture;
     private float next;
     private IntPtr lastItem;
 
@@ -144,9 +145,14 @@ internal sealed class StatsModule(string path) : EditorModule("stats", ModuleSet
             panel?.Show(false);
             return;
         }
-        if (panel == null || !panel.Alive)
+        if (panel == null || !panel.Alive || panelCulture != Language.Culture)
         {
-            try { panel = new Panel(editor); }
+            try
+            {
+                panel?.Dispose();
+                panelCulture = Language.Culture;
+                panel = new Panel(editor);
+            }
             catch (Exception e)
             {
                 panelFailed = true;
