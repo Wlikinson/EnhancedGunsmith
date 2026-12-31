@@ -10,11 +10,12 @@ internal static class BuildLimitCheck
     private static void CheckSoftCurve()
     {
         var spec = Rules.Specs[(int)RecoilCamera];
+        var defaults = Rules.Parse("{}").SoftCap;
         foreach (float start in new[] { -.04f, .04f })
         foreach (int direction in new[] { -1, 1 })
         {
             double Change(double raw) => direction * (spec.Limit(RecoilCamera, start,
-                start + direction * Math.Abs((double)start) * raw) - start) / Math.Abs((double)start);
+                start + direction * Math.Abs((double)start) * raw, defaults) - start) / Math.Abs((double)start);
             foreach (var (raw, expected) in new[] {
                 (0d, 0d), (.20, .20), (.30, .30), (.35, .341666667), (.40, .371428571),
                 (.50, .411111111), (.55, .425), (.60, .436363636), (1d, .484210526) })
@@ -35,9 +36,47 @@ internal static class BuildLimitCheck
         }
     }
 
+    private static void CheckConfiguredCurve()
+    {
+        // Raw ±50% changes on continuous fields, plus two fields exempt from tapering.
+        const string fixture = """
+        {"EnableStableIndexShot":true,"Attachments":{"111111111111111111111111":{
+          "RecoilCamera":{"Multiply":0.5},"DrawSpeed":{"Multiply":1.5},
+          "ErgonomicWeight":{"Multiply":1.5},"RecoilStableIndexShot":{"Add":-1}}}}
+        """;
+        var baseline = Rules.Specs.Select(s => s.BarAnchor).ToArray();
+        baseline[(int)RecoilCamera] = -.25f;
+        var legacy = Rules.Parse(fixture);
+        var ids = legacy.Ids.ToArray();
+        foreach (var (settings, expected) in new[] {
+            ("{}", .411111111),
+            ("""{"Start":0.20,"Max":0.60}""", .371428571),
+            ("""{"Start":0.50,"Max":0.80}""", .5),
+            ("""{"Start":0}""", .261904762),
+            ("""{"Max":0.80}""", .442857143),
+            ("""{"Start":0,"Max":0.10}""", .083333333),
+            ("""{"Start":0,"Max":1}""", .333333333) })
+        {
+            var rules = Rules.Parse("{\"SoftCap\":" + settings + "," + fixture[1..]);
+            var result = rules.Evaluate(baseline, ids);
+            foreach (var (stat, value) in new[] {
+                (RecoilCamera, -.25 * (1 - expected)), (DrawSpeed, 1 + expected),
+                (ErgonomicWeight, 1.5 * baseline[(int)ErgonomicWeight]), (RecoilStableIndexShot, 3d) })
+            {
+                if (!rules.TryEvaluateSingle(stat, baseline[(int)stat], ids, out float single, out _)
+                    || single != result[stat] || Math.Abs(single - value) > 1e-6)
+                    throw new InvalidDataException($"SoftCap {settings}: {stat} {single} != {value}");
+            }
+        }
+        if (Math.Abs(legacy.Evaluate(baseline, ids)[DrawSpeed] - 1.411111111) > 1e-6)
+            throw new InvalidDataException("Custom SoftCap leaked into legacy rules");
+        Console.WriteLine("PASS: configurable soft cap, defaults, boundaries, per-rule isolation, single/batch parity and exemptions");
+    }
+
     internal static void Run()
     {
         CheckSoftCurve();
+        CheckConfiguredCurve();
         const string up = "111111111111111111111111", down = "222222222222222222222222";
         var rules = Rules.Parse("""
         {"RecoilBias":{},"Attachments":{

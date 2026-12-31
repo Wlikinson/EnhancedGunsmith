@@ -4,6 +4,10 @@
   "Diagnostics": true,
   "EnableStableIndexShot": false,
   "RecoilBias": {"Base": 10, "K": 0.025, "Max": 1.65},
+  "SoftCap": {
+    "Start": 0.30,
+    "Max": 0.55
+  },
   "Profiles": {
     "Vertical": {
       "Changes": {

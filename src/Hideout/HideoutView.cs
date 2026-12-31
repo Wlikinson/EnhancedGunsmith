@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Cinemachine;
 using EFT;
-using EFT.Hideout;
 using EFT.InventoryLogic;
 using EFT.UI;
 using EFT.UI.WeaponModding;
@@ -30,19 +28,6 @@ internal static class HideoutView
     internal static bool Available => still && still.IsCreated();
     internal static bool Bound => destination && bgCamera && bgImage;
 
-    internal static HideoutArea Bench()
-    {
-        foreach (var area in Object.FindObjectsByType<HideoutArea>(FindObjectsSortMode.None))
-        {
-            if (area && area.AreaTemplate != null && area.AreaTemplate.Type == EAreaType.Workbench && area.AreaCamera)
-            {
-                return area;
-            }
-        }
-
-        return null;
-    }
-
     private static Camera Output()
     {
         foreach (var brain in Object.FindObjectsByType<CinemachineBrain>(FindObjectsSortMode.None))
@@ -60,23 +45,10 @@ internal static class HideoutView
         return Camera.main;
     }
 
-    internal static void Pose(HideoutArea bench, out Vector3 position, out Quaternion rotation)
-    {
-        var anchor = bench.AreaCamera;
-        var state = anchor.State;
-        position = state.FinalPosition;
-        rotation = state.FinalOrientation;
-        if (position.sqrMagnitude < 0.0001f || Quaternion.Dot(rotation, rotation) < 0.9f)
-        {
-            position = anchor.transform.position;
-            rotation = anchor.transform.rotation;
-        }
-    }
-
     // A frame survives unloading the hideout. Neither the scene nor its virtual camera is retained.
     internal static bool Capture()
     {
-        var bench = Bench();
+        var bench = BenchAnchor.Find();
         var source = Output();
         if (!bench || !source)
         {
@@ -92,7 +64,7 @@ internal static class HideoutView
         try
         {
             go.transform.SetParent(bench.AreaCamera.transform, false);
-            Pose(bench, out var position, out var rotation);
+            BenchAnchor.Pose(bench, out var position, out var rotation);
             if (position.sqrMagnitude < 0.0001f)
             {
                 position = source.transform.position;
@@ -264,21 +236,9 @@ internal static class HideoutView
             bgImage.texture = still;
             bgImage.color = Color.white;
 
-            if (Plugin.Configured.Diagnostics)
-            {
-                var cams = new List<string>();
-                foreach (var c in Camera.allCameras)
-                {
-                    if (c && c.isActiveAndEnabled)
-                    {
-                        cams.Add($"{c.name}(d={c.depth:0.##},cf={c.clearFlags},m=0x{c.cullingMask:X})");
-                    }
-                }
-
-                Plugin.Logger.LogInfo(
-                    $"[EG:bind] preview={camera.name} depth={camera.depth:0.##}->{bgCamera.depth:0.##} "
-                    + $"clear={savedClearFlags}->Depth rect={camera.rect} cams=[{string.Join(", ", cams)}]");
-            }
+            Plugin.Logger.LogDebug(
+                $"[EG:bind] preview={camera.name} depth={camera.depth:0.##}->{bgCamera.depth:0.##} "
+                + $"clear={savedClearFlags}->Depth rect={camera.rect}");
         }
         catch
         {

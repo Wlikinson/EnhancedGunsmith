@@ -8,7 +8,7 @@ public sealed class Driver : MonoBehaviour
 {
     public Driver(IntPtr pointer) : base(pointer) { }
 
-    public void LateUpdate() => Backdrop.LateTick(Workbench.Editor);
+    public void LateUpdate() => Workbench.LateTick();
 
     public void Update()
     {

@@ -51,6 +51,38 @@ if ($Check) {
     if ($LASTEXITCODE) { throw 'Range check compilation failed' }
     & dotnet exec --runtimeconfig "$tmp\Check.runtimeconfig.json" "$tmp\RangeCheck.dll" "$Game\SPT_Runtime\SPT_Data\database"
     if ($LASTEXITCODE) { throw 'Range checks failed' }
+
+    # Compile each feature against the real client without the other two features.
+    # Keep the common host free of feature-specific types, including UI rows and snapshots.
+    $editor = @(Sources 'src\Editor')
+    $shared = @($editor | Where-Object { (Split-Path $_ -Leaf) -notlike 'Panel*.cs' }) + "$root\tests\Isolation\Plugin.cs"
+    $slices = [ordered]@{
+        Background = @(Sources 'src\Workshop') + "$root\src\Hideout\HideoutView.cs" + "$root\src\Hideout\BenchAnchor.cs"
+        Stats = @(Sources 'src\Stats') + @($editor | Where-Object { (Split-Path $_ -Leaf) -like 'Panel*.cs' })
+        Presets = @(Sources 'src\Range') + @(Sources 'src\Hideout' | Where-Object { (Split-Path $_ -Leaf) -ne 'HideoutView.cs' })
+    }
+    foreach ($name in $slices.Keys) {
+        $part = $slices[$name]
+        & $Csc @opts /target:library "/out:$tmp\Isolated.$name.dll" @net @core @interop @shared @part
+        if ($LASTEXITCODE) { throw "Isolated compilation failed: $name" }
+        Write-Host "PASS: $name compiles without sibling modules"
+    }
+
+    # Exercise the actual module dispatcher, switches and live stat hooks with a small game double.
+    $modules = @(Sources 'src\Stats') + @(Sources 'tests\Modules')
+    $modules += 'Editor\ModuleSettings','Editor\EditorModule','Editor\Workbench','Workshop\BackgroundModule',`
+        'Hideout\PresetModule' | ForEach-Object { Join-Path $root "src\$_.cs" }
+    & $Csc @opts /target:exe "/out:$tmp\ModuleCheck.dll" @net @modules
+    if ($LASTEXITCODE) { throw 'Module check compilation failed' }
+    & dotnet exec --runtimeconfig "$tmp\Check.runtimeconfig.json" "$tmp\ModuleCheck.dll"
+    if ($LASTEXITCODE) { throw 'Module checks failed' }
 }
-Compress-Archive -Path "$root\dist\BepInEx" -DestinationPath "$root\dist\EnhancedGunsmith-SPT5.zip" -Force
-Write-Host "Built: $root\dist\EnhancedGunsmith-SPT5.zip"
+$version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo("$dir\EnhancedGunsmith.dll").ProductVersion
+$package = "$root\dist\EnhancedGunsmith-$version-SPT5.zip"
+# Keep both guides at the archive root, outside the folder copied into SPT.
+Copy-Item -LiteralPath "$root\readme_zh.md" -Destination "$root\dist\README.md" -Force
+$contents = @("$root\dist\BepInEx", "$root\dist\README.md", "$root\readme_en.md")
+Compress-Archive -LiteralPath $contents -DestinationPath $package -Force
+# Keep the unversioned path for existing local installation scripts.
+Copy-Item -LiteralPath $package -Destination "$root\dist\EnhancedGunsmith-SPT5.zip" -Force
+Write-Host "Built: $package"

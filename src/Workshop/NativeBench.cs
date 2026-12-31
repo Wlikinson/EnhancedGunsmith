@@ -20,7 +20,6 @@ internal sealed class NativeBench
 
     internal void ReportReady(long bindMs)
     {
-        if (!Plugin.Configured.Diagnostics) return;
         Plugin.Logger.LogInfo($"[EG:startup] source={origin} mapMs={mapMs} copyMs={copyMs} "
             + $"bindMs={bindMs} totalMs={elapsed.ElapsedMilliseconds}");
     }

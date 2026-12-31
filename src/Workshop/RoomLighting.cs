@@ -80,7 +80,7 @@ internal sealed partial class WorkshopSet
         if (selection != lastSelection || (selection == LightGroup.Auto && Time.realtimeSinceStartup >= nextLightRead))
         {
             var current = selection == LightGroup.Auto ? ReadRoomLevel() : selection;
-            if (Plugin.Configured.Diagnostics && (selection != lastSelection || current != resolvedGroup))
+            if (selection != lastSelection || current != resolvedGroup)
                 Plugin.Logger.LogInfo($"[EG:lighting] set={(Native ? $"L{Tier}" : "Bay06")} selection={selection} room={current}");
             resolvedGroup = current;
             lastSelection = selection;
@@ -132,6 +132,6 @@ internal sealed partial class WorkshopSet
             lamp.spotAngle = outer;
             lamp.innerSpotAngle = Mathf.Clamp(inner, 0f, outer);
         }
-        if (Native && Plugin.Configured.Diagnostics) Plugin.Logger.LogInfo($"[EG:lighting] L{Tier} native anchors={live}/7");
+        if (Native) Plugin.Logger.LogInfo($"[EG:lighting] L{Tier} native anchors={live}/7");
     }
 }

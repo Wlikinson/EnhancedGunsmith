@@ -71,7 +71,7 @@ internal sealed partial class PreviewBinding
             lastTilt = tilt;
             lastAspect = aspect;
             lastNear = near;
-            if (!posed && Plugin.Configured.Diagnostics)
+            if (!posed)
                 Plugin.Logger.LogInfo($"[EG:table] level={set.Tier} axis={frame.CentreX:0.###}m height={height:0.####}m "
                     + $"swing=±{frame.Swing:0.#}° roll={roll:0.#}° minZoom={zoom:0.###}m");
             posed = true;

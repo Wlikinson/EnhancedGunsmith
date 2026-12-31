@@ -1,229 +1,169 @@
-# Enhanced Gunsmith · SPT 5.0 / 48982
+# Enhanced Gunsmith · 枪匠系统拓展
 
-**0.11.1 · 整枪隐藏属性改用 30%–55% 软上限**
+**SPT 5.0 · EFT 48982 · v1.0.0**
 
-- 首次进入原生模式时，选枪和武器模型加载可与藏身处地图预载同时进行。贴桌模式不再先创建遮挡桌面的杂物。
-- 同版优化包含 46 组配件。连续隐藏属性在整枪叠加后，前 30% 全额生效，超出的部分逐渐衰减，总变化趋近 55%。真实人机重仍豁免，稳定段发数另按整数处理。详见[默认分组](#默认分组)与[整枪限幅](#整枪限幅)。
+[中文](#中文) · [English](#english) · [下载安装包 / Download ZIP](https://github.com/Wlikinson/EnhancedGunsmith/releases/download/v1.0.0/EnhancedGunsmith-1.0.0-SPT5.zip) · [所有发布文件 / Release files](https://github.com/Wlikinson/EnhancedGunsmith/releases/tag/v1.0.0)
 
-### 回到工作台继续修改
+## 中文
 
-在编辑器按 **`Ctrl + Insert`** 暂存，试射后退出靶场射击状态。第一人称看向自家已建成的工作台，滚轮选 **「继续编辑暂存预设」**，按交互键确认。无需从列表重新找枪，也不用先保存图纸、购买或组装。靠近工作台本身不会自动打开界面。
+这个模组主要实现了通过配件系统对枪械隐藏属性的编辑、通过生成一个在内存中的暂存预设允许玩家去靶场直接试枪、以及预设编辑界面背景的替换和3d场景挂载。下面详细介绍每个功能。
 
-- 续编打开的是**最近一次手动暂存**的配件组合，不是射击后的枪。缺件的草稿也能继续改。即使仓库里有同型号武器，也不会自动选择实体枪身；要组装时请在编辑器内手动选择。
-- 改完再按一次暂存键，即可更新下一轮试用和续编的方案。只在编辑器里修改、退出或另存游戏图纸，都不会自动覆盖暂存。暂存只有一份，登出后清空。
-- 「编辑预设」仍打开全部预设，「切换至（工作台）」保持原行为。没有当前存档的暂存时不显示续编项。打开界面前若切换了存档或暂存已失效，会放弃该次续编。
+### 1、隐藏属性编辑
+（1）这个模组将以下的枪械模板字段加入了可被配件调整数值的范畴：
 
-### 从预设编辑器直接去试枪
+1. RecolDispersion
 
-1. 在预设编辑器配好枪，按 **`Ctrl + Insert`** 暂存。无需购买配件、保存图纸或点击「组装」。请在预设中装好必要部件和兼容的弹匣。
-2. 到自己的藏身处，进入**靶场射击状态**，面向靶位，等原武器动作结束。再按 **`Ctrl + Insert`** 取出临时副本。首次加载可能需要几秒，不必连按。
-3. 按游戏原来绑定的**主武器、副武器、手枪或近战键**切回实际携带的装备。无需先收起试用枪，空槽不会凭空产生武器。切换结束后按 **`Ctrl + Insert`** 可以再次取出预设。
-4. 没带其他武器时，手持试用枪再按一次 **`Ctrl + Insert`** 可收至空手。收起后再取出，会从暂存快照重新复制并补满弹药，不保留本轮的余弹、磨损或模式切换。
+2. RecoilCategoryMultiplierHandRotation
 
-这里用的是 **F12 → 快捷键 → 02 暂存预设**，改过键就使用你的自定义按键。`Ctrl + PageDown` 仍只负责工作台展示，不是靶场试用键；`Ctrl + PageUp` 是背景取景键。
+3. RecoilCamera
 
-- 每次取出仅在副本上保留兼容的已有弹药，并用游戏模板默认弹补满弹匣和膛室；支持普通弹匣、转轮弹巢及直接装填的单/双管。没有额外备匣，打空后可收起再取出。缺必要配件、故障、弹药不兼容或需要弹匣却未装时会提示，不自动更换你的配件。固定、一次性及特殊武器不在首版范围内。
-- 仅在本机 SPT 自家靶场生效。插件不把试用副本写进仓库、背包或快捷槽，不接管数字键，也不会把试用枪带进战局。默认只在内存中暂存一套；离开靶场仍能再次试用，重新暂存会覆盖；登出清空。
-- 加载期间切换武器、离开靶场、打开 F12 或失焦会取消尚未交给游戏的请求。游戏已开始收放枪后由原生流程完成。若没有取出，请检查是否已进入射击状态、正对靶位、已结束换弹和架枪；日志中可搜索 `[EG:range]`。
+4. RecoilDampingHandRotation
 
-### 光照与预览
+5. RecoilReturnPathDampingHandRotation
 
-进入预设编辑器并选中武器，打开 **F12 → Enhanced Gunsmith → 三维工作台**。默认跟随藏身处选中的照明档位。想比较三种光色，可先把「02 灯光亮度」调至 0，再切换「09 环境光档位」并调整「10 环境光亮度」。改动实时生效，只影响三维预览，不改变藏身处或角色存档。
+6. RecoilReturnSpeedHandRotation
 
-### 预览操作
+除此之外，本模组会通过直接操作通过计算方法得到的、用于判断过摆和开镜速度的真实人机来体现一部分机制。如果枪械上装有能影响开镜动画、切枪动画速度的配件则不保证和动作替换类模组的兼容性。
 
-在武器预览区开始拖动，不要从槽位、配件列表或属性面板上起拖。
+（2）这个模组的所有配置都是局部、本地的，不会也不应当会对你的存档进行任何修改。如果你需要卸载这个模组，直接将其从你的xxx/BepInEx下移除即可。
 
-| 操作 | 效果 |
-|---|---|
-| 左键拖动 | 改变武器姿态，相机方位不变。默认贴桌时横拖翻面，竖拖在桌面内摆动。 |
-| 右键拖动 | 绕预览中心移动相机，不改变枪械姿态。横向可绕一周，竖向可从桌下看到接近正上方。松开后保持机位。 |
-| 滚轮 | 鼠标放在预览画面上，向上滚拉近，向下滚拉远。右拖环视后仍沿当前视线推拉，支持局部特写。 |
-| `Home` | 同时恢复初始机位、武器姿态、旋转基点和请求视距，不更换配件。 |
+（3）这个模组的数值累加计算采用了软上限边界，遵循如下的公式：
 
-贴桌、悬浮、Bay 06、原版和快照都有滚轮缩放。手动拉近后，枪口或枪托可以出画；如果近端配件即将被相机切掉，镜头会自动后退，空间足够后平滑靠近。按 `Home` 恢复默认取景。滚动配件列表、操作槽位、左拖转枪或打开 F12 时，不接管滚轮。同一件武器换配件保留手动视距，换枪或切换背景则重置。
+$$
+f(x)=
+\begin{cases}
+x, & 0 \le x \le a \\
+a + \dfrac{(b-a)(x-a)}{(b-a)+(x-a)}, & x > a
+\end{cases}
+$$
 
-原生工作台和 Bay 06 默认将挡住枪械的桌面、灯具等临时变为半透明，移开后恢复。**F12 → Enhanced Gunsmith → 三维工作台 → 08 遮挡虚化** 可单独关闭。原版与快照仍能环视武器，二维背景本身不会转动。
+其中a,b可以在attachments.json:8-9里自行调整数值，配件附带的隐藏属性也可以在同文件内自行调整。从a开始触发数值惩罚，趋近于b。
 
-### 保留的功能
+### 2、试枪系统
 
-- 在自己的藏身处以第一人称靠近**已建成的工作台**，和「切换至（工作台）」同一列表中会多出「编辑预设」。用游戏原有的滚轮选择、交互键确认即可。保留原默认项，不占用新交互键。访客、靶场使用中、无法交互时不添加入口。
-- 在预设中选中武器，按 **Home** 恢复初始姿态、基点和视距，保留当前所有配件。**Ctrl + Home** 仍然只切换面板。原生和 Bay 06 的主灯都收窄为 `66°/28°` 外锥/内锥，减少棚灯与侧面补光，不改变实景藏身处的灯光。
-- 新版配置覆盖 **601 件配件**：590 件按组生效，另 11 件仅列名，留给手填。默认启用出枪/据枪速度修正和随基础后坐变化的对数偏置；稳定段发数仅供手动试验，默认关闭。见[调参方法](#配置规则与示例)。
+在F12菜单里设置好 暂存预设 键后，到预设界面对着任何完整预设按下热键即可完成暂存。本质上是在内存中保存了一个预设，不完整的预设会在试枪时被拒绝取出。
 
-进入预设并选中武器后，默认让武器侧放在原生工作台上。左拖时旋转基点随最低部件沿桌面法线上下移动。右拖不会带动武器、桌面或灯光。同一件武器更换配件后保留环视方位；换枪、切换背景、离开预设或按复位键时清除。
+到靶场按下同一个热键之后会直接取出暂存预设对应的枪械，会自动向供弹具内填满枪械对应的默认弹药种类，如果在仓库内有对应的枪械的话会使用该枪已经安装的供弹具上的弹药。
 
-**1:1 指游戏世界单位相同**，不是显示器上的物理尺寸。插件取消图标构图缩放，保留武器、配件及本机 `bunker_2` 布景各自的原始尺寸。沿用编辑器相机和可编辑模型，滚轮只改变距离。预览灯组独立，台灯支持实时投影。自动档只读照明选择和供电状态，不复刻烘焙光照或后处理。
+无需购买，随心所欲。妈妈再也不用担心我不知道改出来的枪啥样了。
 
-[场景实现与测试方法](tools/workshop/README.md) · [备用 Bay 06 空台预览](dist/Bay06-preview.jpg) · [Bay 06 投影测试](dist/Bay06-lighting-test.jpg)。两张图均为旧版备用布景的离线渲染，不是原生场景截图。原生模式已做本地资源几何测试，尚待游戏内复核。
+### 3、预设背景替换
 
-### 面板与操控
+这个模组允许你将原版的主菜单界面scene旋转180°替换为你藏身处工作台的一整个3d场景，并且按照藏身处的照明等级设置了环境光源。你可以在F12菜单里配置以下场景选项：
 
-- **真实人机（Evo Ergo / `ErgonomicWeight`）直接调控**：在保留原版技能、护甲人机惩罚、架枪加成和弹匣实重的前提下，允许配件规则直接对 `FirearmController.ErgonomicWeightFunc()` 的计算结果进行加减与倍率修正。
-- **原生 Tarkov 风格隐藏属性面板（含 `INFO+` 折叠标签与悬停对比）**：对齐游戏原版 `CharacteristicsPanel` 样式，直接从界面借用原生边框、斜纹、色板、图标和 `UIDragComponent` 拖拽；支持点击右上角 `►` 折叠为图 2 样式的 `INFO+` 按钮；每条属性以 5.0 全武器常见默认值为 **`2/5 (40%)` 校准刻度点**；鼠标悬停在下拉槽位配件上时实时显示闪烁对比条与 `当前值(±变化)`。
-- **藏身处快照与原生提示**：仍可在藏身处取景，将快照显示在独立背景相机的画布上。暂存、取景、切换和召回都有右下角通知。快照本身不接收动态投影。
-- **切枪 / 据枪速度**：随包配置开启 `EnableAnimSpeed`。`DrawSpeed` 调整原生 `SpeedDraw`，保留换弹参数；`AimingSpeed` 仅缩放程序化进镜速度一次，不再重复乘原生曲线，不改退镜或整套动画播放速度。少数使用独立动画片段据枪的武器不保证同步加速。将开关设为 `false` 可关闭两项并隐藏对应面板行。
+1. 工作台等级
 
-## 安装与使用
+2. 照明系统等级
 
-1. 基线为 `D:\EFT 5.0`，客户端 `1.3.5.1-48982-6fb17acb`，SPTushonka Core `5.0.0`，BepInEx `6.0.0-be.94`，Unity `6000.5.7f1`。插件检查产品版本，不匹配则自动跳过。仅针对单机 SPT。
-2. 退出游戏，先备份自定义配置。**本轮仍为 0.11.1，但需要同时替换 [DLL](dist/BepInEx/plugins/EnhancedGunsmith/EnhancedGunsmith.dll) 和 [attachments.json](attachments.json)**。将[发布包](dist/EnhancedGunsmith-SPT5.zip)中的 `BepInEx` 合并到游戏根目录，手填项目移到新配置末尾的 `Attachments`。
-3. 启动后在 `BepInEx\LogOutput.log` 搜索 `[EG:ready]`。随包配置预期 `rules=590, recoil=True, animSpeed=True, UI=True, entry=True, bias=True, stable=False, orbit=True`。`orbit=True` 表示环视补丁已装载；`entry=True` 表示原生交互补丁已装载，调用预设入口时记录 `[EG:entry]`。
-4. 配置位于 `BepInEx\plugins\EnhancedGunsmith`，修改后重启客户端生效。`ApplyInGame: false` 只保留界面预览，不写入角色的后坐、人机与动画。`Diagnostics: false` 可减少调试日志。无效配置会阻止插件加载，请检查日志中 `Invalid attachment rules`。
+3. 桌面台灯亮度
 
-### 快捷键与完整操作流程
+4. 环境光照亮度
 
-在游戏内按 **F12 → 搜索 Enhanced Gunsmith → 展开「快捷键」** 可随时改键（键位保存在 `BepInEx\config\local.spt.enhancedgunsmith.cfg`，升级不会覆盖）。
+当然，你也可以随时切换到原版的预设界面和一个用于回退的，名叫bay06的低模占位符背景。
 
-| 功能 | 默认快捷键 | 使用步骤（每步均有屏幕右下角原生提示） |
-|---|---|---|
-| 复位姿态 | `Home` | 在预设里恢复初始旋转及 1 m 请求视距；原生模式按当前配件安全取景，避免长枪出画。面板隐藏时仍可用。输入预设名、打开 F12 时忽略；模型加载中请等就绪后再按。 |
-| 显示 / 隐藏面板 | `Ctrl + Home` | 在**预设编辑器**自动显示在右上角，可拖动位置，也可点击面板右上角 `►` 折叠为 `INFO+` 按钮（再点展开）。 |
-| 暂存预设 / 靶场试用 | `Ctrl + Insert` | **编辑器**中暂存；**自家靶场**中取出或收至空手。按原有武器键直接切回自带装备，再按暂存键重新取出。 |
-| 藏身处召回展示 | `Ctrl + PageDown` | 进入**藏身处**并点开**工作台**，按此键即可把刚才暂存的枪械模型放到工作台镜头前展示；再按一次收回。 |
-| 工作台背景取景与切换 | `Ctrl + PageUp` | 在预设编辑器中循环切换 **原生 1:1 → Bay 06 → 原版 → 已有快照 → 原生 1:1**，没有快照时跳过该项。在藏身处工作台按键会取得并选用快照。升级保留自定义键位。 |
+3d场景界面的操作非常简单——按住左键拖动改变枪械姿态，按住右键拖动改变视角，滚轮滑动控制摄像机距离。理论上不和任意改变枪械预设背景和预设渲染摄像机的mod冲突，但是优先级无法由本模组控制。本人不对任何这类冲突负责。
 
-### 三维工作台设置
+### 安装方法
 
-在 **F12 → Enhanced Gunsmith → 三维工作台** 下可调整：
+1. 下载并解压。
 
-- **默认开启**：启动或重新登录后使用三维模式。当前会话用背景键切换，面板底栏显示 `1:1 L1/L2/L3`（原生）、`3D…`（预载中）、`3D`（Bay 06）、`OFF`（原版）或 `2D`（快照）。
-- **02 灯光亮度**：`0–2.5`，默认 `1.0`，只调节台灯主光和灯泡；沿用旧版本的设置。
-- **实时投影**：默认开启，关掉可减少主灯阴影开销，不改变全局画质。若桌面没有投影，检查游戏阴影设置、预览材质是否有投影通道，以及日志中的 `shadows=` 和 `distance=`。
-- **优先原生工作台**：默认开启。关闭后下次启动或登录时先用 Bay 06。
-- **原生工作台等级**：`0` 跟随角色，未建造按一级显示，角色数据不可用时按二级。`1–3` 固定预览等级，可在原生模式中切换，不改存档。
-- **允许预载藏身处**：默认开启。若地图未驻留，调用游戏的地图预载接口，可能增加加载时间和内存占用。关闭后只使用已驻留的场景，可先进入一次藏身处再回预设。
-- **07 贴桌改装**：仅原生工作台生效，默认开启。关闭后恢复悬浮自由旋转。贴桌时只隐藏预览中挡住操作区域的杂物，不改变藏身处。上下左拖的摆角按可用空间限制，最大 ±15°。
-- **08 遮挡虚化**：默认开启。三维布景挡住武器时，临时将相应绘制节点改为半透明；没有可用透明着色器时暂时隐藏该节点。关闭时立即恢复，不禁用环视。按部件包围盒采样，细小空隙或边缘可能提前或延后触发。
-- **09 环境光档位**：默认「跟随藏身处」。还可手动选择关闭、一级烛光、二级白炽灯、三级荧光灯或旧版冷补光。手动选择只改变预览，不受实际供电与解锁限制。
-- **10 环境光亮度**：`0–3`，默认 `1.0`，只调整当前环境灯组。`0` 关闭环境灯，`1` 使用标定值。两项亮度都归零时，少量预览棚灯、挂灯或自发光材质仍可能可见。
+2. 双击打开解压出的文件夹，单击选择bepinex文件夹。
 
-**工作台等级决定灯位，照明档位决定亮哪组灯。** 自动档每半秒检查一次当前照明和供电；断电时电灯熄灭，烛光不受影响。关灯和工作台没有对应灯组的节日档不会点亮环境灯，台灯仍能独立调节。自动档太暗时，可直接手动选「三级 · 荧光灯」。原生布景优先读取实际灯位，Bay 06 采用二级工作台的灯位。只模拟工作台周围的灯，不复制整张地图的烘焙光照与后处理。
+3. 复制。（任何手段）
 
-贴桌使用各部件的有向包围盒，不是刚体模拟。包围盒最低点距参考面 1.5 mm，凹面、悬空的枪口或枪托、突出配件可能造成可见缝隙。若模型过大、预览层级不符或无法在 2.7 m 内完整取景，当前预览退回原生悬浮模式，日志首次记录 `[EG:table-fallback]`，下次重建模型会重试。
+4. 打开你的SPT根目录。就是装着escapefromtarkov.exe的那个文件夹。
 
-预载期间沿用原版预览，武器就绪后即可继续编辑。地图就绪后自动切至 1:1，只有预载失败、超时（45 秒）或原生资源不可用才自动切到 Bay 06，并记录 `[EG:native-fallback]`。Bay 06 也不可用则恢复原版。退出编辑器后释放临时布景，地图仍由游戏管理。
+5. 粘贴。
 
-诊断开启时查 `[EG:startup]`：`source=requested` 表示本次请求地图，`in-flight` 表示已有加载，`resident` 表示首次查询即命中。`mapMs` 是观察到地图就绪的时间，`copyMs` 是提取工作台和创建副本的时间，`bindMs` 是首次绑定与同步时间。`totalMs` 从开始观察到首次同步完成，包含等待选枪和模型的时间，并不等于纯地图加载耗时。对比首开请固定角色、工作台等级、预设和入口，区分冷启动与地图已驻留。
+这都看不懂的话让大肥鱼帮你装。
 
-## 面板校准基准（`2/5 = 40%`）与悬停对比
+### 卸载方法
 
-所有属性条均在 **`40%`（2/5）** 位置绘制金色参考刻度线，对齐 5.0 武器库常见默认值（详见 [ANALYSIS.md](ANALYSIS.md)）：
+1. 找到你SPT根目录下的bepinex文件夹。
 
-| 字段 | 界面名称 | 40% 校准点 | 条形范围 | 越低越好 (`LessIsGood`) |
-|---|---|---:|---:|:---:|
-| `ErgonomicWeight` | 真实人机重 | `3.6` | `[0, 9.0]` | 是 |
-| `RecolDispersion` | 后坐角散布 | `10°` | `[0, 25]` | 是 |
-| `RecoilCategoryMultiplierHandRotation` | 手部类别倍率 | `0.19` | `[0, 0.475]` | 是 |
-| `RecoilDampingHandRotation` | 旋转速度留存 | `0.85` | `[0.75, 1.00]` | 是 |
-| `RecoilReturnSpeedHandRotation` | 手部回正速度 | `2.5` | `[0, 6.25]` | 否 |
-| `RecoilReturnPathDampingHandRotation` | 回正冲量留存 | `0.48` | `[0.16, 0.96]` | 是 |
-| `RecoilCamera` | 镜头后坐 | `0.04` | `[0, 0.10]` | 按绝对值 |
-| `AimingSpeed` | 据枪速度倍率 | `1.0x` | `[0, 2.5]` | 否 |
-| `DrawSpeed` | 切枪速度倍率 | `1.0x` | `[0, 2.5]` | 否 |
-| `RecoilStableIndexShot`（可选） | 进入稳定段发数 | `4` | `[0, 10]` | 仅表示更早 |
+2. 只删除 `BepInEx/plugins/EnhancedGunsmith` 这个文件夹。
 
-- **真实人机重红线**：开镜摆动参考点。游戏使用 `重量 × (1 − clamp01(纸面人机 / 100))`，起始阈值默认为 3，优先用本地动画组件已读取的值。固定当前枪重反推临界人机，再按同一套配件修正换算为条上的位置。超过红线提示有摆动；枪重不超过起始阈值或红线超出显示范围时隐藏。悬停时按候选方案重算，未计入角色额外修正，不改游戏开镜逻辑。
-- **悬停对比**：打开任意配件槽位下拉列表，将鼠标停在候选配件（或“无”）上时，面板会随游戏原生 `CharacteristicsPanel` 同步刷新：改善项以青蓝色闪烁条展示，变差项以红色闪烁条展示，右侧数值格式与原版一致（例如 `7.973(-0.118)`、`10(-1)°`）。即使悬停配件没有配置 `attachments.json` 规则，也会实时显示由重量与纸面人机变化引起的**真实人机重**对比。
+卸载完成。
 
-## 配置规则与示例
+---
 
-### 默认分组
+## English
 
-[attachments.json](attachments.json) 的 `Profiles` 每组有两部分：`Changes` 是共用数值，`Items` 是 **24 位小写十六进制 tpl → 备注名**。只按 tpl 匹配，改备注不会改变分类。下表为偏置前的修正，未列出的字段保持原版。
+This mod lets attachments change hidden weapon stats, stores a temporary copy of your build in memory so you can try it at the Shooting Range, and brings your Hideout Workbench into the preset editor as a full 3D scene. Here's how each feature works.
 
-| 分组前缀 | 件数 / 档数 | 基础修正（各项范围，不代表同一件可同时取到极值） |
-|---|---:|---|
-| `Vertical` 垂直 | 38 / 6 | 旋转速度留存减少 0.012–0.026，回正速度降低 3–9%，回正冲量留存增加 5–12%；真实人机重降低 4–8.5%，据枪提速 10–17%，出枪提速 14–22% |
-| `HandStop` 阻手 | 16 / 7 | 旋转速度留存减少 0.005–0.010，回正速度增加 15–23%，回正冲量留存减少 21–32%；镜头降低 6–10%，角散布降低 6–10%，真实人机重增加 6–11.5% |
-| `Angled` 倾斜 | 6 / 3 | 角散布降低 10–13%，手部倍率降低 5–10%，旋转速度留存增加 0.007–0.013，回正速度降低 3–6%，回正冲量留存增加 5–9%；不改镜头 |
-| `CQR` 前握把 | 1 / 1 | 真实人机重 −6%，旋转速度留存 −0.035，回正速度 −3%，镜头 −4.5%，角散布 −18%，据枪 +17%，出枪 +22%，不改回正冲量留存 |
-| `RearGrip` 后握把 | 129 / 4 | 真实人机重降低 1–4.5%，回正速度增加 1.2–4%，不受基础后坐放大。排除转接件和扳机组 |
-| `Manual` 待手填 | 11 / 1 | 默认不修正 |
-| `Stock` 枪托 | 196 / 12 | 镜头降低 6–27%，手部倍率降低 1.5–10%，真实人机重降低 2–8%；部分据枪提速 3.5–12%、出枪提速 2–7%。折托时跳过原生 `Stock` 类配件 |
-| `Brake` 制退器 | 116 / 6 | 镜头降低 3.5–13.5%，手部倍率降低 2–7.5% |
-| `Suppressor` 消音器 | 88 / 6 | 镜头降低 2.5–10.5%，手部倍率降低 1.5–6.5% |
+### 1. Hidden weapon stats
 
-**留存越低，阻尼越强。** 在游戏的衰减步骤中，`RecoilDampingHandRotation` 乘在旋转速度上；`RecoilReturnPathDampingHandRotation` 乘在回正的残留冲量上。0.85 表示保留 85%，不是消除 85%。要增强阻尼，用负 `Add` 或小于 1 的 `Multiply`。回正速度是另外一个参数，不代表多久一定回到原瞄点。真实人机重越低越省力；镜头后坐比较绝对值，数字仍显示原符号。
+Attachments can now modify the following six weapon template fields:
 
-AFG 和 M-LOK AFG 归入阻手。B-25U RK-1 保留两项增益，旋转速度留存 +0.009、回正速度 −4.5%、回正冲量留存 +7%。例如同是阻手，Shift 侧重回正速度（×1.23），Cobra 侧重缩短尾部（冲量留存 ×0.68），RK-6 侧重镜头与角散布（均 ×0.90）。同型号换色不作为独立定档依据。分组依据可查[离线分类工具](tools/classify.py)，运行时不读名称或数据库。
+1. `RecolDispersion`
+2. `RecoilCategoryMultiplierHandRotation`
+3. `RecoilCamera`
+4. `RecoilDampingHandRotation`
+5. `RecoilReturnPathDampingHandRotation`
+6. `RecoilReturnSpeedHandRotation`
 
-### 只改一件配件
+The mod also adjusts the calculated ergonomic weight that the game uses to determine aim overshoot and how quickly you aim down sights (ADS). If an attachment changes ADS or weapon-switching speed, I can't guarantee compatibility with mods that replace those animations.
 
-例如单独覆盖 `CQR` 中的 Hera CQR（将替换整条默认规则），将文件末尾的 `"Attachments": {}` 换成下面这个属性（示意数值，不是随包默认值）：
+All settings are local to your game. The mod doesn't write to your save. To uninstall it, just remove the mod's folder from `BepInEx/plugins`.
 
-```json
-"Attachments": {
-  "5a7dbfc1159bd40016548fde": {
-    "RecolDispersion": { "Add": -0.5, "Bias": 0.5 },
-    "ErgonomicWeight": { "Multiply": 0.98 }
-  }
-}
-```
+#### How the soft cap works
 
-`Attachments` 对同一 tpl **整条替代**分组，不是叠加；写成 `"该配件的tpl": {}` 即可排除一件。不同组的 `Items` 不能重复。若想让 11 件待定配件各有不同效果，保持 `Manual.Changes` 为空，逐件写在 `Attachments`。字段名区分大小写，`RecolDispersion` 是原版拼法。
+The mod adds up the effects of all your attachments before applying a soft cap to the net change in each stat:
 
-### 后坐偏置
+$$
+f(x)=
+\begin{cases}
+x, & 0 \le x \le a \\
+a + \dfrac{(b-a)(x-a)}{(b-a)+(x-a)}, & x > a
+\end{cases}
+$$
 
-`RecoilBias` 的默认值为 `{ "Base": 10, "K": 0.025, "Max": 1.65 }`。使用武器模板基础后坐 `x = RecoilForceUp + RecoilForceBack`，不使用装配后的面板后坐，避免配件改变自己的增益。底栏显示整枪的 `F`。
+Here, $x$ is the size of the change relative to the original stat. You get the full effect up to $a$. Beyond that, each additional bonus gives you a little less, and the total effect approaches $b$.
 
-```text
-F = clamp(log_Base(1 + K × x), 1, Max)
-g = 1 + Bias × (F − 1)
-候选值 = (原值 + Σ(Add × g)) × Π max(0, 1 + (Multiply − 1) × g)
-```
+To change $a$ and $b$, open `BepInEx/plugins/EnhancedGunsmith/attachments.json` and look under `SoftCap` (lines 8–9 in the included file). `Start` sets $a$ and `Max` sets $b$. You can edit each attachment's hidden stat modifiers in the same file.
 
-- `x ≤ 360` 时 `F=1`，M4A1 的 `x=461` 得 `F≈1.098`，`x=950` 得 `F≈1.394`。例如原本 −4% 的镜头修正在 M4A1 上约为 −4.39%，而不是把整个镜头后坐乘以 1.098。上限防止极端模板过度放大。
-- 每项可写 `Bias`（0–1）。六项后坐默认 1，真实人机与两项动画默认 0。设 0 保留固定加减，设 0.5 只接受一半额外放大。省略整个 `RecoilBias` 则全局按 1 倍计算，兼容旧配置。`Base > 1`、`K ≥ 0`、`1 ≤ Max ≤ 3`。
-- 默认配置将握把回正速度、回正冲量留存的 `Bias` 设为 0.6；枪托、制退器、消音器的镜头和手部倍率分别用 0.8、0.85、0.7。
+### 2. Try a build at the Shooting Range
 
-### 整枪限幅
+Open the **F12** menu and bind **Store Preset** (`02 暂存预设`). Open a complete build in the preset editor and press that hotkey to store a copy in memory. You can store an unfinished build, but the range won't let you test it until all essential parts are in place.
 
-先把所有配件的偏置、加数和倍率算完，再对每个连续字段的**净变化**做一次衰减。正负方向对称，低于或等于 30% 时不打折，之后新增收益逐渐变小，趋近 55%。这只作用于本插件的修正，包括自定义规则。**真实人机重不参与衰减**，仍保留原有绝对安全范围。
+Head to the Shooting Range in your Hideout and press the **same hotkey** to draw a test copy of the weapon. The mod fills the magazine with the weapon's default ammunition. If you started with a weapon from your stash, the test copy keeps any compatible rounds already in its magazine and tops it off with the default ammo.
 
-```text
-r = |候选值 − 原值| / |原值|
-d = max(0, r − 0.30)
-实际变化率 = min(r, 0.30) + 0.25 × d / (0.25 + d)
-```
+No shopping required. Try whatever you like. Relax, Mom — I can finally find out how my build handles before I buy it!
 
-| 原始变化幅度 | 30% | 40% | 50% | 55% | 60% | 100% |
-|---|---:|---:|---:|---:|---:|---:|
-| 实际变化幅度 | 30% | 37.14% | 41.11% | 42.50% | 43.64% | 48.42% |
+### 3. Preset editor backgrounds
 
-- 例如镜头后坐原值 `0.04`，原始减幅从 40% 提高到 50% 时，实际数值从约 `0.02514` 降到 `0.02356`。负镜头系数按绝对值计算幅度，保留方向；零基准保持零。动画倍率以 `1` 为基准。字段自身的绝对范围依然生效，例如两项留存不能超过 `1`。
-- `EnableStableIndexShot` 默认关闭，只接受整数 `Add` 为 −1、0 或 +1，不受偏置放大。叠加后最多改变一发，限制在 1–8 发，且不能超过 40%。原值为 1 或 2 发时保持不变，3 发时可以改为 2 或 4 发。
-- 面板的 40% 金色刻度只是全库常见值的位置，不代表当前枪触及限幅。
+The vanilla preset editor uses the main menu scene rotated 180°. This mod lets you swap it for a full 3D recreation of your Hideout Workbench, with ambient lighting that matches your Hideout's Illumination level.
 
-## 实机验收顺序
+The **F12** menu lets you adjust four scene settings:
 
-0. **转枪与环视**：先左拖翻面，再右拖到台灯后方或桌下；确认枪身朝向相对桌面不变，遮挡物变淡，移开后恢复。保持该机位缩放、点击槽位、更换配件，检查连线和选中位置。右拖中途打开 F12 再关闭，不应继续转动；关掉「08 遮挡虚化」只恢复布景，不应复位相机。换枪及按 Home 后应回到初始机位。分别复查贴桌、悬浮、Bay 06、原版和快照模式。
-1. **原生面板与悬停对比**：打开预设界面（无需按键应自动出现在右上角），检查 40% 刻度线、点击 `►` 折叠为 `INFO+` 按钮及拖动面板；展开枪口/前握把下拉框并悬停不同配件（例如 PKP 悬停不同制退器，或 M4A1 悬停 Zenit RK-5 / Fortis Shift），确认闪烁对比条和 `数值(±差值)` 立即响应、移开后恢复。
-2. **真实人机（Evo Ergo）**：装备带 `ErgonomicWeight` 规则的前握把进入藏身处靶场，检查日志 `[EG:ergo]` 中的 `evoErgo=原值->新值`，并对比长时间开镜臂力消耗与瞄准晃动；拆下配件后确认恢复。
-3. **贴桌改装**：直接进预设，确认底栏显示 `1:1 L…`。开启 `Diagnostics` 后应有 `[EG:table]`，且 `[EG:metric]` 中 `weaponScale` 三个分量为 1、`setScale=1`。在一侧装上突出配件，水平拖动翻面，观察支撑高度和投影变化；再上下拖动，确认桌子没有被推走。近距离更换配件，检查镜头避让、槽位连线和点击，滚动候选列表时镜头不应跟着动。切换三级工作台、开关贴桌模式，再用背景键切回原版检查比例、视场和旋转恢复。最后进入藏身处确认工作台可正常使用。
-4. **预设暂存与召回**：预设界面按暂存快捷键（确认弹出暂存提示），去藏身处工作台按召回快捷键（确认弹出加载/展示提示，再按收回）。
-5. **工作台入口**：第一人称看向已建成的工作台。原交互项应仍然默认选中，滚轮选「编辑预设」再确认。检查预设列表打开、退出后能继续操作、再次靠近不出现重复项；其他区域不应出现该选项。
-6. **缩放与复位**：在贴桌、悬浮、Bay 06、原版和快照中分别向上滚近、向下拉远，右拖后再试。确认近景允许两端出画、镜头不穿过近端配件，切换同一件武器上的配件保留视距。按两次 Home 确认姿态稳定、插槽连线可点、配件没变化；在预设名输入框按 Home 不复位。
-7. **环境光**：在三维模式中打开 F12，先把 02 调为零，依次选择三种环境灯，比较光色与投射位置；再将 10 调为零，单独调整台灯。操作 F12 时滚轮不应缩放武器。恢复两项亮度为 1、09 为跟随藏身处，切换藏身处照明档位与供电状态后复查。切回原版时不应残留布景灯光。
-8. **操控效果**：分别比较垂直、阻手、倾斜握把和折托状态，复查 `[EG:apply]` 的 `base`、`bias`、`path`、`camera` 及 `[EG:anim]` 的 `kind=draw/aim`。默认无 `[EG:stable]` 写入。详见[实际作用范围](ANALYSIS.md)。
+1. Workbench level
+2. Illumination level
+3. Desk lamp brightness
+4. Ambient light brightness
 
-9. **靶场试用**：建议先备份测试存档。携带一把与预设不同的武器，暂存一把有弹匣的完整预设。进入射击状态后试用，检查原枪收起、试用枪出枪、瞄准、射击与命中；按原槽位键切回，再按暂存键重新取出，确认余弹重置。分别在加载中、持枪时离开，检查不会迟到出枪，返回仓库确认原有装备、弹药、耐久和快捷栏不变。另测空手、缺弹匣、切换存档和 F12 改键。
-10. **工作台续编**：试射后回工作台，选「继续编辑暂存预设」，确认直接进入原配件组合、不会弹预设列表或自动选枪身。仓库有同型号武器时，确认仍可手动选枪。改一个配件后先不暂存，退出再续编应仍是旧方案；再修改并暂存，下一次试射和续编都应是新方案。另测缺件草稿及登出后选项消失。
+You can always switch back to the vanilla background or use **Bay 06**, a low-poly fallback scene.
 
-## 构建与离线检查
+To look around the 3D scene:
 
-```powershell
-powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File .\build.ps1 -Check
-# 可选：按本机 SPT 的条目和中英文说明复核分组，仅检查 Items，不覆盖手填数值
-python -B .\tools\classify.py --check
-```
+- **Left-click and drag** to rotate the weapon.
+- **Right-click and drag** to orbit the camera around it.
+- **Scroll** to move the camera closer or farther away.
 
-构建只写入项目内的 `dist/` 与 `obj/`，不会自动改动 `D:\EFT 5.0`。`-Check` 验证 BepInEx 键位读写、场景资源、视距复位、取景和贴桌姿态，以及模板序列化、单项与整枪计算一致性、偏置、覆盖和稳定段限制。另将[工作台续编](src/Hideout/HideoutEntry.cs)、[靶场交接](src/Range/RangeTrial.cs)和[临时武器](src/Range/RangeWeapon.cs)与测试桩单独编译，检查菜单与续编隔离、切回与再次取出、加载取消、库存引用隔离和原厂预设的供弹数据；模拟测试不能替代游戏内验收。模板和规则的交叉计算是数值回归，不表示每件配件都能装到每把枪上。
+In theory, this should work alongside other mods that change the preset editor's background or preview camera. This mod can't control which one takes priority, though, and I can't take responsibility for conflicts between them.
 
-- [架构、5.0 原生证据与动画倍速可行性报告](ANALYSIS.md)
-### 项目结构
+### Installation
 
-- [插件入口](src/Plugin.cs) 注册补丁和组件；[编辑器](src/Editor/Workbench.cs) 管理输入、暂存和面板刷新。[面板](src/Editor/Panel.cs) 将布局、[绘制](src/Editor/Panel.Drawing.cs)、[对比](src/Editor/Panel.Comparison.cs)和[图标](src/Editor/Panel.Icons.cs)分开维护。
-- [配置与结算](src/Stats/Rules.cs)、[校准与限幅](src/Stats/Stat.cs)、[后坐](src/Stats/Recoil.cs)、[真实人机与动画](src/Stats/Handling.cs)共用同一套规则。
-- [布景调度](src/Workshop/Backdrop.cs)负责相机和场景生命周期。[藏身处入口](src/Hideout/HideoutEntry.cs)、[快照](src/Hideout/HideoutView.cs)、[暂存](src/Hideout/Preset.cs)与[靶场交接](src/Range/RangeTrial.cs)单独维护。
-- [构建脚本](build.ps1)与[工程文件](EnhancedGunsmith.csproj)只从 `src/` 取插件源码；[离线检查](tests/Offline/Check.cs)和[模拟客户端](tests/Range/Client.cs)分开编译，均不进入插件。
+1. Download and extract the archive.
+2. Open the extracted folder and select the `BepInEx` folder.
+3. Copy it. Any way you like.
+4. Open your SPT root folder. That's the one with `EscapeFromTarkov.exe`. On SPT 5.0, the server and launcher are inside `SPT_Runtime`. If you can't find all three, you're in the wrong place.
+5. Paste `BepInEx` into the root folder, **not** into `SPT_Runtime`. Merge folders if prompted.
+
+Still stuck? Ask any agent to install it for you.
+
+### Uninstallation
+
+1. Open `BepInEx/plugins` in your SPT root folder.
+2. Delete the `EnhancedGunsmith` folder.
+
+That's it. You're done.

@@ -19,6 +19,19 @@ internal sealed class AttachmentProfile
     public Dictionary<string, string> Items { get; init; } = new();
 }
 
+// Relative to the unmodified stat. Max <= 1 keeps reductions from reversing its sign.
+internal sealed class SoftCapCurve
+{
+    public double Start { get; init; } = 0.30;
+    public double Max { get; init; } = 0.55;
+
+    internal void Validate()
+    {
+        if (!(0 <= Start && Start < Max && Max <= 1))
+            throw new InvalidDataException("SoftCap requires 0 <= Start < Max <= 1 (e.g. 0.30 and 0.55)");
+    }
+}
+
 internal sealed class RecoilCurve
 {
     public double Base { get; init; } = 10;

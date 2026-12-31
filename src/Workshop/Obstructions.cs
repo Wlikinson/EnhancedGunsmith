@@ -126,8 +126,7 @@ internal sealed partial class WorkshopSet
             ghost = material;
             break;
         }
-        if (Plugin.Configured.Diagnostics)
-            Plugin.Logger.LogInfo($"[EG:occlusion] {(ghost ? ghost.shader.name : "hide")} / {obstacles.Count} render nodes");
+        Plugin.Logger.LogDebug($"[EG:occlusion] {(ghost ? ghost.shader.name : "hide")} / {obstacles.Count} render nodes");
     }
 
     private sealed class Obstacle(MeshRenderer view, SightBounds bounds, bool table, SightBounds[] cells)

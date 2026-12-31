@@ -17,7 +17,7 @@ internal static class Recoil
     private static IntPtr stableEffect;
     private static string stableWeapon;
 
-    internal static Result Resolve(Weapon weapon)
+    internal static Result Resolve(Weapon weapon, bool restore = false)
     {
         var template = weapon.Template;
         float evoErgo = Rules.ComputeErgonomicWeight(weapon.TotalWeight, weapon.ErgonomicsTotal);
@@ -34,7 +34,8 @@ internal static class Recoil
             1f,
             template.RecoilStableIndexShot
         };
-        return Plugin.Configured.Evaluate(baseline, Mounted(weapon), weapon.RecoilBase);
+        if (restore) return new Result(baseline, baseline, 0, 0, 1f);
+        return StatsModule.Configured.Evaluate(baseline, Mounted(weapon), weapon.RecoilBase);
     }
 
     internal static IEnumerable<string> Mounted(Weapon weapon)
@@ -63,7 +64,7 @@ internal static class Recoil
     {
         try
         {
-            if (!Plugin.RecoilEnabled || __instance == null || __instance._autoFireShotIndex != 0)
+            if (!StatsModule.Writes || __instance == null || __instance._autoFireShotIndex != 0)
             {
                 return;
             }
@@ -85,14 +86,14 @@ internal static class Recoil
             }
 
             int baseline = weapon.Template.RecoilStableIndexShot;
-            bool modified = Plugin.Configured.TryEvaluateSingle(RecoilStableIndexShot, baseline, Mounted(weapon),
+            bool modified = StatsModule.Configured.TryEvaluateSingle(RecoilStableIndexShot, baseline, Mounted(weapon),
                 out float value, out _) && value != baseline;
             if (modified || (stableEffect == __instance.Pointer && stableWeapon == weapon.Id))
             {
                 __instance.RecoilStableShotIndex = (int)value;
                 stableEffect = modified ? __instance.Pointer : IntPtr.Zero;
                 stableWeapon = modified ? weapon.Id : null;
-                if (Plugin.Configured.Diagnostics)
+                if (StatsModule.Configured.Diagnostics)
                 {
                     Plugin.Logger.LogInfo($"[EG:stable] tpl={weapon.StringTemplateId} index={baseline}->{value}");
                 }
@@ -118,7 +119,7 @@ internal static class Recoil
             harmony.Patch(AccessTools.DeclaredMethod(typeof(ShotEffector), name), postfix: after);
         }
 
-        if (Plugin.Configured.EnableStableIndexShot)
+        if (StatsModule.Configured.EnableStableIndexShot)
         {
             // Check the threshold before the game increments the counter, never change it mid-burst.
             harmony.Patch(AccessTools.DeclaredMethod(typeof(NewRecoilShotEffect), nameof(NewRecoilShotEffect.AddRecoilForce)),
@@ -155,9 +156,20 @@ internal static class Recoil
         }
     }
 
-    private static void Apply(ShotEffector shot)
+    internal static void Refresh(ShotEffector shot)
     {
-        if (!Plugin.RecoilEnabled || shot == null)
+        bool restore = !StatsModule.Writes;
+        if (restore && stableEffect != IntPtr.Zero && shot.NewShotRecoil?.Pointer == stableEffect
+            && shot._weapon?.Item?.Id == stableWeapon && shot._weapon.Item.TryCast<Weapon>() is { } weapon)
+        {
+            shot.NewShotRecoil.RecoilStableShotIndex = weapon.Template.RecoilStableIndexShot;
+        }
+        Apply(shot, restore);
+    }
+
+    private static void Apply(ShotEffector shot, bool restore = false)
+    {
+        if ((!StatsModule.Writes && !restore) || shot == null)
         {
             return;
         }
@@ -187,7 +199,7 @@ internal static class Recoil
             return;
         }
 
-        var resolved = Resolve(weapon);
+        var resolved = Resolve(weapon, restore);
         int currentMask = resolved.Mask & Rules.RecoilMask;
 
         var key = hand.Pointer;
@@ -260,7 +272,7 @@ internal static class Recoil
             touched[key] = (id, currentMask);
         }
 
-        if (!Plugin.Configured.Diagnostics)
+        if (!StatsModule.Configured.Diagnostics)
         {
             return;
         }

@@ -14,9 +14,53 @@ internal static class Handling
     private static string lastErgoMessage;
     private static string lastAnimMessage;
 
+    // Remember values, not Unity objects. Do not overwrite a newer native or modded
+    // animation rate on a live disable, or reuse a value after the rig changes guns.
+    private readonly record struct Rate(IntPtr Owner, string Weapon, float Before, float After)
+    {
+        internal bool Matches(IntPtr owner, string weapon, float value) =>
+            Owner == owner && Weapon == weapon && Math.Abs(value - After) < .0001f;
+    }
+    private static Rate aim, draw;
+
+    internal static void Refresh(Player.FirearmController gun, ProceduralWeaponAnimation rig)
+    {
+        var weapon = gun.Item;
+        if (rig._firearmAnimationData?.Weapon?.Pointer != weapon.Pointer) return;
+        if (!StatsModule.Writes)
+        {
+            if (aim.Matches(rig.Pointer, weapon.Id, rig._aimingSpeed))
+            {
+                rig._aimingSpeed = aim.Before;
+                if (rig._aimSwayBlender != null) rig._aimSwayBlender.Speed = rig.SwayFalloff / aim.Before;
+            }
+            var animator = gun._firearmsAnimator;
+            if (animator != null && draw.Owner == gun.Pointer && draw.Matches(gun.Pointer, weapon.Id,
+                animator.GetAnimatorParameter(AnimationControllerParametersTable.FLOAT_SPEEDDRAW)))
+            {
+                float reload = animator.GetAnimatorParameter(AnimationControllerParametersTable.FLOAT_SPEEDRELOAD);
+                if (float.IsFinite(reload) && reload > 0)
+                {
+                    animator.SetSpeedParameters(reload, draw.Before);
+                    gun._player.MovementContext?.PlayerAnimator?.SetSpeedParameters(reload, draw.Before);
+                }
+            }
+        }
+        else
+        {
+            AfterWeaponVariables(rig);
+            AfterAnimatorValues(gun);
+        }
+
+        gun.RecalculateErgonomic();
+        rig._ergonomicWeight = gun.ErgonomicWeight;
+        rig.UpdateSwayFactors();
+    }
+
     internal static void Clear()
     {
         AimSwayStart = 3f;
+        aim = draw = default;
         lastErgoMessage = null;
         lastAnimMessage = null;
     }
@@ -29,7 +73,7 @@ internal static class Handling
             AccessTools.DeclaredMethod(typeof(Player.FirearmController), nameof(Player.FirearmController.ErgonomicWeightFunc)),
             postfix: new HarmonyMethod(typeof(Handling), nameof(AfterErgonomicWeight)));
 
-        if (!Plugin.Configured.EnableAnimSpeed)
+        if (!StatsModule.Configured.EnableAnimSpeed)
         {
             return;
         }
@@ -49,7 +93,7 @@ internal static class Handling
     {
         try
         {
-            if (!Plugin.RecoilEnabled || __instance == null)
+            if (!StatsModule.Writes || __instance == null)
             {
                 return;
             }
@@ -67,14 +111,14 @@ internal static class Handling
             }
 
             float raw = __result;
-            if (!Plugin.Configured.TryEvaluateSingle(Stat.ErgonomicWeight, raw, Recoil.Mounted(weapon),
+            if (!StatsModule.Configured.TryEvaluateSingle(Stat.ErgonomicWeight, raw, Recoil.Mounted(weapon),
                     out float effective, out int hits, weapon.RecoilBase))
             {
                 return;
             }
 
             __result = effective;
-            if (!Plugin.Configured.Diagnostics)
+            if (!StatsModule.Configured.Diagnostics)
             {
                 return;
             }
@@ -97,7 +141,7 @@ internal static class Handling
     {
         try
         {
-            if (!Plugin.RecoilEnabled || !Plugin.Configured.EnableAnimSpeed || __instance == null)
+            if (!StatsModule.Writes || !StatsModule.Configured.EnableAnimSpeed || __instance == null)
             {
                 return;
             }
@@ -121,7 +165,7 @@ internal static class Handling
             // _aimingSpeed, so multiplying the previous frame's value would compound.
             var weapon = __instance._firearmAnimationData?.Weapon;
             if (weapon == null || active.Item?.Pointer != weapon.Pointer
-                || !Plugin.Configured.TryEvaluateSingle(Stat.AimingSpeed, 1f, Recoil.Mounted(weapon),
+                || !StatsModule.Configured.TryEvaluateSingle(Stat.AimingSpeed, 1f, Recoil.Mounted(weapon),
                     out float mult, out int hits, weapon.RecoilBase))
             {
                 return;
@@ -135,13 +179,14 @@ internal static class Handling
             // and exceed the relative limit already applied to the multiplier.
             if (!(rawSpeed is >= 0.1f and <= 20f)) return;
             float nextSpeed = Math.Clamp(rawSpeed * mult, 0.1f, 20f);
+            aim = new Rate(__instance.Pointer, weapon.Id, rawSpeed, nextSpeed);
             __instance._aimingSpeed = nextSpeed;
             if (__instance._aimSwayBlender != null && nextSpeed > 0.001f)
             {
                 __instance._aimSwayBlender.Speed = __instance.SwayFalloff / nextSpeed;
             }
 
-            if (!Plugin.Configured.Diagnostics)
+            if (!StatsModule.Configured.Diagnostics)
             {
                 return;
             }
@@ -164,7 +209,7 @@ internal static class Handling
     {
         try
         {
-            if (!Plugin.RecoilEnabled || !Plugin.Configured.EnableAnimSpeed || __instance == null)
+            if (!StatsModule.Writes || !StatsModule.Configured.EnableAnimSpeed || __instance == null)
             {
                 return;
             }
@@ -190,7 +235,7 @@ internal static class Handling
                 return;
             }
 
-            if (!Plugin.Configured.TryEvaluateSingle(Stat.DrawSpeed, 1f, Recoil.Mounted(weapon),
+            if (!StatsModule.Configured.TryEvaluateSingle(Stat.DrawSpeed, 1f, Recoil.Mounted(weapon),
                     out float mult, out int hits, weapon.RecoilBase))
             {
                 return;
@@ -206,10 +251,11 @@ internal static class Handling
             }
 
             float nextDraw = Math.Clamp(baseDraw * mult, 0.5f, 3.5f);
+            draw = new Rate(__instance.Pointer, weapon.Id, baseDraw, nextDraw);
             animator.SetSpeedParameters(reload, nextDraw);
             movement.PlayerAnimator?.SetSpeedParameters(reload, nextDraw);
 
-            if (!Plugin.Configured.Diagnostics)
+            if (!StatsModule.Configured.Diagnostics)
             {
                 return;
             }

@@ -265,7 +265,7 @@ internal sealed partial class PreviewBinding : IDisposable
             depth = Vector3.Dot(origin - eye.position, eye.forward);
             scale = 1f;
             far = depth + 4f;
-            if (!logged && Plugin.Configured.Diagnostics)
+            if (!logged)
             {
                 Plugin.Logger.LogInfo($"[EG:metric] tier={set.Tier} iconScale={oldIconScale} weaponScale={model.transform.lossyScale} "
                     + $"setScale=1 zoom={-eye.localPosition.z:0.###}m offset={offset:0.###}m bounds={WeaponPreview.GetBounds(model).size}m");
@@ -295,7 +295,7 @@ internal sealed partial class PreviewBinding : IDisposable
         }
 
         set.Place(origin, rotation, scale, lighting);
-        if (!logged && Plugin.Configured.Diagnostics)
+        if (!logged)
         {
             logged = true;
             Plugin.Logger.LogInfo($"[EG:workshop] camera={camera.name} mask=0x{camera.cullingMask:X8} "

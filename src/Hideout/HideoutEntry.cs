@@ -18,6 +18,27 @@ internal static class HideoutEntry
     private static (string Item, string Snapshot, float Started) pending;
     private static string skipPickerId;
     private static bool resumeEnabled;
+    private static int generation;
+    private static bool enabled;
+
+    internal static bool Enabled
+    {
+        get => enabled;
+        set
+        {
+            enabled = value;
+            if (!value) Reset();
+        }
+    }
+
+    internal static void Reset()
+    {
+        generation++;
+        skipPickerId = null;
+        // A native screen may already be queued with our detached item as its body.
+        // Keep only the ID needed to reject that request on delivery, even after re-enable.
+        pending.Snapshot = null;
+    }
 
     internal static void Install(Harmony harmony)
     {
@@ -67,6 +88,8 @@ internal static class HideoutEntry
     {
         try
         {
+            if (!Enabled) return;
+            int menu = generation;
             var actions = __result?.Actions;
             if (actions == null || actions.Count == 0 || !CanEdit(__0, __1))
             {
@@ -87,7 +110,7 @@ internal static class HideoutEntry
                 actions.Add(new InteractionAction
                 {
                     Name = ResumeBuild,
-                    Action = (Action)(() => Open(__0, __1, resume: true))
+                    Action = (Action)(() => Open(__0, __1, menu, resume: true))
                 });
             }
             if (!hasBrowser)
@@ -95,7 +118,7 @@ internal static class HideoutEntry
                 actions.Add(new InteractionAction
                 {
                     Name = EditBuild,
-                    Action = (Action)(() => Open(__0, __1, resume: false))
+                    Action = (Action)(() => Open(__0, __1, menu, resume: false))
                 });
             }
         }
@@ -105,11 +128,11 @@ internal static class HideoutEntry
         }
     }
 
-    private static void Open(HideoutPlayerOwner owner, HideoutArea area, bool resume)
+    private static void Open(HideoutPlayerOwner owner, HideoutArea area, int menu, bool resume)
     {
         try
         {
-            if (!CanEdit(owner, area) || EftScreenManager.Instance.CheckCurrentScreen(EEftScreenType.EditBuild))
+            if (!Enabled || menu != generation || !CanEdit(owner, area) || EftScreenManager.Instance.CheckCurrentScreen(EEftScreenType.EditBuild))
             {
                 return;
             }
@@ -152,10 +175,7 @@ internal static class HideoutEntry
             {
                 show.Invoke(null);
             }
-            if (Plugin.Configured.Diagnostics)
-            {
-                Plugin.Logger.LogInfo($"[EG:entry] workbench -> EditBuild resume={resume}");
-            }
+            Plugin.Logger.LogInfo($"[EG:entry] workbench -> EditBuild resume={resume}");
         }
         catch (Exception e)
         {
@@ -176,7 +196,7 @@ internal static class HideoutEntry
         __instance._itemBody = null;
         __0.Item = null;
         var build = __0.BuildItem;
-        if (Preset.StoredId != request.Snapshot || !Preset.BelongsTo(__0.Profile?.Id)
+        if (!Enabled || request.Snapshot == null || Preset.StoredId != request.Snapshot || !Preset.BelongsTo(__0.Profile?.Id)
             || build == null || build.CurrentAddress != null || string.IsNullOrEmpty(build.Id) || build.Id == request.Item)
         {
             __0.BuildItem = null;
@@ -190,7 +210,7 @@ internal static class HideoutEntry
     // only; the manual button (force), other builds and subsequent selections are native.
     private static bool BeforePicker(EditBuildScreen __instance, bool __0)
     {
-        if (__0 || skipPickerId == null || __instance.Item?.Id != skipPickerId) return true;
+        if (!Enabled || __0 || skipPickerId == null || __instance.Item?.Id != skipPickerId) return true;
         skipPickerId = null;
         return false;
     }

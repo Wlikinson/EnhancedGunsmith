@@ -24,10 +24,6 @@ internal static class Backdrop
     private static PreviewBinding binding;
     private static IntPtr resetItem;
 
-    internal static string Label => pending != null ? "3D…"
-        : binding == null ? (HideoutView.Bound ? "2D" : "OFF")
-        : set.Native ? $"1:1 L{set.Tier}" : "3D";
-
     internal static void Install(ConfigFile config, Harmony harmony)
     {
         const string section = "三维工作台";
@@ -48,7 +44,6 @@ internal static class Backdrop
         fade = config.Bind(section, "08 遮挡虚化", true, "预览区左拖转枪，右拖环视。挡住枪械的工作台、台灯等布景暂时半透明，移开后还原。关闭此项不影响环视。");
         try { PreviewOrbit.Install(harmony); }
         catch (Exception e) { Plugin.Warn("orbit-disabled", e); }
-        Reset();
     }
 
     internal static void Reset()
@@ -238,6 +233,7 @@ internal static class Backdrop
 
     private static void BeforeReturn(WeaponPreview __instance)
     {
+        if (!BackgroundModule.Enabled) return;
         if (binding != null && binding.Preview == __instance) ReleaseModel();
         else PreviewOrbit.Release(__instance);
     }

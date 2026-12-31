@@ -108,6 +108,13 @@ static class Check
         Reject("""{"RecoilBias":{"Base":1}}""");
         Reject("""{"RecoilBias":{"K":-1}}""");
         Reject("""{"RecoilBias":{"Max":0.99}}""");
+        Reject("""{"SoftCap":null}""");
+        Reject("""{"SoftCap":{"Start":-0.01}}""");
+        Reject("""{"SoftCap":{"Start":0.4,"Max":0.4}}""");
+        Reject("""{"SoftCap":{"Start":0.6,"Max":0.4}}""");
+        Reject("""{"SoftCap":{"Start":0.55}}""");
+        Reject("""{"SoftCap":{"Max":1.01}}""");
+        Reject("""{"SoftCap":{"Start":30,"Max":55}}""");
         Reject("""{"Attachments":{"111111111111111111111111":{"RecoilCamera":{"Bias":1.1}}}}""");
         Reject("""{"Profiles":{"A":{"Items":{"111111111111111111111111":"a"}},"B":{"Items":{"111111111111111111111111":"b"}}}}""");
         Reject("""{"ApplyInGame":false,"ApplyInGame":true}""");

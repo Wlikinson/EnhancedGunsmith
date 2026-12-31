@@ -102,7 +102,7 @@ internal sealed partial class Panel : IDisposable
         }
 
         zh = font && font.HasCharacter('枪', true, false) && font.HasCharacter('阻', true, false);
-        showAnimRows = Plugin.Configured.EnableAnimSpeed;
+        showAnimRows = StatsModule.Configured.EnableAnimSpeed;
 
         // Extract authentic Tarkov sprites and colors from the live CharacteristicPanel template.
         borderSprite = template && template.Border ? template.Border.sprite : null;
@@ -169,7 +169,7 @@ internal sealed partial class Panel : IDisposable
 
             SetExpanded(true);
 
-            if (Plugin.Configured.Diagnostics)
+            if (StatsModule.Configured.Diagnostics)
             {
                 Plugin.Logger.LogInfo(
                     $"[EG:panel] native-style UI created (tpl={template != null}, subSprite={subSprite != null}, icons={icons.Count})");
@@ -194,7 +194,7 @@ internal sealed partial class Panel : IDisposable
             Stat.RecoilReturnPathDampingHandRotation,
             Stat.RecoilCamera
         };
-        if (Plugin.Configured.EnableStableIndexShot)
+        if (StatsModule.Configured.EnableStableIndexShot)
         {
             list.Add(Stat.RecoilStableIndexShot);
         }

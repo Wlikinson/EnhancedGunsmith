@@ -100,6 +100,36 @@ internal static class KeybindCheck
             if (Selection() != "Fluorescent" || (float)config[section, "10 环境光亮度"].BoxedValue != 1.25f
                 || (float)config[section, "02 灯光亮度"].BoxedValue != 0f) throw new InvalidDataException("Lighting persistence");
             Console.WriteLine("PASS: BepInEx 0.7.0 upgrade, six lighting choices, independent sliders and reload");
+
+            var registration = plugin.GetType("EnhancedGunsmith.Plugin", true).CustomAttributes
+                .Single(a => a.AttributeType == typeof(BepInPlugin));
+            if ((string)registration.ConstructorArguments[2].Value != "1.0.0"
+                || plugin.GetName().Version != new Version(1, 0, 0, 0)
+                || plugin.GetCustomAttribute<AssemblyFileVersionAttribute>().Version != "1.0.0.0"
+                || plugin.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion != "1.0.0")
+                throw new InvalidDataException("Release metadata");
+            var switches = plugin.GetType("EnhancedGunsmith.ModuleSettings", true);
+            string[] names = { "01 背景更改", "02 隐藏数值编辑", "03 预设暂存" };
+            ConfigEntryBase[] WithModules()
+            {
+                var file = WithLights();
+                switches.GetMethod("Bind", flags).Invoke(null, new object[] { file });
+                if ((float)file[section, "10 环境光亮度"].BoxedValue != 1.25f || !fields.Select(Label).SequenceEqual(defaults))
+                    throw new InvalidDataException("Module settings overwrote previous profile");
+                return names.Select(name => file["模块开关", name]).ToArray();
+            }
+            var options = WithModules();
+            if (options.Any(o => o.SettingType != typeof(bool) || !(bool)o.DefaultValue || !(bool)o.BoxedValue))
+                throw new InvalidDataException("Upgrade must enable all three modules");
+            for (int mask = 0; mask < 8; mask++)
+            {
+                for (int i = 0; i < names.Length; i++) options[i].BoxedValue = (mask & (1 << i)) != 0;
+                options = WithModules();
+                for (int i = 0; i < names.Length; i++)
+                    if ((bool)options[i].BoxedValue != ((mask & (1 << i)) != 0))
+                        throw new InvalidDataException($"Module persistence: {mask}/{names[i]}");
+            }
+            Console.WriteLine("PASS: 1.0.0 metadata, real BepInEx module defaults, 8 switch combinations and preserved key/light settings");
         }
         finally
         {

@@ -60,7 +60,7 @@ internal static class PreviewOrbit
     {
         try
         {
-            if (!installed || __0?.button != PointerEventData.InputButton.Right) return true;
+            if (!BackgroundModule.Enabled || !installed || __0?.button != PointerEventData.InputButton.Right) return true;
             var editor = Workbench.Editor;
             if (!Viewport(editor, __instance)) return true;
             drag = Eligible(editor) ? __instance : null;
@@ -73,7 +73,7 @@ internal static class PreviewOrbit
 
     private static bool Drag(DragTrigger __instance, PointerEventData __0)
     {
-        if (!installed || __0?.button != PointerEventData.InputButton.Right) return true;
+        if (!BackgroundModule.Enabled || !installed || __0?.button != PointerEventData.InputButton.Right) return true;
         try
         {
             // Ignore the rest of a cancelled drag, even if focus returns or the
@@ -93,7 +93,7 @@ internal static class PreviewOrbit
 
     private static bool End(DragTrigger __instance, PointerEventData __0)
     {
-        if (!installed || __0?.button != PointerEventData.InputButton.Right) return true;
+        if (!BackgroundModule.Enabled || !installed || __0?.button != PointerEventData.InputButton.Right) return true;
         // A cancelled right drag must not cause EFT to end a concurrent left drag.
         if (!drag || drag != __instance) return !Viewport(Workbench.Editor, __instance);
         drag = null;
@@ -132,7 +132,7 @@ internal static class PreviewOrbit
 
     private static void BeforeZoom(WeaponPreview __instance)
     {
-        if (!installed || preview != __instance) return;
+        if (!BackgroundModule.Enabled || !installed || preview != __instance) return;
         BeforeCameraWrite(__instance);
         requested = 0;
         wheelFrame = Time.frameCount;
@@ -142,7 +142,7 @@ internal static class PreviewOrbit
     // back out until its AABB is visible. Always give it the unorbited camera.
     private static void BeforeCameraWrite(WeaponPreview __instance)
     {
-        if (applied && preview == __instance)
+        if (BackgroundModule.Enabled && applied && preview == __instance)
         {
             Restore();
             refresh = true;

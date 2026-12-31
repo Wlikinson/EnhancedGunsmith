@@ -26,12 +26,10 @@ internal readonly record struct StatSpec(
     bool LessIsGood,
     string Suffix)
 {
-    // Apply once to the final net change, never to individual attachments.
-    private const double FullEffect = 0.30;
-    private const double SoftLimit = 0.55;
     private const double StableShotLimit = 0.40;
 
-    internal float Limit(Stat stat, float original, double candidate)
+    // Apply once to the final net change, never to individual attachments.
+    internal float Limit(Stat stat, float original, double candidate, SoftCapCurve cap)
     {
         if (stat == Stat.ErgonomicWeight)
         {
@@ -50,13 +48,13 @@ internal readonly record struct StatSpec(
         }
         else
         {
-            double knee = baseline * FullEffect;
+            double knee = baseline * cap.Start;
             double excess = Math.Abs(delta) - knee;
             if (excess > 0)
             {
                 // Slope is 1 at the knee and stays positive as the remaining
                 // headroom shrinks. Work in stat units, including for signed kick.
-                double headroom = baseline * (SoftLimit - FullEffect);
+                double headroom = baseline * (cap.Max - cap.Start);
                 double tail = headroom * (excess / (headroom + excess));
                 candidate = original + Math.CopySign(knee + tail, delta);
             }

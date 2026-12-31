@@ -47,7 +47,7 @@ internal sealed partial class Panel
         }
     }
 
-    internal void Render(Result current, Result? hovered, string status, string background, float? overswing)
+    internal void Render(Result current, Result? hovered, float? overswing)
     {
         var scale = Rules.Specs[(int)Stat.ErgonomicWeight];
         bool showMarker = overswing is float value && value >= scale.BarMin && value <= scale.BarMax;
@@ -147,19 +147,15 @@ internal sealed partial class Panel
             row.ValueText.color = TextMain;
         }
 
-        string modeTag = Plugin.RecoilEnabled
+        string modeTag = StatsModule.Writes
             ? (hasAnyDiff ? Pick("预览对比", "COMPARE") : Pick("命中 ", "MATCH ") + current.Matches.ToString("D2"))
             : Pick("仅预览", "PREVIEW");
         SetText(headerBadge, modeTag);
 
-        string bias = Plugin.Configured.RecoilBias == null ? ""
+        string bias = StatsModule.Configured.RecoilBias == null ? ""
             : $"    {Pick("后坐偏置", "BIAS")} x{current.Factor.ToString("0.00", CultureInfo.InvariantCulture)}";
-        string fallback =
-            $"{Pick("复位", "RESET")}: {Hotkeys.ResetPose.Label}    {Pick("背景", "BG")}: {Hotkeys.Background.Label} ({background}){bias}\n"
-            + $"{Pick("暂存", "RAM")}: {Hotkeys.Store.Label} ({(Preset.Stored ? "01" : "--")})    "
-            + $"{Pick("召回", "CALL")}: {Hotkeys.Recall.Label}"
-            + (PreviewOrbit.Installed ? Pick("  左拖转枪 右拖环视 滚轮缩放", "  L:Spin R:Orbit Wheel:Zoom") : "");
-        SetText(footerText, status.Length > 0 ? status : fallback);
+        SetText(footerText, $"{Pick("属性面板", "PANEL")}: {Hotkeys.Panel.Label}{bias}\n"
+            + Pick("留存越低，阻尼越强  ·  红线：据枪摆动起点", "Less retention = more damping  /  Red: ADS sway"));
     }
 
     private string Pick(string cn, string en) => zh ? cn : en;

@@ -13,6 +13,7 @@ internal sealed class Rules
     public bool Diagnostics { get; init; } = true;
     public bool EnableStableIndexShot { get; init; }
     public RecoilCurve RecoilBias { get; init; }
+    public SoftCapCurve SoftCap { get; init; } = new();
     public Dictionary<string, AttachmentProfile> Profiles { get; init; } = new();
     public Dictionary<string, Dictionary<string, Change>> Attachments { get; init; } = new();
 
@@ -71,6 +72,8 @@ internal sealed class Rules
             ?? throw new InvalidDataException("Empty rules document");
 
         data.RecoilBias?.Validate();
+        if (data.SoftCap == null) throw new InvalidDataException("SoftCap must be an object");
+        data.SoftCap.Validate();
         if (data.Profiles == null || data.Attachments == null)
         {
             throw new InvalidDataException("Profiles and Attachments must be objects");
@@ -174,7 +177,7 @@ internal sealed class Rules
             Hits++;
         }
 
-        internal float Resolve(Stat stat, float original)
+        internal float Resolve(Stat stat, float original, SoftCapCurve cap)
         {
             if (Hits == 0)
             {
@@ -189,7 +192,7 @@ internal sealed class Rules
                 {
                     return original;
                 }
-                return spec.Limit(stat, original, original + Math.Sign(add));
+                return spec.Limit(stat, original, original + Math.Sign(add), cap);
             }
 
             double value = (original + add) * multiply;
@@ -197,7 +200,7 @@ internal sealed class Rules
             {
                 throw new InvalidDataException("Non-finite modifier result");
             }
-            return spec.Limit(stat, original, value);
+            return spec.Limit(stat, original, value, cap);
         }
     }
 
@@ -229,7 +232,7 @@ internal sealed class Rules
         int fields = 0;
         for (int i = 0; i < output.Length; i++)
         {
-            output[i] = totals[i].Resolve(Stats[i], original[i]);
+            output[i] = totals[i].Resolve(Stats[i], original[i], SoftCap);
             if (totals[i].Hits > 0)
             {
                 fields |= 1 << i;
@@ -258,7 +261,7 @@ internal sealed class Rules
             }
         }
         hits = total.Hits;
-        effective = total.Resolve(stat, original);
+        effective = total.Resolve(stat, original, SoftCap);
         return hits > 0;
     }
 }

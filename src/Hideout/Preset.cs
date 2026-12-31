@@ -123,7 +123,7 @@ internal static class Preset
         }
 
         var local = Object.FindFirstObjectByType<HideoutPlayerOwner>();
-        var area = HideoutView.Bench();
+        var area = BenchAnchor.Find();
         if (!local || !local.HideoutPlayer || !area)
         {
             Workbench.Notify($"请先进入藏身处工作台再按 {Hotkeys.Recall.Label}", warning: true);
@@ -158,7 +158,7 @@ internal static class Preset
             preview.WeaponPreviewCamera.enabled = false;
             preview.SetupItemPreview(model, setAsClosest: false, enableWeaponLights: false);
             Plugin.Logger.LogInfo(
-                $"[EG:recall] cloned={count} tpl={model.StringTemplateId} matches={Recoil.Resolve(model).Matches} range={local.InShootingRange}");
+                $"[EG:recall] cloned={count} tpl={model.StringTemplateId} range={local.InShootingRange}");
             Workbench.Notify($"正在工作台加载暂存模型 ({count} 件) — 再按 {Hotkeys.Recall.Label} 收回");
         }
         catch (Exception e)
@@ -211,7 +211,7 @@ internal static class Preset
             // Keep ownership with WeaponPreview so Hide() can cancel bundle loads and return its prefab.
             // Move only our borrowed rotator. No inventory registration, hands controller or loot interaction.
             var pivot = preview.Rotator;
-            HideoutView.Pose(bench, out var pos, out var rot);
+            BenchAnchor.Pose(bench, out var pos, out var rot);
             var target = pos + rot * new Vector3(0, -0.08f, 1.15f);
             pivot.SetPositionAndRotation(target, rot);
 

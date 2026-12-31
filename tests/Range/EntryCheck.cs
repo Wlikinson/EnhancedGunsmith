@@ -108,6 +108,8 @@ static class EntryCheck
             patch.Append(owner, area, state);
             return state.Actions;
         }
+        Check(Options().Count == 1, "disabled at startup");
+        HideoutEntry.Enabled = true;
         var empty = new AvailableInteractionState();
         patch.Append(owner, area, null);
         patch.Append(owner, area, empty);
@@ -175,6 +177,21 @@ static class EntryCheck
         Check(trial.Mag.Cartridges.Count == 30 && player.Draws == 3 && player.HandsController.Item == trial,
             "no range or hand mutation");
 
+        resume();
+        var interrupted = queue.Dequeue();
+        var saved = Preset.Saved;
+        HideoutEntry.Enabled = false;
+        resume();
+        menu[2].Action();
+        Check(Options().Count == 1 && queue.Count == 0 && patch.Picker(editor, false), "disabled menu and stale commands");
+        HideoutEntry.Enabled = true;
+        resume();
+        menu[2].Action();
+        Check(queue.Count == 0 && Preset.Saved == saved, "previous menu remains invalid after re-enable");
+        patch.Show(editor, interrupted);
+        Check(interrupted.Item == null && interrupted.BuildItem == null && patch.Picker(editor, false), "discard queued resume on toggle");
+        menu = Options();
+        resume = menu[1].Action;
         resume();
         queue.Dequeue(); // Native screen request dropped during a menu switch.
         UnityEngine.Time.unscaledTime += 3f;

@@ -4,6 +4,17 @@
 
 ---
 
+## 1.0.0 模块边界与热切换
+
+[Plugin](src/Plugin.cs) 仅组装三个模块、注册配置并观察原生编辑器和登出事件。[Workbench](src/Editor/Workbench.cs) 持有当前编辑器，分别分发 `Update`、`LateUpdate`、关闭、登出和卸载；模块之间不传递武器、计算结果、预览对象或菜单状态。工作台定位共用无状态的 [BenchAnchor](src/Hideout/BenchAnchor.cs)。
+
+- [EditorModule](src/Editor/EditorModule.cs) 在 Unity 主线程检测开关，首次启用才安装本模块的 Harmony 补丁。三组补丁所有者分别为 `.background`、`.stats`、`.presets`。停用先关闭回调入口再清理资源，重复启用不重复打补丁；卸载时按所有者移除。初始化失败只回滚本模块，等显式关闭再开启时重试。
+- [BackgroundModule](src/Workshop/BackgroundModule.cs) 只管理取景、布景、预览相机和相关输入。停用时放弃待处理的预载观察、复位请求和右拖状态，恢复已借用的预览参数，清除快照。原生地图和预设展示模型不由它释放。
+- [StatsModule](src/Stats/StatsModule.cs) 独占配件配置、对比面板与本机写入。热切换只检查当前本机手持武器及匹配的动画组件；后坐按已写字段掩码恢复，动画仅在实例、物品及当前值与写入记录一致时还原。人机重新计算，不重放拔枪动作；未绑定的武器等游戏正常初始化。`ApplyInGame: false` 不安装角色写入补丁。
+- [PresetModule](src/Hideout/PresetModule.cs) 只管理草稿、展示、菜单和试用。禁用令旧交互回调失效，撤回展示及未交接的加载。进入游戏收放枪流程后不再强拆。登出即使模块已暂停也释放草稿。原生界面的开关不等于清除草稿。
+
+构建检查仅用[日志入口替身](tests/Isolation/Plugin.cs)代替组装点，将三个模块各自与公共服务、真实客户端引用单独编译，防止新增直接依赖。[模拟切换](tests/Modules/Check.cs)验证可观察行为，不替代 Unity 实机复核。
+
 ## 1. 服务端模板、6 项连续后坐参数与可选稳定段发数
 
 `SPT_Data/database/templates/items.json` 中 178 个含 `RecolDispersion` 的武器模板经真实 `SPTarkov.Server.Core` `JsonUtil` 往返无损。客户端 5.0 在以下 4 个非内联入口写入实例级后坐处理器（不改共享 `WeaponTemplate`）：
@@ -17,11 +28,11 @@
 
 ### 计算边界与 48982 阻尼核对（0.11.0）
 
-- [Rules.cs](src/Stats/Rules.cs) 把分组和逐件覆盖编成 tpl 索引。整枪面板、悬停克隆、实例后坐、真实人机与动画共用同一个累加器，未命中的字段不作限幅。`Weapon.RecoilBase` 取模板上、后两项之和；178 个模板的范围为 191–1818，中位数 522.5。默认曲线在 360 以下为 1，中位数约 1.148，最高 1.65。放大的对象是每件配件的加数和相对 1 的倍率差，不是基础武器数值。详见[公式与分组](README.md#后坐偏置)。
+- [Rules.cs](src/Stats/Rules.cs) 把分组和逐件覆盖编成 tpl 索引。整枪面板、悬停克隆、实例后坐、真实人机与动画共用同一个累加器，未命中的字段不作限幅。`Weapon.RecoilBase` 取模板上、后两项之和；178 个模板的范围为 191–1818，中位数 522.5。默认曲线在 360 以下为 1，中位数约 1.148，最高 1.65。放大的对象是每件配件的加数和相对 1 的倍率差，不是基础武器数值。详见[偏置与分组配置](attachments.json#L6)。
 - **旋转速度留存**：`NewRotationRecoilProcess.CalculateRecoil`（RVA `0xEE2DD0`）在 `0xEE31A4–0xEE31E9` 用 `Damping`（`+0x14`）乘速度三分量（`+0x2C/30/34`）。此后还有回正力项。0.10.0 将「增强阻尼」误写为增加留存；新版垂直和阻手改为下调，倾斜改为上调。
 - **回正冲量留存**：`CalculateReturnTrajectory`（RVA `0xEE35F0`）在 `0xEE3748–0xEE3776` 用 `ReturnTrajectoryDumping`（`+0x8C`）乘 `_recoilOffsetImpulse`（`+0x108`）。该项旧版方向正确，新版用倍率替换固定加数，避免同一绝对改变量对低基准武器影响过大。两个乘数都是越小衰减越强。
 - **回正速度另算**：`0xEE30E5–0xEE3148` 参与回正力计算，`0xEE37C0–0xEE37DE` 还影响偏移冲量的初值。因此更强的阻尼不等于更快回到同一像素，不能把单次衰减百分比当成最终散布或回正时间。
-- 0.11.1 的 [StatSpec.Limit](src/Stats/Stat.cs) 在偏置、加法和乘法全部完成后才衰减净变化。连续属性在原值的 30% 内保持线性。超出部分记为 `d`，剩余空间 `h = 0.25 × |原值|`，实际额外变化为 `h × d / (h + d)`，斜率 `h² / (h + d)²` 从 1 平滑递减到 0。相对变化渐近 55%，不在 55% 截断。正负方向对称，原值为零时不做相对修正；最后仍遵守字段的绝对安全范围。
+- [StatSpec.Limit](src/Stats/Stat.cs) 在偏置、加法和乘法全部完成后才衰减净变化。1.0.0 中，[SoftCap](attachments.json#L7-L10) 由每套规则单独读取，`0 ≤ Start < Max ≤ 1`，默认值分别为 `0.30`、`0.55`。连续属性在 `Start × |原值|` 内保持线性。超出部分记为 `d`，剩余空间 `h = (Max − Start) × |原值|`，实际额外变化为 `h × d / (h + d)`，斜率 `h² / (h + d)²` 从 1 平滑递减到 0。相对变化渐近 `Max`，不是硬截断。正负方向对称，原值为零时不做相对修正；最后仍遵守字段的绝对安全范围。
 - 速度相对于 1，真实人机重仅受绝对范围约束。稳定段发数仍按整数、±1 发及原有 40% 离散限制处理。未命中字段不动，非人机字段的非常规原值不强制归一。[限幅回归](tests/Offline/BuildLimitCheck.cs) 校验曲线采样点、正负基准、逐级增益、正反抵消和单项/整枪一致性。
 - [Recoil.cs](src/Stats/Recoil.cs) 在 `EnableStableIndexShot` 为真时才挂 `NewRecoilShotEffect.AddRecoilForce` 前置补丁。在首发计数自增前、`_autoFireShotIndex == 0` 时读取本机当前武器，写实例 `RecoilStableShotIndex`，不在连发途中切换。`RecoilStableIndexShot` 既决定何时进入稳定段，也可能用作渐进倍率的分母，故默认不启用，并限制合计变化为 ±1 发。离线往返覆盖 6 个连续字段和这 1 个整数字段，不能替代实机手感验证。
 
