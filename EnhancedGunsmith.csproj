@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <Deterministic>true</Deterministic>
+    <AssemblyName>EnhancedGunsmith</AssemblyName>
+    <RootNamespace>EnhancedGunsmith</RootNamespace>
+    <GameDir Condition="'$(GameDir)' == ''">D:\EFT 5.0</GameDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <EmbeddedResource Include="assets\Bay06.egscene" LogicalName="EnhancedGunsmith.Bay06.egscene" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core" HintPath="$(GameDir)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.Common" HintPath="$(GameDir)\BepInEx\core\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(GameDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(GameDir)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(GameDir)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Common" HintPath="$(GameDir)\BepInEx\core\Il2CppInterop.Common.dll" Private="false" />
+
+    <Reference Include="Assembly-CSharp" HintPath="$(GameDir)\BepInEx\interop\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(GameDir)\BepInEx\interop\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(GameDir)\BepInEx\interop\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="Il2CppSystem" HintPath="$(GameDir)\BepInEx\interop\Il2CppSystem.dll" Private="false" />
+    <Reference Include="Il2CppSystem.Core" HintPath="$(GameDir)\BepInEx\interop\Il2CppSystem.Core.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreTextEngineModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.TextCoreTextEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreFontEngineModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AnimationModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.AnimationModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(GameDir)\BepInEx\interop\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(GameDir)\BepInEx\interop\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="Cinemachine" HintPath="$(GameDir)\BepInEx\interop\Cinemachine.dll" Private="false" />
+    <Reference Include="ItemTemplate.Types" HintPath="$(GameDir)\BepInEx\interop\ItemTemplate.Types.dll" Private="false" />
+    <Reference Include="ItemComponent.Types" HintPath="$(GameDir)\BepInEx\interop\ItemComponent.Types.dll" Private="false" />
+    <Reference Include="Comfort" HintPath="$(GameDir)\BepInEx\interop\Comfort.dll" Private="false" />
+    <Reference Include="Comfort.Unity" HintPath="$(GameDir)\BepInEx\interop\Comfort.Unity.dll" Private="false" />
+    <Reference Include="Diz.Binding" HintPath="$(GameDir)\BepInEx\interop\Diz.Binding.dll" Private="false" />
+    <Reference Include="BitPacking" HintPath="$(GameDir)\BepInEx\interop\BitPacking.dll" Private="false" />
+    <Reference Include="Diz.Jobs" HintPath="$(GameDir)\BepInEx\interop\Diz.Jobs.dll" Private="false" />
+    <Reference Include="Diz.Resources" HintPath="$(GameDir)\BepInEx\interop\Diz.Resources.dll" Private="false" />
+    <Reference Include="Sirenix.Serialization" HintPath="$(GameDir)\BepInEx\interop\Sirenix.Serialization.dll" Private="false" />
+    <Reference Include="Sirenix.OdinInspector.Attributes" HintPath="$(GameDir)\BepInEx\interop\Sirenix.OdinInspector.Attributes.dll" Private="false" />
+    <Reference Include="Sirenix.Utilities" HintPath="$(GameDir)\BepInEx\interop\Sirenix.Utilities.dll" Private="false" />
+  </ItemGroup>
+</Project>

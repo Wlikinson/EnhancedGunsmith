@@ -1,0 +1,31 @@
+# Local releases, historical snapshots, and build scratch files
+/dist/
+/backups/
+[Bb]in/
+[Oo]bj/
+*.dll
+*.exe
+*.pdb
+*.log
+*.zip
+
+# IDEs and Python tools
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.csproj.user
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local configuration and credentials
+.env
+.env.*
+*.local
+*.pem
+*.pfx
+*.key
+Thumbs.db
+.DS_Store

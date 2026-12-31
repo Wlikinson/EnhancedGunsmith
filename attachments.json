@@ -1,0 +1,1066 @@
+{
+  "ApplyInGame": true,
+  "EnableAnimSpeed": true,
+  "Diagnostics": true,
+  "EnableStableIndexShot": false,
+  "RecoilBias": {"Base": 10, "K": 0.025, "Max": 1.65},
+  "Profiles": {
+    "Vertical": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.02},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.93, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.09, "Bias": 0.6},
+        "ErgonomicWeight": {"Multiply": 0.935},
+        "AimingSpeed": {"Multiply": 1.13},
+        "DrawSpeed": {"Multiply": 1.17}
+      },
+      "Items": {
+        "5cda9bcfd7f00c0c0b53e900": "foregrip_all_ckib_ash12_std",
+        "619386379fb0c665d5490dbe": "foregrip_all_hk_sturmgriff_assault_grip",
+        "5c87ca002e221600114cb150": "foregrip_all_kac_vertical_grip"
+      }
+    },
+    "VerticalQuick": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.015},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.95, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.07, "Bias": 0.6},
+        "ErgonomicWeight": {"Multiply": 0.95},
+        "AimingSpeed": {"Multiply": 1.17},
+        "DrawSpeed": {"Multiply": 1.21}
+      },
+      "Items": {
+        "59fc48e086f77463b1118392": "foregrip_all_magpul_rvg_blk",
+        "5fce0cf655375d18a253eff0": "foregrip_all_magpul_rvg_fde",
+        "591af28e86f77414a27a9e1d": "foregrip_all_vtac_uvg",
+        "5c1bc5fb2e221602b1779b32": "foregrip_all_zenit_rk_4",
+        "5fc0f9b5d724d907e2077d82": "foregrip_keymod_sig_modular_vertical_grip"
+      }
+    },
+    "VerticalStubby": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.012},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.97, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.05, "Bias": 0.6},
+        "ErgonomicWeight": {"Multiply": 0.96},
+        "AimingSpeed": {"Multiply": 1.14},
+        "DrawSpeed": {"Multiply": 1.22}
+      },
+      "Items": {
+        "558032614bdc2de7118b4585": "foregrip_all_tango_down_stubby_bgv_mk46k_blk",
+        "58c157be86f77403c74b2bb6": "foregrip_all_tango_down_stubby_bgv_mk46k_fde",
+        "58c157c886f774032749fb06": "foregrip_all_tango_down_stubby_bgv_mk46k_fg",
+        "661e52415be02310ed07a07a": "foregrip_all_tango_down_stubby_bgv_qdk",
+        "661e52b5b099f32c28003586": "foregrip_all_tango_down_stubby_bgv_qdk_fde",
+        "6a675e0706a5419b2508f26c": "foregrip_all_wilcox_stubby_para_grip",
+        "5c1bc4812e22164bef5cfde7": "foregrip_all_zenit_rk_0",
+        "5c1bc7432e221602b412949d": "foregrip_all_zenit_rk_5"
+      }
+    },
+    "VerticalErgo": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.018},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.94, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.08, "Bias": 0.6},
+        "ErgonomicWeight": {"Multiply": 0.915},
+        "AimingSpeed": {"Multiply": 1.14},
+        "DrawSpeed": {"Multiply": 1.16}
+      },
+      "Items": {
+        "5c7fc87d2e221644f31c0298": "foregrip_all_bcm_mod_3",
+        "6a16f3711c209e26040a5410": "foregrip_all_dd_vfg",
+        "6a16f3811c209e26040a5413": "foregrip_all_dd_vfg_mspc",
+        "665d5d9e338229cfd6078da1": "foregrip_m-lok_bcm_mod_3",
+        "665edce564fb556f940ab32a": "foregrip_m-lok_bcm_mod_3_fde",
+        "651a8bf3a8520e48047bf708": "foregrip_m-lok_dd_enhanced_vertical_foregrip",
+        "651a8e529829226ceb67c319": "foregrip_m-lok_dd_enhanced_vertical_foregrip_cb"
+      }
+    },
+    "VerticalControl": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.026},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.91, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.12, "Bias": 0.6},
+        "ErgonomicWeight": {"Multiply": 0.94},
+        "AimingSpeed": {"Multiply": 1.1},
+        "DrawSpeed": {"Multiply": 1.14}
+      },
+      "Items": {
+        "661e52e29c8b4dadef008577": "foregrip_all_tango_down_bgv_qditi",
+        "661e53149c8b4dadef008579": "foregrip_all_tango_down_bgv_qditi_fde",
+        "5c1bc5612e221602b5429350": "foregrip_all_zenit_rk_1",
+        "5c1bc5af2e221602b412949b": "foregrip_all_zenit_rk_2",
+        "615d8fd3290d254f5e6b2edc": "foregrip_keymod_monstrum_vertical_fore_grip",
+        "5fc0f9cbd6fa9c00c571bb90": "foregrip_keymod_sig_vertical_grip"
+      }
+    },
+    "VerticalIntegrated": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.016},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.96, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.06, "Bias": 0.6},
+        "ErgonomicWeight": {"Multiply": 0.95},
+        "AimingSpeed": {"Multiply": 1.11},
+        "DrawSpeed": {"Multiply": 1.15}
+      },
+      "Items": {
+        "634e61b0767cb15c4601a877": "foregrip_aug_steyr_a1_foregrip",
+        "671883292e2eeb98d406f3b8": "foregrip_aug_steyr_a1_foregrip_blk",
+        "5de8fbad2fbe23140d3ee9c4": "foregrip_mp9_bt_mp9_std",
+        "65329ebcc0d50d0c9204ace1": "foregrip_sr3m_tochmash_sr3m_std",
+        "6565c0c2ff7eb7070409084c": "foregrip_sr3m_tochmash_sr3m_std_plum",
+        "5d2c829448f0353a5c7d6674": "handguard_ak_cugir_arms_factory_wasr_10_63_std",
+        "5d2f259b48f0355a844acd74": "handguard_mp5k_hk_kurtz_grip_std",
+        "6699313af74fef4dfd0b04f6": "handguard_uzi_iwi_k_grip",
+        "66993149558c59581e03c028": "handguard_uzi_iwi_vertical_grip_railed"
+      }
+    },
+    "HandStop": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.006},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.15, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 0.79, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.93},
+        "RecoilCamera": {"Multiply": 0.94},
+        "ErgonomicWeight": {"Multiply": 1.06}
+      },
+      "Items": {
+        "62e2a754b6c0ee2f230cee0f": "muzzle_sr2m_tochmash_hand_stop_9x21",
+        "622f16a1a5958f63c67f1737": "tactical_g36_hk_complete_hand_stop"
+      }
+    },
+    "HandStopPanel": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.007},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.18, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 0.76, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.94},
+        "RecoilCamera": {"Multiply": 0.92},
+        "ErgonomicWeight": {"Multiply": 1.075}
+      },
+      "Items": {
+        "5d123b7dd7ad1a004f01b262": "tactical_urx_kac_panel_hand_stop",
+        "5d124c1ad7ad1a12227c53a7": "tactical_urx_kac_panel_hand_stop_fde"
+      }
+    },
+    "HandStopShift": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.005},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.23, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 0.77, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.91},
+        "RecoilCamera": {"Multiply": 0.93},
+        "ErgonomicWeight": {"Multiply": 1.095}
+      },
+      "Items": {
+        "59f8a37386f7747af3328f06": "foregrip_all_fortis_shift"
+      }
+    },
+    "HandStopCobra": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.009},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.2, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 0.68, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.92},
+        "RecoilCamera": {"Multiply": 0.91},
+        "ErgonomicWeight": {"Multiply": 1.105}
+      },
+      "Items": {
+        "5c791e872e2216001219c40a": "foregrip_all_strike_industries_cobra_tactical",
+        "655dccfdbdcc6b5df71382b6": "foregrip_all_strike_industries_cobra_tactical_fde"
+      }
+    },
+    "HandStopRK6": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.01},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.17, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 0.72, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.9},
+        "RecoilCamera": {"Multiply": 0.9},
+        "ErgonomicWeight": {"Multiply": 1.115}
+      },
+      "Items": {
+        "5c1bc7752e221602b1779b34": "foregrip_all_zenit_rk_6"
+      }
+    },
+    "HandStopAFG": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.008},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.18, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 0.74, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.91},
+        "RecoilCamera": {"Multiply": 0.92},
+        "ErgonomicWeight": {"Multiply": 1.08}
+      },
+      "Items": {
+        "588226d124597767ad33f787": "foregrip_all_magpul_afg_blk",
+        "588226dd24597767ad33f789": "foregrip_all_magpul_afg_fde",
+        "588226e62459776e3e094af7": "foregrip_all_magpul_afg_fg",
+        "588226ef24597767af46e39c": "foregrip_all_magpul_afg_od"
+      }
+    },
+    "HandStopAFGCompact": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.006},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.16, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 0.78, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.92},
+        "RecoilCamera": {"Multiply": 0.93},
+        "ErgonomicWeight": {"Multiply": 1.065}
+      },
+      "Items": {
+        "57cffb66245977632f391a99": "foregrip_m-lok_magpul_m-lok_afg_blk",
+        "57cffcd624597763133760c5": "foregrip_m-lok_magpul_m-lok_afg_fde",
+        "57cffcdd24597763f5110006": "foregrip_m-lok_magpul_m-lok_afg_od",
+        "57cffce524597763b31685d8": "foregrip_m-lok_magpul_m-lok_afg_sg"
+      }
+    },
+    "AngledLow": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": 0.007},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.97, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.05, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.88},
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.95}
+      },
+      "Items": {
+        "6984b690b457c5047e0c01fa": "foregrip_all_irbis_gun_30al",
+        "668031bde3e7eb26e8004cd7": "handguard_uzi_pro_a3_tactical_angled_foregrip_guard_m_lok"
+      }
+    },
+    "AngledSteep": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": 0.013},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.94, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.09, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.9},
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.91}
+      },
+      "Items": {
+        "6984b74a5aab442620032fe6": "foregrip_all_irbis_gun_45al",
+        "5b057b4f5acfc4771e1bd3e9": "foregrip_all_stark_se_5_express_grip",
+        "655df24fdf80b12750626d0a": "foregrip_all_stark_se_5_express_grip_fde"
+      }
+    },
+    "AngledOffset": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": 0.009},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.955, "Bias": 0.6},
+        "RecoilReturnPathDampingHandRotation": {"Multiply": 1.07, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.87},
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.9}
+      },
+      "Items": {
+        "5c1cd46f2e22164bef5cfedb": "foregrip_all_zenit_b25u_rk_1"
+      }
+    },
+    "CQR": {
+      "Changes": {
+        "RecoilDampingHandRotation": {"Add": -0.035},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 0.97, "Bias": 0.6},
+        "RecolDispersion": {"Multiply": 0.82},
+        "RecoilCamera": {"Multiply": 0.955},
+        "ErgonomicWeight": {"Multiply": 0.94},
+        "AimingSpeed": {"Multiply": 1.17},
+        "DrawSpeed": {"Multiply": 1.22}
+      },
+      "Items": {
+        "5a7dbfc1159bd40016548fde": "foregrip_all_hera_arms_cqr_grip"
+      }
+    },
+    "RearGripBasic": {
+      "Changes": {
+        "ErgonomicWeight": {"Multiply": 0.99},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.012, "Bias": 0}
+      },
+      "Items": {
+        "5649ad3f4bdc2df8348b4585": "pistolgrip_ak_izhmash_ak74_bakelit",
+        "59e62cc886f77440d40b52a1": "pistolgrip_ak_izhmash_akm_bakelit",
+        "5a0071d486f77404e23a12b2": "pistolgrip_ak_izhmash_akm_wood",
+        "57e3dba62459770f0c32322b": "pistolgrip_ak_izhmash_aks74u_std",
+        "59e6318286f77444dd62c4cc": "pistolgrip_ak_molot_bakelit",
+        "68a63d4f22b1e0bd360afe6a": "pistolgrip_ar15_colt_a1",
+        "5e81c6bf763d9f754677beff": "pistolgrip_m1911_colt_m1911a1_std",
+        "5f3e778efcd9b651187d7201": "pistolgrip_m1911_colt_m45a1_std",
+        "660125bf1d087a96c60a54db": "pistolgrip_m60_usord_m60e4_std",
+        "66152060a031cbb5570e3466": "pistolgrip_m60_usord_m60e6_std",
+        "6615211ca031cbb5570e346d": "pistolgrip_m60_usord_m60e6_std_fde",
+        "5cadc431ae921500113bb8d5": "pistolgrip_m9_beretta_m9a3_std",
+        "56e05a6ed2720bd0748b4567": "pistolgrip_pb_tochmash_pb_std",
+        "6513f13a8cb24472490ee32f": "pistolgrip_rpd_zid_wood_std",
+        "5b7d678a5acfc4001a5c4022": "pistolgrip_sa58_ds_arms_metric_std",
+        "571a282c2459771fb2755a69": "pistolgrip_tt_toz_tt_std"
+      }
+    },
+    "RearGripStandard": {
+      "Changes": {
+        "ErgonomicWeight": {"Multiply": 0.98},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.02, "Bias": 0}
+      },
+      "Items": {
+        "5bfe86a20db834001d23e8f7": "pistolgrip_870_fab_defense_agr_870_grip",
+        "6450f21a3d52156624001fcf": "pistolgrip_9a91_kbp_9a91_std",
+        "5649ade84bdc2d1b2b8b4587": "pistolgrip_ak_izhmash_ak74_plastic",
+        "651580dc71a4f10aec4b6056": "pistolgrip_ak_pufgun_sg_m2",
+        "628a664bccaab13006640e47": "pistolgrip_ak_tango_down_ak_battle_grip",
+        "628c9ab845c59e5b80768a81": "pistolgrip_ak_tango_down_ak_battle_grip_fde",
+        "5947f92f86f77427344a76b1": "pistolgrip_ak_tapco_saw_blk",
+        "5947fa2486f77425b47c1a9b": "pistolgrip_ak_tapco_saw_fde",
+        "5a17fc70fcdbcb0176308b3d": "pistolgrip_aps_molot_aps_apb_std",
+        "63f5feead259b42f0b4d6d0f": "pistolgrip_ar15_aeroknox_orion_grip",
+        "55d4b9964bdc2d1d4e8b456e": "pistolgrip_ar15_colt_a2",
+        "571659bb2459771fb2755a12": "pistolgrip_ar15_damage_industries_ecs_fde",
+        "602e71bd53a60014f9705bfa": "pistolgrip_ar15_dlg_123",
+        "68c16fcffc90c174e50de1ae": "pistolgrip_ar15_dlg_138",
+        "68c16fe183e2d814b0093f7c": "pistolgrip_ar15_dlg_138_fde",
+        "5bb20e18d4351e00320205d5": "pistolgrip_ar15_hk_battle_grip",
+        "5bb20e0ed4351e3bac1212dc": "pistolgrip_ar15_hk_battle_grip_beavertail",
+        "6193dcd0f8ee7e52e4210a28": "pistolgrip_ar15_hk_battle_grip_beavertail_ral",
+        "5c6d7b3d2e221600114c9b7d": "pistolgrip_ar15_hk_grip_v2",
+        "6a3cea0d277d1c54b5008e27": "pistolgrip_ar15_howa_type20_std",
+        "5fbcbd6c187fea44d52eda14": "pistolgrip_ar15_sig_mcx_std",
+        "5a7b4960e899ef197b331a2d": "pistolgrip_glock_pachmayr_tactical_rubber_grip",
+        "626a9cb151cb5849f6002890": "pistolgrip_m1911_kiba_geneburn_custom_pad",
+        "6259c3d8012d6678ec38eeb8": "pistolgrip_m3_benelli_telescopic_stock_handle",
+        "5c48a2c22e221602b313fb6c": "pistolgrip_mdr_dt_mdr_std",
+        "5dcbd6dddbd3d91b3e5468de": "pistolgrip_mdr_dt_mdr_std_blk",
+        "576a63cd2459771e796e0e11": "pistolgrip_mp443_izmeh_mp443_std",
+        "5894a51286f77426d13baf02": "pistolgrip_mpx_sig_mpx_std",
+        "5bffec120db834001c38f5fa": "pistolgrip_p226_axelson_tactical_mk25",
+        "5bffef760db8340019668fe4": "pistolgrip_p226_hogue_chain_link_g10_g_mascus",
+        "5c0006470db834001a6697fe": "pistolgrip_p226_sig_emperor_scorpion",
+        "56d5a2bbd2720bb8418b456a": "pistolgrip_p226_sig_p226_std",
+        "57c9a89124597704ee6faec1": "pistolgrip_p226_sig_p226_std_fde",
+        "5c00076d0db834001d23ee1f": "pistolgrip_p226_sig_stainless_elite",
+        "64cbad529f7cf7f75c077fd5": "pistolgrip_pkm_zid_pk_black",
+        "646371779f5f0ea59a04c204": "pistolgrip_pkm_zid_pk_std",
+        "6374a7e7417239a7bf00f042": "pistolgrip_pm_izhmeh_pm_std",
+        "5998517986f7746017232f7e": "pistolgrip_pp-19-01_izhmash_vityaz_plastic",
+        "57d152ec245977144076ccdf": "pistolgrip_pp-91_zmz_pp_std_plastic",
+        "619f4ab2d25cbd424731fb95": "pistolgrip_rhino_chiappa_std",
+        "619f4bffd25cbd424731fb97": "pistolgrip_rhino_chiappa_wood",
+        "633ec8e4025b096d320a3b1e": "pistolgrip_rsh12_kbp_rsh12_std",
+        "5b099b965acfc400186331e6": "pistolgrip_sa58_ds_arms_saw_style",
+        "5afd7e445acfc4001637e35a": "pistolgrip_sks_tapco_saw_style",
+        "637b9c37b7e3bc41b21ce71a": "pistolgrip_sr2m_tochmash_std",
+        "637ba29bf7ca6372bf2613db": "pistolgrip_sr2m_tochmash_std_blk",
+        "5a38eecdc4a282329a73b512": "pistolgrip_toz-106_toz_000_002",
+        "5c0684e50db834002a12585a": "pistolgrip_tt_noname_hogue_like",
+        "5bffcf7a0db83400232fea79": "pistolgrip_tt_pm_laser_tt_206",
+        "5c079ec50db834001966a706": "pistolgrip_tt_razor_arms_rubber_grip",
+        "5b3cadf35acfc400194776a0": "pistolgrip_tt_toz_tt_gold",
+        "669946c157df3e2b4e0a0dc5": "pistolgrip_uzi_iwi_uzi_cover_std",
+        "57c44fa82459772d2d75e415": "pistolgrip_val_tochmash_val_std",
+        "6565b91666492762f5029c0b": "pistolgrip_val_tochmash_val_std_blk"
+      }
+    },
+    "RearGripErgo": {
+      "Changes": {
+        "ErgonomicWeight": {"Multiply": 0.965},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.03, "Bias": 0}
+      },
+      "Items": {
+        "5f6341043ada5942720e2dc5": "pistolgrip_ak_aeroknox_scorpius",
+        "6087e663132d4d12c81fd96b": "pistolgrip_ak_custom_arms_ags74_pro_stage_2",
+        "6981f8ca1d2e2070560b7275": "pistolgrip_ak_custom_arms_ags74_pro_stage_2_champ",
+        "623c3be0484b5003161840dc": "pistolgrip_ak_fab_defence_agr_47",
+        "6984b7bf0baed1fc0a0594f6": "pistolgrip_ak_gladman_skeleton",
+        "5beec8ea0db834001a6f9dbf": "pistolgrip_ak_izhmash_ak12_std",
+        "5cf54404d7f00c108840b2ef": "pistolgrip_ak_kgb_mg47",
+        "5e2192a498a36665e8337386": "pistolgrip_ak_kgb_mg47_red",
+        "5b30ac585acfc433000eb79c": "pistolgrip_ak_magpul_moe_ak",
+        "63f4da90f31d4a33b87bd054": "pistolgrip_ak_mft_engage_ak47_pistol_grip",
+        "5cf50850d7f00c056e24104c": "pistolgrip_ak_strike_indsustries_enhanced_pistol_grip",
+        "5cf508bfd7f00c056e24104e": "pistolgrip_ak_strike_indsustries_enhanced_pistol_grip_fde",
+        "5c6bf4aa2e2216001219b0ae": "pistolgrip_ak_us_palm_ak_palm",
+        "5649ae4a4bdc2d1b2b8b4588": "pistolgrip_ak_zenit_rk3",
+        "68d5674bb2573b07dc0d225f": "pistolgrip_ak_zenit_rk3_fde",
+        "6a1577a0bf497aade1002754": "pistolgrip_ar15_dd_enhanced",
+        "6a1577b09bbb889992032c14": "pistolgrip_ar15_dd_enhanced_mspc",
+        "6113c3586c780c1e710c90bc": "pistolgrip_ar15_f1_firearms_st1_skeletonized",
+        "6113cc78d3a39d50044c065a": "pistolgrip_ar15_f1_firearms_st2_pc_skeletonized",
+        "6113cce3d92c473c770200c7": "pistolgrip_ar15_f1_firearms_st2_skeletonized",
+        "5cc9bcaed7f00c011c04e179": "pistolgrip_ar15_hera_arms_hg15",
+        "5d025cc1d7ad1a53845279ef": "pistolgrip_ar15_hk_ergo_psg1_style_grip",
+        "57c55efc2459772d2c6271e7": "pistolgrip_ar15_hogue_overmolded_blk",
+        "57af48872459771f0b2ebf11": "pistolgrip_ar15_hogue_overmolded_fde",
+        "57c55f092459772d291a8463": "pistolgrip_ar15_hogue_overmolded_ge",
+        "57c55f112459772d28133310": "pistolgrip_ar15_hogue_overmolded_gg",
+        "57c55f172459772d27602381": "pistolgrip_ar15_hogue_overmolded_od",
+        "55802f5d4bdc2dac148b458f": "pistolgrip_ar15_magpul_moe",
+        "5d15cf3bd7ad1a67e71518b2": "pistolgrip_ar15_magpul_moe_fde",
+        "59db3a1d86f77429e05b4e92": "pistolgrip_ar15_naroh_arms_gral_s",
+        "68caac14f42a4476cf0be2aa": "pistolgrip_ar15_sierra_precision_spr_handgrip",
+        "652911675ae2ae97b80fdf3c": "pistolgrip_ar15_sig_reduced_angle_pistol_grip_ct",
+        "615d8faecabb9b7ad90f4d5d": "pistolgrip_ar15_tactical_dynamics_hexgrip",
+        "5b07db875acfc40dc528a5f6": "pistolgrip_ar15_tactical_dynamics_skeletonized_anodized",
+        "668fe5d42a0f85eea407cc16": "pistolgrip_deagle_hogue_rubber_grips",
+        "66a0da76b6f47fcfeb025e96": "pistolgrip_deagle_hogue_rubber_grips_ergo",
+        "5b7d679f5acfc4001a5c4024": "pistolgrip_fal_fab_defense_ag_fal",
+        "5addc7db5acfc4001669f279": "pistolgrip_m14_sage_ebr_m14alcs_grip",
+        "5ef366938cef260c0642acad": "pistolgrip_m1911_pachmayr_american_legend_grip_423",
+        "5cdeac5cd7f00c000f261694": "pistolgrip_m700_magpul_pro_700_grip",
+        "5bbde41ed4351e003562b038": "pistolgrip_mosin_tacfire_pgmn",
+        "606eef46232e5a31c233d500": "pistolgrip_mp155_kalshnikov_ultima_pistol_grip",
+        "5b39ffbd5acfc47a8773fb06": "pistolgrip_p226_hogue_p226_rubber_w_grooves",
+        "637784c5f7b3f4ac1a0d1a9a": "pistolgrip_pm_fab_defence_pm_g",
+        "648afce7ec6bb25b2608defb": "pistolgrip_pm_fab_defence_pm_g_od",
+        "661f8995c341ea101e0d33e8": "pistolgrip_pm_pm_laser_grip",
+        "69f9ecb8df2c2358a9041858": "pistolgrip_qbz191_norinco_191_std",
+        "5c471be12e221602b66cd9ac": "pistolgrip_svd_s_izhmash_svd_s_std",
+        "5df38a5fb74cd90030650cb6": "pistolgrip_t5000_orsis_t5000_std",
+        "6878cc5bd0c26d57bf0aa37a": "pistolgrip_val_nb_custom_rk3",
+        "5d023784d7ad1a049d4aa7f2": "pistolgrip_vz58_fab_defence_ag_58"
+      }
+    },
+    "RearGripPremium": {
+      "Changes": {
+        "ErgonomicWeight": {"Multiply": 0.955},
+        "RecoilReturnSpeedHandRotation": {"Multiply": 1.04, "Bias": 0}
+      },
+      "Items": {
+        "5a339805c4a2826c6e06d73d": "pistolgrip_ar15_magpul_miad_gen_1_fde",
+        "59db3acc86f7742a2c4ab912": "pistolgrip_ar15_stark_ar_rifle_grip_blk",
+        "59db3b0886f77429d72fb895": "pistolgrip_ar15_stark_ar_rifle_grip_fde",
+        "6984b7d56be2752c150e6895": "pistolgrip_ar15_tyrant_designs_chevron_grip",
+        "6985eb089edef67ade080b72": "pistolgrip_ar15_tyrant_designs_chevron_grip_red",
+        "698dac21772d6f3dc00e4284": "pistolgrip_ar15_tyrant_designs_chevron_grip_ylw",
+        "5e848d99865c0f329958c83b": "pistolgrip_ks23_toz_ks23_plastic",
+        "637b6d610aef6cfc5e02dd14": "pistolgrip_pm_gct_pm_tactic_kit"
+      }
+    },
+    "Manual": {
+      "Changes": {},
+      "Items": {
+        "64806bdd26c80811d408d37a": "foregrip_all_rtm_osovets_p2",
+        "64807a29e5ffe165600abc97": "foregrip_all_rtm_osovets_p2_khk",
+        "5cf4fb76d7f00c065703d3ac": "foregrip_all_rtm_pillau",
+        "65169d5b30425317755f8e25": "foregrip_all_rtm_pillau_p2_red",
+        "648067db042be0705c0b3009": "foregrip_all_rtm_pillau_snd",
+        "5f6340d3ca442212f4047eb2": "foregrip_all_td_aluminum_skeletonized",
+        "6281212a09427b40ab14e770": "foregrip_ax_accuracy_international_ax_base_pad_pb",
+        "5df36948bb49d91fb446d5ad": "foregrip_t5000_orsis_t5000m_pad_std",
+        "673cb81f5b1511adb10cd326": "foregrip_trg_sako_m10_base_pad",
+        "6810ca87002deee76b04970b": "handguard_mdr_dt_micron_mlok",
+        "6810d3d8dc7bbeec2f0081c9": "handguard_mdr_dt_micron_mlok_blk"
+      }
+    },
+    "StockMinimal": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.985, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.94, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.955},
+        "AimingSpeed": {"Multiply": 1.05},
+        "DrawSpeed": {"Multiply": 1.06}
+      },
+      "Items": {
+        "6761496fe2cf1419500357e9": "stock_all_sig_mpx_brace",
+        "5a17fb9dfcdbcbcae6687291": "stock_aps_toz_apb_wire",
+        "628a85ee6b1d481ff772e9d5": "stock_ar15_sb_tactical_sba3",
+        "5bfd36ad0db834001c38ef66": "stock_mosin_izhmash_mosin_carabine_sawn_off_wood",
+        "5bfd36290db834001966869a": "stock_mosin_izhmash_mosin_sniper_sawn_off_wood",
+        "6686717ffb75ee4a5e02eb19": "stock_uzi_pro_a3_tactical_modular_folding_brace",
+        "668032ba74b8f2050c0b917d": "stock_uzi_pro_sb_tactical_stabilizing_brace"
+      }
+    },
+    "StockQuickLight": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.975, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.91, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.92},
+        "AimingSpeed": {"Multiply": 1.12},
+        "DrawSpeed": {"Multiply": 1.07}
+      },
+      "Items": {
+        "5e217ba4c1434648c13568cd": "stock_ak_hexagon_kocherga_red",
+        "5fbcc437d724d907e2077d5c": "stock_all_sig_thin_folding_stock",
+        "57ade1442459771557167e15": "stock_ar15_armacon_baskak",
+        "606587d11246154cad35d635": "stock_ar15_cmmg_ripstock_micro",
+        "6981f3e2f819a41431029302": "stock_ar15_fab_defense_gl_core_s_champ",
+        "6984b82c5aab442620032fe8": "stock_ar15_lead_star_arms_ravage",
+        "6985ec9fc848f05f4600f6b9": "stock_ar15_lead_star_arms_ravage_red",
+        "6985eca7de77dd8dd50025ba": "stock_ar15_lead_star_arms_ravage_ylw",
+        "698b338649b46ae2d0092e82": "stock_ar15_phase5_ums",
+        "698b358b49b46ae2d0092e86": "stock_ar15_phase5_ums_red",
+        "698b3592e700c6d632003753": "stock_ar15_phase5_ums_ylw",
+        "5c793fde2e221601da358614": "stock_ar15_strike_industries_viper_mod_1"
+      }
+    },
+    "StockQuick": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.965, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.88, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.93},
+        "AimingSpeed": {"Multiply": 1.1},
+        "DrawSpeed": {"Multiply": 1.04}
+      },
+      "Items": {
+        "6451167ad4928d46d30be3fd": "stock_9a91_kbp_9a91_stock",
+        "5b04473a5acfc40018632f70": "stock_ak_fab_defense_uas_ak_p",
+        "59ff3b6a86f77477562ff5ed": "stock_akms_izhmash_akms_std",
+        "5abcd472d8ce8700166032ae": "stock_akms_izhmash_akmsn_std",
+        "5894a13e86f7742405482982": "stock_all_sig_mpx_mcx_early_type",
+        "5c0e2ff6d174af02a1659d4a": "stock_ar15_adar_wood_v1",
+        "6761777a1f08ed5e8800b7ac": "stock_ar15_double_star_ace_arfx_skeleton_stock",
+        "5d120a10d7ad1a4e1026ba85": "stock_ar15_double_star_ace_socom_gen_4",
+        "627254cc9c563e6e442c398f": "stock_ar15_strike_industries_viper_pdw_stock",
+        "591aef7986f774139d495f03": "stock_ar15_troy_m7a1_pdw_blk",
+        "591af10186f774139d495f0e": "stock_ar15_troy_m7a1_pdw_fde",
+        "653ed132896b99b40a0292e6": "stock_fab_fab_defence_uas_folding_stock",
+        "5cdeac42d7f00c000d36ba73": "stock_m700_magpul_pro_700_folding_stock",
+        "5c5db6f82e2216003a0fe914": "stock_mpx_pmm_ulss",
+        "5cc700b9e4a949000f0f0f25": "stock_p90_fn_p90_std",
+        "5cebec10d7f00c065703d185": "stock_p90_fn_ps90_std",
+        "6a6877f566f77e6757083db5": "stock_p90_strike_industries_smc_90"
+      }
+    },
+    "StockQuickControl": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.95, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.85, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.94},
+        "AimingSpeed": {"Multiply": 1.075},
+        "DrawSpeed": {"Multiply": 1.02}
+      },
+      "Items": {
+        "619b69037b9de8162902673e": "stock_ak_hera_arms_cqr47",
+        "5b0e794b5acfc47a877359b2": "stock_ak_magpul_zhukov_s",
+        "6087e2a5232e5a31c233d552": "stock_ak_promag_archangel_opfor_aa47",
+        "5b0800175acfc400153aebd4": "stock_ar15_ergo_f93_pro_stock",
+        "5a33e75ac4a2826c6e06d759": "stock_ar15_hera_arms_cqr",
+        "5c5db6ee2e221600113fba54": "stock_mpx_maxim_defence_cqb_stock",
+        "5b7d63de5acfc400170e2f8d": "stock_sa58_ds_arms_para_spr_stock"
+      }
+    },
+    "StockLight": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.96, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.89, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.95},
+        "AimingSpeed": {"Multiply": 1.06},
+        "DrawSpeed": {"Multiply": 1.035}
+      },
+      "Items": {
+        "6386300124a1dc425c00577a": "stock_ak_izhmash_ak100_triangle_stock",
+        "66ac9d9740e27931602042d4": "stock_ak_kiba_framestock_tourniquet",
+        "5ab626e4d8ce87272e4c6e43": "stock_aks74_izhmash_aks74_std",
+        "57dc347d245977596754e7a1": "stock_aks74u_izhmash_aks74u_std",
+        "6a15bf94e5267ba21c07f9b1": "stock_ar15_caa_sbs",
+        "6a15bfa58d059ca69c0a78c0": "stock_ar15_caa_sbs_kt",
+        "68a63c7322b1e0bd360afe65": "stock_ar15_colt_n1",
+        "6516e91f609aaf354b34b3e2": "stock_ar15_dd_enhanced_collapsible_buttstock",
+        "6516e971a3d4c6497930b450": "stock_ar15_dd_enhanced_collapsible_buttstock_fde",
+        "602e620f9b513876d4338d9a": "stock_ar15_fab_defense_gl_core",
+        "5bfe86df0db834001b734685": "stock_ar15_fab_defense_glr_16_s",
+        "55d4ae6c4bdc2d8b2f8b456e": "stock_ar15_high_standart_m4ss",
+        "5beec8c20db834001d2c465c": "stock_ar15_izhmash_ak12_std",
+        "5ae30c9a5acfc408fb139a03": "stock_ar15_lmt_sopmod",
+        "6a1d4c9246a6dc414a014973": "stock_ar15_lmt_sopmod_fde",
+        "5d135e83d7ad1a21b83f42d8": "stock_ar15_magpul_ctr_carbine",
+        "5d135ecbd7ad1a21c176542e": "stock_ar15_magpul_ctr_carbine_fde",
+        "56eabf3bd2720b75698b4569": "stock_ar15_magpul_moe_carbine_blk",
+        "58d2946386f774496974c37e": "stock_ar15_magpul_moe_carbine_fde",
+        "58d2946c86f7744e271174b5": "stock_ar15_magpul_moe_carbine_fg",
+        "58d2947686f774485c6a1ee5": "stock_ar15_magpul_moe_carbine_od",
+        "58d2947e86f77447aa070d53": "stock_ar15_magpul_moe_carbine_sg",
+        "6529370c405a5f51dd023db8": "stock_ar15_magpul_moe_sl_k_carbine_ct",
+        "5947c73886f7747701588af5": "stock_ar15_mft_bus",
+        "69985e7819f8713b630de3d6": "stock_base_fab_defense_fx_kpos_ars",
+        "5e848dc4e4dbc5266a4ec63d": "stock_ks23_toz_ks23_std_metal",
+        "660126161347bc1a5f0f4dba": "stock_m60_usord_m60e4_std",
+        "6615202b96461aa8360271eb": "stock_m60_usord_m60e6_std",
+        "661520fb6f8e1a96340afaa6": "stock_m60_usord_m60e6_std_fde",
+        "5bcf0213d4351e0085327c17": "stock_mp7_hk_a1_std",
+        "5bd704e7209c4d00d7167c31": "stock_mp7_hk_a2_std",
+        "5de910da8b6c4240ba2651b5": "stock_mp9_bt_mp9_folding_stock_std",
+        "62e292e7b6c0ee2f230cee00": "stock_sr2m_tochmash_sr2m_stock",
+        "62e2969582ebf260c20539c2": "stock_sr2m_tochmash_sr2mp_stock"
+      }
+    },
+    "StockBalanced": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.945, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.84, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.955},
+        "AimingSpeed": {"Multiply": 1.035}
+      },
+      "Items": {
+        "66ffac9e316b08f6840a73e6": "stock_aa12_mps_aa12_stock_std",
+        "670fd23798663bc4b10e911a": "stock_aa12_mps_aa12_stock_std_fde",
+        "6719023b612cc94b9008e78c": "stock_aa12_mps_aa12_stock_std_labs",
+        "5649b0fc4bdc2d17108b4588": "stock_ak74_izhmash_ak74_std_plastic",
+        "5cbdb1b0ae9215000d50e105": "stock_ak74_izhmash_ak74_std_plum",
+        "5649b1c04bdc2d16268b457c": "stock_ak74_izhmash_ak74_std_wood",
+        "5ac50c185acfc400163398d4": "stock_ak74m_izhmash_ak74m_std",
+        "59d6514b86f774171a068a08": "stock_ak_izhmash_akm_std_wood",
+        "59e6227d86f77440d64f5dc2": "stock_ak_molot_vepr_km_vpo_136",
+        "59e89d0986f77427600d226e": "stock_ak_molot_vpo_209",
+        "68badb6458dbe419740b1520": "stock_all_magpul_ucs",
+        "68d566f3f3d7cd248f0a06db": "stock_all_magpul_ucs_fde",
+        "5fbcc429900b1d5091531dd7": "stock_all_sig_telescoping_stock",
+        "68a63bc422b1e0bd360afe61": "stock_ar15_colt_m16a1_type_7",
+        "5c87a07c2e2216001219d4a2": "stock_ar15_hk_e1",
+        "5bb20e70d4351e0035629f8f": "stock_ar15_hk_slim_line",
+        "6a15aef607619a15b1023c51": "stock_ar15_hk_slim_line_ral8k",
+        "5fbbaa86f9986c4cff3fe5f6": "stock_ar15_kriss_defiance_ds150",
+        "5fce16961f152d4312622bc9": "stock_ar15_kriss_defiance_ds150_fde",
+        "68bb25270e48a3afd7071216": "stock_ar15_magpul_acs_carbine",
+        "68bb2a3831ee03fbc00931e6": "stock_ar15_magpul_acs_carbine_fde",
+        "5b39f8db5acfc40016387a1b": "stock_ar15_vltor_emod",
+        "62811f828193841aca4a45c3": "stock_ax_accuracy_international_ax_butt_stock_pb",
+        "622f140da5958f63c67f1735": "stock_g36_hk_buttstock_std",
+        "67110d06723c2733410161e8": "stock_g36_hk_idz",
+        "622f14e899892a7f9e08f6c5": "stock_g36_hk_kv_3_adjustable",
+        "6259c3387d6aab70bc23a18d": "stock_m3_benelli_5_position_telescoping_stock",
+        "61f803b8ced75b2e852e35f8": "stock_mp18_izhmash_plastic",
+        "61f7b234ea4ab34f2f59c3ec": "stock_mp18_izhmash_wood",
+        "6492d7847363b8a52206bc52": "stock_pk_zenit_pt2_classic",
+        "6492e3a97df7d749100e29ee": "stock_pk_zid_plastic_std",
+        "646371a9f2404ab67905c8e6": "stock_pk_zid_wood_std",
+        "69f9f0b58676a3db2a096808": "stock_qbz191_norinco_191_stock_std",
+        "5b7d645e5acfc400170e2f90": "stock_sa58_ds_arms_humpback_stock",
+        "5b7d63cf5acfc4001876c8df": "stock_sa58_ds_arms_para_folding_stock",
+        "5c471b5d2e221602b21d4e14": "stock_svd_s_izhmash_svd_s_std",
+        "5df35ddddfc58d14537c2036": "stock_t5000_orsis_t5000_se_folding_stock_std",
+        "6699249f3c4fda6471005cba": "stock_uzi_iwi_type_5",
+        "669924a69950f5f4cd060295": "stock_uzi_iwi_type_6",
+        "66867310f3734a938b077f79": "stock_uzi_pro_iwi_pro_buttstock",
+        "57c450252459772d28133253": "stock_val_tochmash_val_std",
+        "5fb6558ad6f0b2136f2d7eb7": "stock_vector_kriss_gen_2_folding_stock",
+        "578395e82459774a0e553c7b": "stock_vss_tochmash_vss_std_wood"
+      }
+    },
+    "StockFirm": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.935, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.8, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.965}
+      },
+      "Items": {
+        "617155ee50224f204c1da3cd": "stock_417_hk_417_adjustable_buttstock",
+        "617154aa1cb55961fa0fdb3b": "stock_417_hk_417_concave_e2",
+        "5e87116b81c4ed43e83cefdd": "stock_590_mossberg_590a1_std",
+        "68a63c1fc92ee33ffa01bf5a": "stock_ar15_colt_a2_std",
+        "5a9eb32da2750c00171b3f9c": "stock_ar15_fab_defense_gl_shock",
+        "5947e98b86f774778f1448bc": "stock_ar15_magpul_ubr_gen2_blk",
+        "5947eab886f77475961d96c5": "stock_ar15_magpul_ubr_gen2_fde",
+        "5d1c702ad7ad1a632267f429": "stock_glock_fab_defence_glr_17",
+        "612781056f3d944a17348d60": "stock_mc255_ckib_255_std_wood",
+        "5926d40686f7740f152b6b7e": "stock_mp5_hk_a3_std",
+        "5b7d64555acfc4001876c8e2": "stock_sa58_ds_arms_para_brs",
+        "6a3ce9e9123fa14cd00631e8": "stock_type20_howa_type20_std",
+        "6698c9ed36ba38d291017713": "stock_uzi_iwi_type_3",
+        "6698c9e07356874dfe0a0b88": "stock_uzi_iwi_type_7"
+      }
+    },
+    "StockFull": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.94, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.82, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.96}
+      },
+      "Items": {
+        "6410745d5dd49d77bd078485": "stock_avt40_toz_wood_std",
+        "624c29ce09cd027dff2f8cd7": "stock_cnc_cnc_guns_m12b",
+        "5addc7ac5acfc400194dbd90": "stock_m14_sage_ebr_m14alcs_buttstock",
+        "5bfeb32b0db834001a6694d9": "stock_m700_hogue_overmolded_ghillie_green_pillar_bedded_stock",
+        "5bfd37c80db834001d23e842": "stock_mosin_izhmash_mosin_carabine_sniper_cut_wood",
+        "5bfd384c0db834001a6691d3": "stock_mosin_izhmash_mosin_carabine_wood",
+        "5bfd35380db83400232fe5cc": "stock_mosin_izhmash_mosin_infantry_wood",
+        "5ae096d95acfc400185c2c81": "stock_mosin_izhmash_mosin_std_wood",
+        "5ea03e9400685063ec28bfa4": "stock_ppsh_zis_ppsh41_std_wood",
+        "6513f1798cb24472490ee331": "stock_rpd_zid_rpd_wood_std",
+        "61faa91878830f069b6b7967": "stock_sv-98_izhmash_wood",
+        "6888ac0f5978b35e90010b49": "stock_svt40_pflevsha_svd_type_beechwood",
+        "673cb212e695740be0047a46": "stock_trg_sako_trg_m10_chassis_std",
+        "5c503af12e221602b177ca02": "stock_vepr_molot_vpo-101_std_wood"
+      }
+    },
+    "StockStableLight": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.925, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.81, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.96},
+        "AimingSpeed": {"Multiply": 1.04}
+      },
+      "Items": {
+        "59ecc3dd86f7746dc827481c": "stock_ak_zenit_pt-3",
+        "5b222d405acfc400153af4fe": "stock_ak_zenit_pt_1",
+        "58889d0c2459775bc215d981": "stock_dvl-10_lobaev_dvl-10_std",
+        "618167528004cc50514c34f9": "stock_mk16_fn_scar_folding_stock_extension",
+        "61825d136ef05c2ce828f1cc": "stock_mk16_fn_scar_folding_stock_extension_fde",
+        "66ffc2bd132225f0fe0611d8": "stock_mk16_vltor_vss_11",
+        "66ffc2ecfe9b3825960652f7": "stock_mk16_vltor_vss_11_fde",
+        "599851db86f77467372f0a18": "stock_pp-19-01_izhmash_vityaz_std",
+        "57616ca52459773c69055192": "stock_saiga12_izhmash_saiga12_fold_ak_type",
+        "5fc3e4ee7283c4046c5814af": "stock_ump_hk_ump_std"
+      }
+    },
+    "StockStable": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.915, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.77, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.975}
+      },
+      "Items": {
+        "5eea217fc64c5d0dfc05712a": "stock_590_magpul_sga",
+        "5a78813bc5856700186c4abe": "stock_870_magpul_sga",
+        "5a7880d0c5856700142fdd9d": "stock_870_remington_sps_12g",
+        "6761779c48fa5c377e06fc3f": "stock_ak_izhmash_ak_evo",
+        "5e848db4681bea2ada00daa9": "stock_ks23_toz_ks23_std_wood",
+        "67c541d45b84f7f36c03e557": "stock_m1895_magpul_elg_m_lok",
+        "67ff2c16c593c7b94a095e56": "stock_m1895_magpul_elg_m_lok_fde",
+        "67c541ba5b84f7f36c03e555": "stock_m1895_marlin_mxlr_std",
+        "607d5a891246154cad35d6aa": "stock_mp155_izhmeh_monte_carlo_walnut",
+        "606eef756d0bd7580617baf8": "stock_mp155_kalshnikov_ultima_stock",
+        "5926d3c686f77410de68ebc8": "stock_mp5_hk_a2_std",
+        "56083be64bdc2d20478b456f": "stock_mr133_plastic_long",
+        "56083cba4bdc2de22e8b456f": "stock_mr133_std_long",
+        "587e0531245977466077a0f7": "stock_sks_molot_op_sks_std",
+        "574dad8024597745964bf05c": "stock_sks_toz_sks_std_wood",
+        "6452519e3d52156624001fd5": "stock_vsk94_kbp_vsk94_std"
+      }
+    },
+    "StockChassis": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.9, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.76, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.97}
+      },
+      "Items": {
+        "5aaf8e43e5b5b00015693246": "stock_m1a_springfield_armory_socom_16",
+        "625eb0faa6e3a82193267ad9": "stock_m3_benelli_pistol_grip_synthetic_stock",
+        "5bbdb870d4351e00367fb67d": "stock_mosin_ati_monte_carlo",
+        "653ecef836fae5a82f02b869": "stock_sks_ati_monte_carlo",
+        "5c99f3592e221644fc633070": "stock_toz-106_pafnuch_mosin_custom",
+        "5adf23995acfc400185c2aeb": "stock_toz-106_toz_full_std",
+        "5a38ef1fc4a282000b1521f6": "stock_toz-106_toz_short_std_wood",
+        "5f63405df5750b524b45f114": "stock_vepr_pflevsha_svd_type_walnut",
+        "5de655be4a9f347bc92edb88": "stock_vpo215_molot_vpo_215_std_wood"
+      }
+    },
+    "StockPrecision": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.92, "Bias": 0.8},
+        "RecoilCamera": {"Multiply": 0.73, "Bias": 0.8},
+        "ErgonomicWeight": {"Multiply": 0.98}
+      },
+      "Items": {
+        "5fc2369685fd526b824a5713": "stock_ar15_b5_precision",
+        "6932ac8fbccfa5c5a00b5a76": "stock_ar15_kac_m110_sass_tau",
+        "5a33cae9c4a28232980eb086": "stock_ar15_magpul_prs_gen2_fde",
+        "5d44069ca4b9361ebd26fc37": "stock_ar15_magpul_prs_gen3",
+        "5d4406a8a4b9361e4f6eb8b7": "stock_ar15_magpul_prs_gen3_gry",
+        "5b7d63b75acfc400170e2f8a": "stock_fal_magpul_prs_2",
+        "67c541ca26265106dd0697a0": "stock_m1895_ranger_point_precision_m_lok_aluminum_stock",
+        "67ff1f9f32abb9a4280b5178": "stock_m1895_ranger_point_precision_m_lok_aluminum_stock_fde",
+        "67ff1fa88e8db1dcb80ccada": "stock_m1895_ranger_point_precision_m_lok_aluminum_stock_grn",
+        "5addbf175acfc408fb13965b": "stock_m1a_promag_archangel_prs",
+        "5d25d0ac8abbc3054f3e61f7": "stock_m700_ai_at_aics_chasiss",
+        "5cf13123d7f00c1085616a50": "stock_m700_promag_archangel_precision_stock",
+        "5bae13bad4351e00320204af": "stock_mosin_promag_archangel_opfor_prs"
+      }
+    },
+    "BrakeLight": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.98, "Bias": 0.85},
+        "RecoilCamera": {"Multiply": 0.965, "Bias": 0.85}
+      },
+      "Items": {
+        "5a6b60158dc32e000a31138b": "barrel_glock_glock_114mm_9x19_compensated",
+        "5b1fa9ea5acfc40018633c0a": "barrel_glock_glock_18c_114mm_9x19_std",
+        "5ac72e945acfc43f3b691116": "muzzle_ak74_izhmash_ak105_std_545x39",
+        "5ac7655e5acfc40016339a19": "muzzle_ak74_izhmash_ak74m_std_545x39",
+        "5649aa744bdc2ded0b8b457e": "muzzle_ak74_izhmash_std_545x39",
+        "59d64fc686f774171b243fe2": "muzzle_ak_izhmash_akm_std_762x39",
+        "59e61eb386f77440d64f5daf": "muzzle_ak_molot_vepr_km_vpo_136_762x39",
+        "57dc324a24597759501edc20": "muzzle_aks74u_izhmash_std_545x39",
+        "673f3ef1259f5945d70e43a8": "muzzle_all_aseutra_borelock_muzzle_brake_86x70",
+        "56ea8180d2720bf2698b456a": "muzzle_ar15_kac_qd_compensator_556x45",
+        "5a70366c8dc32e001207fb06": "muzzle_glock_double_diamond_9x19",
+        "5ab3afb2d8ce87001660304d": "muzzle_m1a_smith_enterprise_socom_16_threaded_gas_lock_762x51",
+        "5998597786f77414ea6da093": "muzzle_pp-19-01_izhmash_vityaz_std_9x19",
+        "5998598e86f7740b3f498a86": "muzzle_saiga_9_izhmash_saiga_9_std_9x19"
+      }
+    },
+    "BrakeService": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.97, "Bias": 0.85},
+        "RecoilCamera": {"Multiply": 0.95, "Bias": 0.85}
+      },
+      "Items": {
+        "649ec2af961514b22506b10f": "muzzle_ak12_izhmash_ak12_muzzle_brake_std_545x39",
+        "5ac72e615acfc43f67248aa0": "muzzle_ak74_izhmash_ak101_std_556x45",
+        "5ac72e725acfc400180ae701": "muzzle_ak74_izhmash_ak102_std_556x45",
+        "5ac72e7d5acfc40016339a02": "muzzle_ak74_izhmash_ak103_std_762x39",
+        "5ac72e895acfc43b321d4bd5": "muzzle_ak74_izhmash_ak104_std_762x39",
+        "60337f5dce399e10262255d1": "muzzle_all_stmarms_stm9_muzzle_brake_9x19",
+        "6130c43c67085e45ef1405a1": "muzzle_ar10_kac_qdc_muzzle_brake_kit_762x51",
+        "612e0cfc8004cc50514c2d9e": "muzzle_ar15_awc_psr_muzzle_brake_556x45",
+        "6386120cd6baa055ad1e201c": "muzzle_ar15_griffin_gatelok_hammer_comp_556x45",
+        "5d440625a4b9361eec4ae6c5": "muzzle_ar15_thunder_beast_223cb_muzzle_brake_556x45",
+        "5cc9b815d7f00c000e2579d6": "muzzle_ar15_troy_claymore_muzzle_brake_556_556x45",
+        "5addbba15acfc400185c2854": "muzzle_m14_smith_enterprise_vortex_dc_flash_eliminator_762x51",
+        "5aafa1c2e5b5b00015042a56": "muzzle_m1a_springfield_armory_socom_16_762x51",
+        "5beec3420db834001b095429": "muzzle_rpk16_izhmash_rpk16_std_545x39",
+        "64119d1f2c6d6f921a0929f8": "muzzle_svt40_toz_std_762x54r",
+        "673f3f9840aeca974e0b5c68": "muzzle_trg_coretac_corebrake_muzzle_brake_86x70",
+        "6878c143254146e6fd043756": "muzzle_val_mod4_nb_std_9x39"
+      }
+    },
+    "Brake": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.96, "Bias": 0.85},
+        "RecoilCamera": {"Multiply": 0.93, "Bias": 0.85}
+      },
+      "Items": {
+        "67d41883f378a36c4706eeb7": "muzzle_ak50_theakguy_ak50_muzzle_brake_127x99",
+        "615d8f5dd92c473c770212ef": "muzzle_ak_hexagon_reactor_muzzle_brake_545x39",
+        "5a9ea27ca2750c00137fa672": "muzzle_ak_spike_tactical_ak_dynacomp_762x39",
+        "62812081d23f207deb0ab216": "muzzle_all_accuracy_international_tactical_muzzle_brake_86x70",
+        "612e0d3767085e45ef14057f": "muzzle_all_awc_psr_muzzle_brake_762x51",
+        "5cf6935bd7f00c06585fb791": "muzzle_all_taccom_carbine_brake_multi",
+        "5b7d693d5acfc43bca706a3d": "muzzle_ar10_2a_x3_titanium_compensator_762x51",
+        "6065c6e7132d4d12c81fd8e1": "muzzle_ar10_cmmg_sv_brake_compensator_762x51",
+        "5d1f819086f7744b355c219b": "muzzle_ar10_dd_wave_muzzle_brake_762x51",
+        "607ffb988900dc2d9a55b6e4": "muzzle_ar10_surefire_procomp_762_muzzle_brake_762x51",
+        "612e0e3c290d254f5e6b291d": "muzzle_ar10_taa_zk_38_muzzle_brake_762x51",
+        "5d443f8fa4b93678dd4a01aa": "muzzle_ar10_thunder_beast_30cb_muzzle_brake_762x51",
+        "68caac500bfe742288085e1e": "muzzle_ar15_allen_engineering_spr_brake_556x45",
+        "5cff9e5ed7ad1a09407397d4": "muzzle_ar15_dd_wave_muzzle_brake_556x45",
+        "664301213dd83ddae20dda18": "muzzle_ar15_deltatech_dtk_ar15_556x45",
+        "6621455e3aceea9e2b0b01e7": "muzzle_ar15_double_star_carlson_tac_comp_556x45",
+        "5f6372e2865db925d54f3869": "muzzle_ar15_ferfrans_muzzle_brake_556x45",
+        "6a3cea96194a2625b40c863d": "muzzle_ar15_howa_type20_std_556x45",
+        "5d02676dd7ad1a049e54f6dc": "muzzle_ar15_nordic_corvette_compensator_556x45",
+        "6a6880680934ae00be0d5f9a": "muzzle_ar15_strike_industries_checkmate_comp_556x45",
+        "612e0e55a112697a4b3a66e7": "muzzle_ar15_taa_zk_23_muzzle_brake_556x45",
+        "5a7c147ce899ef00150bd8b8": "muzzle_ar15_vendetta_precision_vp_09_556x45",
+        "64943b74e9998d641b0412ed": "muzzle_ar15_walkerdr_nero_556_inconel_556x45",
+        "630f291b9f66a28b37094bb8": "muzzle_aug_steyr_a3_muzzle_brake_556x45",
+        "5fbcbd02900b1d5091531dd3": "muzzle_base_sig_micro_brake_762x51",
+        "5fbcbd10ab884124df0cd563": "muzzle_base_sig_two_port_brake_762x51",
+        "5888996c24597754281f9419": "muzzle_dvl-10_lobaev_dvl-10_m2_std_308",
+        "5addbbb25acfc40015621bd9": "muzzle_m14_yankee_hill_phantom_qd_flash_hider_762x51",
+        "5addbb6e5acfc408fb1393fd": "muzzle_m1a_springfield_armory_national_match_flash_suppressor_762x51",
+        "5bbdb83fd4351e44f824c44b": "muzzle_mosin_tacfire_tanker_style_762x54r",
+        "615d8df08004cc50514c3236": "muzzle_mp5_b&t_mp5_qd_muzzle_brake_9x19",
+        "5c6beec32e221601da3578f2": "muzzle_p226_tj_compensator_9x19",
+        "6492efe46cc7e29a6f03b2a0": "muzzle_pk_zid_pkm_std_762x54r",
+        "68aeeb3e9df2c1144f0aaa4b": "muzzle_tkpd_sniperarms_dynamics_tkpd_std_93x64",
+        "673f4046259f5945d70e43ab": "muzzle_trg_sako_trg_22_42_m10_muzzle_brake_86x70",
+        "5bffd7ed0db834001d23ebf9": "muzzle_tt_pm_laser_dtk_tt"
+      }
+    },
+    "BrakeStrong": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.95, "Bias": 0.85},
+        "RecoilCamera": {"Multiply": 0.91, "Bias": 0.85}
+      },
+      "Items": {
+        "619621a4de3cdf1d2614a7a7": "mount_usp_hk_elite_compensator",
+        "6a16dc8b12144b7727017dad": "muzzle_ak74_jmac_laf_24_multi",
+        "5943eeeb86f77412d6384f6b": "muzzle_ak74_pws_cqb74_545x39",
+        "5c878ebb2e2216001219d48a": "muzzle_ak_lantac_dgnak47b_muzzle_brake_762x39",
+        "5cc9ad73d7f00c000e2579d4": "muzzle_ak_srvv_mbrfhmb_762_762x39",
+        "5649ab884bdc2ded0b8b457f": "muzzle_ak_zenit_dtk1_762x39_545x39",
+        "612e0d81290d254f5e6b291a": "muzzle_all_awc_psr_muzzle_brake_86x70",
+        "628a66b41d5e41750e314f34": "muzzle_ar10_dead_air_silencers_keymount_muzzle_brake_762x51",
+        "6642f63667f5cb56a00662eb": "muzzle_ar10_deltatech_dtk_ar10_762x51",
+        "5cdd7685d7f00c000f260ed2": "muzzle_ar10_keeno_arms_shrewd_muzzle_brake_762x51",
+        "5c878e9d2e2216000f201903": "muzzle_ar10_lantac_dgn762b_muzzle_brake_762x51",
+        "5d02677ad7ad1a04a15c0f95": "muzzle_ar10_nordic_corvette_compensator_762x51",
+        "5cdd7693d7f00c0010373aa5": "muzzle_ar10_precision_armament_m11_severe_duty_muzzle_brake_762x51",
+        "6405ff6bd4578826ec3e377a": "muzzle_ar15_aeroknox_butterfly_muzzle_brake_556x45",
+        "63ac5c9658d0485fc039f0b8": "muzzle_ar15_alientech_gubich_muzzle_brake_556x45",
+        "5cf6937cd7f00c056c53fb39": "muzzle_ar15_bulletec_st_6012_muzzle_brake_556x45",
+        "615d8e2f1cb55961fa0fd9a4": "muzzle_ar15_hk_blitz_flash_hider_556x45",
+        "68c294b9eb59c46bf6070536": "muzzle_ar15_lantac_dgn556b_muzzle_brake_556x45",
+        "5943ee5a86f77413872d25ec": "muzzle_ar15_pws_cqb_556x45",
+        "5a7b32a2e899ef00135e345a": "muzzle_glock_strike_industries_g4_slide_compensator_9x19",
+        "5addbb945acfc4001a5fc44e": "muzzle_m14_smith_enterprise_good_iron_muzzle_brake_762x51",
+        "5ef61964ec7f42238c31e0c1": "muzzle_m1911_anarchy_outdoors_1911_muzzle_brake_1143x23",
+        "5c07c5ed0db834001b73571c": "muzzle_mp5_hk_noveske_style_3_lug_9x19",
+        "5c471bfc2e221602b21d4e17": "muzzle_svd_izhmash_svd_s_std_762x54",
+        "5df35e7f2a78646d96665dd4": "muzzle_t5000_orsis_t5000m_std_762x51"
+      }
+    },
+    "BrakeCompetition": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.935, "Bias": 0.85},
+        "RecoilCamera": {"Multiply": 0.89, "Bias": 0.85}
+      },
+      "Items": {
+        "58272d7f2459774f6311ddfd": "muzzle_12g_red_heat_gk-02_12g",
+        "5f633f791b231926f2329f13": "muzzle_ak74_jmac_rrd_4c_multi",
+        "5cc9a96cd7f00c011c04e04a": "muzzle_ak74_srvv_mbr_jet_545_545x39",
+        "5f633f68f5750b524b45f112": "muzzle_ak_jmac_rrd_4c_762x39",
+        "64942bfc6ee699f6890dff95": "muzzle_ak_vector_vr_05t_762x39",
+        "5c7951452e221644f31bfd5c": "muzzle_ak_venom_antidote_muzzle_brake_multi",
+        "5d026791d7ad1a04a067ea63": "muzzle_ar10_fortis_red_brake_762x51",
+        "5bbdb8bdd4351e4502011460": "muzzle_ar10_odin_works_atlas_7_muzzle_brake_762x51",
+        "5b7d68af5acfc400170e30c3": "muzzle_fal_ds_arms_austrian_style_muzzle_brake_long_762x51",
+        "5a7037338dc32e000d46d257": "muzzle_glock_carver_custom_decelerator_3_port_gen_3_9x19",
+        "5a7ad1fb51dfba0013379715": "muzzle_glock_lone_wolf_compensator_9_9x19",
+        "5addbb825acfc408fb139400": "muzzle_m14_jp_enterprises_tactical_compensator_762x51",
+        "6830606e84a12bb973021fd0": "muzzle_rpd_ds_arms_belgian_style_muzzle_brake_762x51",
+        "5c4ee3d62e2216152006f302": "muzzle_sv-98_srw_dtk_jet_mk2_762x54r"
+      }
+    },
+    "BrakeHeavy": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.925, "Bias": 0.85},
+        "RecoilCamera": {"Multiply": 0.865, "Bias": 0.85}
+      },
+      "Items": {
+        "64639a9aab86f8fd4300146c": "barrel_pkp_zid_std_658mm_762x54r",
+        "619624b26db0f2477964e6b0": "mount_usp_hk_match_compensator",
+        "5fc23636016cce60e8341b05": "muzzle_all_silencerco_ac858_asr_muzzle_brake_86x70",
+        "5caf17c9ae92150b30006be1": "muzzle_ash12_ckib_ash12_std_127x55",
+        "5a7ad0c451dfba0013379712": "muzzle_glock_carver_custom_4_port_gen_3_9x19",
+        "5a705e128dc32e000d46d258": "muzzle_glock_lone_wolf_alphawolf_bullnosed_9x19",
+        "5bc5a351d4351e003477a414": "muzzle_mosin_tpp_clamp_on_muzzle_brake_762x54r",
+        "5bc5a35cd4351e450201232f": "muzzle_mosin_witt_machine_custom_clamp_on_muzzle_brake_762x54r",
+        "6492ef63cfcf7c89e701abf1": "muzzle_pk_zenit_dtk_1p_762x54r",
+        "59fb137a86f7740adb646af1": "muzzle_saiga12_css_monster_caw_large_12g"
+      }
+    },
+    "SuppressorLight": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.985, "Bias": 0.7},
+        "RecoilCamera": {"Multiply": 0.975, "Bias": 0.7}
+      },
+      "Items": {
+        "5d3ef698a4b9361182109872": "silencer_57_gemtech_sfn_57_57x28",
+        "68caad12269e10396503acfe": "silencer_ae_allen_engineering_aem_5_556x45",
+        "593d493f86f7745e6b2ceb22": "silencer_ak74_hexagon_ak74_545x39",
+        "593d489686f7745c6255d58a": "silencer_akm_hexagon_akm_762x39",
+        "5c6165902e22160010261b28": "silencer_all_sig_srd_9_9x19",
+        "630f2982cdb9e392db0cbcc7": "silencer_aug_reflex_suppressor_t4aug_ranger_556x45",
+        "57da93632459771cb65bf83f": "silencer_kac_nt-4_556x45_blk",
+        "57dbb57e2459774673234890": "silencer_kac_nt-4_556x45_fde",
+        "55d617094bdc2d89028b4568": "silencer_kac_qdc_65x35",
+        "626673016f1edc06f30cf6d5": "silencer_qdc_kac_qdc_suppressor_556x45",
+        "638612b607dfed1ccb7206ba": "silencer_sdqd_griffin_m4sd_k_silencer_556x45",
+        "54490a4d4bdc2dbc018b4573": "silencer_silencerco_sparrow_22lr",
+        "55d6190f4bdc2d87028b4567": "silencer_socom_surefire_socom556_mini_monster_556x45",
+        "5ea17bbc09aa976f2e7a51cd": "silencer_socom_surefire_socom556_rc2_556x45",
+        "5d44064fa4b9361e4f6eb8b5": "silencer_tbac_thunder_beast_ultra_5_762x51",
+        "5cff9e84d7ad1a049e54ed55": "silencer_wave_dd_wave_qd_supressor_multi"
+      }
+    },
+    "SuppressorCompact": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.975, "Bias": 0.7},
+        "RecoilCamera": {"Multiply": 0.96, "Bias": 0.7}
+      },
+      "Items": {
+        "5e208b9842457a4a7a33d074": "silencer_ak_hexagon_dtkp_762x39",
+        "57ffb0e42459777d047111c5": "silencer_aks74u_tochmash_pbs-4_545x39",
+        "5c7e8fab2e22165df16b889b": "silencer_all_aac_illusion_9_9x19",
+        "5a33a8ebc4a282000c5a950d": "silencer_all_alpha_dog_alpha_9_9x19",
+        "602a97060ddce744014caf6f": "silencer_all_izhmash_pl15_std_9x19",
+        "5a9fb739a2750c003215717f": "silencer_all_rotor_43_v1_9x19",
+        "5a9fbacda2750c00141e080f": "silencer_all_rotor_43_v2_762x39",
+        "5fbe7618d6fa9c00c571bb6c": "silencer_all_sig_srd_762_762x51",
+        "63877c99e785640d436458ea": "silencer_base_awc_thor_psr_xl_multi",
+        "6a3ceab8194a2625b40c8641": "silencer_base_bt_print_x_type20_556x45",
+        "5fbe760793164a5b6278efc8": "silencer_base_sig_srd_762_qd_762x51",
+        "5fc4b9b17283c4046c5814d7": "silencer_base_silencerco_omega_45k_1143x23",
+        "5ba26ae8d4351e00367f9bdb": "silencer_mp7_bt_rotex_2_46x30",
+        "5de8f2d5b74cd90030650c72": "silencer_mp9_bt_supressor_9x19",
+        "5cebec00d7f00c065c53522a": "silencer_p90_fn_p90_attenuator_57x28",
+        "59bfc5c886f7743bf6794e62": "silencer_pp-19-01_izhmash_vityaz_std_9x19",
+        "5dfa3d2b0dee1b22f862eade": "silencer_qdc_kac_prs_qdc_762x51",
+        "593d490386f7745ee97a1555": "silencer_sks_hexagon_sks_762x39",
+        "55d614004bdc2d86028b4568": "silencer_socom_surefire_socom556_monster_556x45",
+        "5a27b6bec4a282000e496f78": "silencer_sr1mp_tochmash_sr1mp_std_9x21"
+      }
+    },
+    "Suppressor": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.965, "Bias": 0.7},
+        "RecoilCamera": {"Multiply": 0.945, "Bias": 0.7}
+      },
+      "Items": {
+        "59c0ec5b86f77435b128bfca": "silencer_12g_hexagon_12k",
+        "64c196ad26a15b84aa07132f": "silencer_ak12_izhmash_ak12_supressor_std_545x39",
+        "5a0d63621526d8dba31fe3bf": "silencer_akm_tochmash_pbs-1_762x39",
+        "5a34fe59c4a282000b1521a2": "silencer_ar10_aac_762_sdn_6_762x51",
+        "60926df0132d4d12c81fd9df": "silencer_asr_silencerco_saker_556_556x45",
+        "634eba08f69c710e0108d386": "silencer_aug_aseutra_sl7i_556x45",
+        "5c7955c22e221644f31bfd5e": "silencer_base_gemtech_one_multi",
+        "6a158e4abf497aade10030e0": "silencer_base_huxwrx_hxqd_762_762x51",
+        "6a1eb32c6cd328ea90037455": "silencer_base_huxwrx_hxqd_762_762x51_tan",
+        "68d56685f3d7cd248f0a06d9": "silencer_base_izhmash_ak308_qd_std_762x51",
+        "6171367e1cb55961fa0fdb36": "silencer_bt_b&t_g28_sd_762x51",
+        "652911e650dc782999054b9d": "silencer_clutchlok_sig_slx68_mg_qd_suppressor_68x51",
+        "615d8f8567085e45ef1409ca": "silencer_hex_hexagon_wafflemaker_suppressor_545x39",
+        "69f9f0d3df2c2358a9041867": "silencer_qbz191_norinco_vqx191_58x42",
+        "58aeac1b86f77457c419f475": "silencer_sig_mpx_sd_9x19",
+        "66993733f74fef4dfd0b04ff": "silencer_uzi_iwi_silencer_std_9x19",
+        "5f63407e1b231926f2329f15": "silencer_vepr_rotor43_762x51"
+      }
+    },
+    "SuppressorControl": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.955, "Bias": 0.7},
+        "RecoilCamera": {"Multiply": 0.93, "Bias": 0.7}
+      },
+      "Items": {
+        "564caa3d4bdc2d17108b458e": "silencer_ak74_spectehnika_tgpa_545x39",
+        "59fb257e86f7742981561852": "silencer_akm_zenit_dtk-4m_762x39",
+        "5a9fbb74a2750c0032157181": "silencer_all_rotor_43_v2_366TKM",
+        "5a9fbb84a2750c00137fa685": "silencer_all_rotor_43_v2_556x45",
+        "5abcc328d8ce8700194394f3": "silencer_apb_toz_apb_std_9x18pm",
+        "5e01ea19e9dc277128008c0b": "silencer_base_rotor43_svd_dtk_762x54",
+        "673f0a38259f5945d70e43a6": "silencer_borelock_aseutra_sl7i_bl_86x70",
+        "5b86a0e586f7745b600ccb23": "silencer_mosin_bramit_std_762x54r",
+        "59bffbb386f77435b379b9c2": "silencer_mount_silencerco_hybrid_46_multi",
+        "676149c5062e6212f5058c36": "silencer_mpx_ronin_8_inch_supressor_9x19",
+        "6a182c6fec91b71b110147db": "silencer_pk_hexagon_dtkp_pkm_762x54",
+        "6a182c6008074115230957e9": "silencer_pkp_hexagon_dtkp_pkp_qd_762x54",
+        "62e2a7138e1ac9380579c122": "silencer_sr2m_tochmash_suppressor_9x21",
+        "571a28e524597720b4066567": "silencer_tt_custom_noname_762x25tt"
+      }
+    },
+    "SuppressorStrong": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.945, "Bias": 0.7},
+        "RecoilCamera": {"Multiply": 0.915, "Bias": 0.7}
+      },
+      "Items": {
+        "62811fa609427b40ab14e765": "silencer_ai_accuracy_international_tactical_sound_moderator_86x70",
+        "673f0b36536d64240f01acd6": "silencer_all_cgs_hekate_dt_338_86x70",
+        "5a32a064c4a28200741e22de": "silencer_all_silencerco_osprey_9_9x19",
+        "5caf187cae92157c28402e43": "silencer_ash12_ckib_ash12_std_127x55",
+        "6932af22cccd2b808a04385e": "silencer_base_kac_sr25_mk11_suppressor_762x51",
+        "6936be064737190b66053bb4": "silencer_base_kac_sr25_mk11_suppressor_762x51_tau",
+        "5926d33d86f77410de68ebc0": "silencer_hk_mp5_sd_std_9x19",
+        "676149d8e889e1972605d6be": "silencer_mpx_ronin_12_inch_supressor_9x19",
+        "56e05b06d2720bb2668b4586": "silencer_pb_tochmash_std_9x18pm",
+        "57f3c8cc2459773ec4480328": "silencer_pp-91-01_zmz_kedr_b_std_9x18pm",
+        "5c4eecc32e221602b412b440": "silencer_sv98_izhmash_silencer_std_762x54",
+        "673f0a9370a3ddcf0d0ee0b8": "silencer_trg_pgm_sako_trg_type_86x70",
+        "6130c4d51cb55961fa0fd49f": "silencer_ump_b&t_ump_45_1143x23",
+        "68712ce2251b8d4c6c04ec1f": "silencer_val_mod4_nb_mod4_std_9x39"
+      }
+    },
+    "SuppressorHeavy": {
+      "Changes": {
+        "RecoilCategoryMultiplierHandRotation": {"Multiply": 0.935, "Bias": 0.7},
+        "RecoilCamera": {"Multiply": 0.895, "Bias": 0.7}
+      },
+      "Items": {
+        "5888945a2459774bf43ba385": "barrel_dvl-10_500mm",
+        "64527a3a7da7133e5a09ca99": "silencer_9a91_kbp_9a91_silencer_9x39",
+        "5b363dd25acfc4001a598fd2": "silencer_base_silencerco_salvo_12g",
+        "5a7ad74e51dfba0015068f45": "silencer_glock_fischer_development_fd917_9x19",
+        "65144ff50e00edc79406836f": "silencer_sr3m_tochmash_std_9x39",
+        "57c44dd02459772d2e0ae249": "silencer_val_tochmash_std_9x39",
+        "57838c962459774a1651ec63": "silencer_vss_tochmash_std_9x39"
+      }
+    }
+  },
+  "Attachments": {}
+}
