@@ -19,7 +19,8 @@ namespace EnhancedGunsmith;
 
 [BepInPlugin(Id, "Enhanced Gunsmith", "1.0.0")]
 [BepInDependency("com.bepis.bepinex.configurationmanager", BepInDependency.DependencyFlags.SoftDependency)]
-[BepInDependency("com.sptushonka.core", "5.0.0")]
+// Require SPT Core to load first, without pinning its semantic version.
+[BepInDependency("com.sptushonka.core", BepInDependency.DependencyFlags.HardDependency)]
 public sealed class Plugin : BasePlugin
 {
     internal const string Id = "local.spt.enhancedgunsmith";

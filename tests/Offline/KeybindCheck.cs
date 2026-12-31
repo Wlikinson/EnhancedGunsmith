@@ -101,7 +101,16 @@ internal static class KeybindCheck
                 || (float)config[section, "02 灯光亮度"].BoxedValue != 0f) throw new InvalidDataException("Lighting persistence");
             Console.WriteLine("PASS: BepInEx 0.7.0 upgrade, six lighting choices, independent sliders and reload");
 
-            var registration = plugin.GetType("EnhancedGunsmith.Plugin", true).CustomAttributes
+            var pluginType = plugin.GetType("EnhancedGunsmith.Plugin", true);
+            var core = pluginType.GetCustomAttributes<BepInDependency>()
+                .Single(d => d.DependencyGUID == "com.sptushonka.core");
+            // BaseChainloader skips IsSatisfied entirely when VersionRange is null.
+            var range = typeof(BepInDependency).GetProperty("VersionRange")
+                ?? throw new MissingMemberException("BepInDependency.VersionRange");
+            if (core.Flags != BepInDependency.DependencyFlags.HardDependency || range.GetValue(core) != null)
+                throw new InvalidDataException("SPT Core must be required without a version constraint");
+            Console.WriteLine("PASS: required SPT Core with no version check (including 5.0.0 and 5.0.1)");
+            var registration = pluginType.CustomAttributes
                 .Single(a => a.AttributeType == typeof(BepInPlugin));
             if ((string)registration.ConstructorArguments[2].Value != "1.0.0"
                 || plugin.GetName().Version != new Version(1, 0, 0, 0)
